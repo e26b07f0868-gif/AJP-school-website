@@ -15,4 +15,7 @@ Thumbs.db
 *.log
 *.local
 dist/
+.test-dist/
 coverage/
+.vercel
+.env*

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { SqlClient } from './db.ts';
+import type { SqlClient } from './db.js';
 
 export const RATE_LIMIT_MAX_REQUESTS = 5;
 export const RATE_LIMIT_WINDOW_MINUTES = 15;

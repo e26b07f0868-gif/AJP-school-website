@@ -1,5 +1,5 @@
-import { DatabaseNotConfiguredError, getSql } from '../lib/db.ts';
-import { jsonResponse } from '../lib/security.ts';
+import { DatabaseNotConfiguredError, getSql } from '../lib/db.js';
+import { jsonResponse } from '../lib/security.js';
 
 export async function GET(): Promise<Response> {
   const timestamp = new Date().toISOString();

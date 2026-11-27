@@ -5,13 +5,13 @@ import {
   handlePostAdmission,
   type AdmissionRecord,
   type AdmissionsStore,
-} from '../api/admissions.ts';
+} from '../api/admissions.js';
 import {
   escapeCsvCell,
   normalizeMobile,
   verifyAdminToken,
   type AdmissionInput,
-} from '../lib/validation.ts';
+} from '../lib/validation.js';
 
 function createMockStore(initial: AdmissionRecord[] = []): AdmissionsStore & {
   records: AdmissionRecord[];

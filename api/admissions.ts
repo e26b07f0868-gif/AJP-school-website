@@ -1,12 +1,12 @@
 import { metric } from '@vercel/functions';
-import { DatabaseNotConfiguredError, ensureSchema, getSql, type SqlClient } from '../lib/db.ts';
+import { DatabaseNotConfiguredError, ensureSchema, getSql, type SqlClient } from '../lib/db.js';
 import {
   checkRateLimit,
   getClientIp,
   hashIp,
   jsonResponse,
   type RateLimitResult,
-} from '../lib/security.ts';
+} from '../lib/security.js';
 import {
   admissionSchema,
   ALLOWED_GRADES,
@@ -14,7 +14,7 @@ import {
   generateReferenceCode,
   verifyAdminToken,
   type AdmissionInput,
-} from '../lib/validation.ts';
+} from '../lib/validation.js';
 
 export interface AdmissionRecord {
   id: number;
