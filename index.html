@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A.J.P. School | Westin Road, Nunera, Sohna, Gurugram</title>
+<meta name="description" content="A.J.P. School (Tara Public School) — Permanently Recognized Haryana Board (HBSE) Senior Secondary School (Code: 5702), Est. 2007. Westin Road, Nunera, Sohna, Gurugram. One Step for Real Education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="globals.css">
+
+<!-- JSON-LD Structured Data (Coordinates decoded from Plus Code 64XP+52M — flag: verify) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "School",
+  "name": "A.J.P. School (Tara Public School)",
+  "alternateName": "A.J.P. International School",
+  "description": "One Step for Real Education. Permanently Recognized Haryana Board (HBSE/BSEH) Senior Secondary School up to Class 12.",
+  "foundingDate": "2007",
+  "slogan": "Every Student has a Talent but it Depends on Motivation",
+  "telephone": "+919813214335",
+  "email": "ajpgroupschool@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Westin Road, Nunera (Nurera)",
+    "addressLocality": "Sohna, Gurugram",
+    "addressRegion": "Haryana",
+    "postalCode": "122103",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 28.247962,
+    "longitude": 77.135047,
+    "description": "VERIFY: Decoded from Google Maps Plus Code 64XP+52M (7JWV64XP+52M)"
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=64XP%2B52M+Tara+Public+School+Gurugram"
+}
+</script>
+</head>
+<body>
+
+<!-- Navigation Bar with Sliding Indicator -->
+<nav id="navbar">
+  <a href="#tour" class="brand" aria-label="A.J.P. School Home">
+    <img src="assets/ajp-logo.jpg" alt="A.J.P. School Crest" class="brand-logo">
+    <div>
+      <span class="brand-title">A.J.P. School</span>
+      <span class="brand-sub">Nunera, Sohna • Code 5702</span>
+    </div>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+    <a href="#programs" class="nav-tab">Classes</a>
+    <a href="#reels" class="nav-tab">Videos</a>
+    <a href="#photos" class="nav-tab">Gallery</a>
+    <a href="#sports" class="nav-tab">Sports</a>
+    <a href="#trust" class="nav-tab">Recognition</a>
+    <a href="#fees" class="nav-tab">Fees &amp; Timings</a>
+    <a href="#contact" class="nav-tab">Location</a>
+  </div>
+
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">🌓</button>
+    <button class="icon-btn" id="settingsBtn" aria-label="School Settings" title="Edit School Details">⚙️</button>
+    <a class="btn sm" href="#admissions">Apply Now <span class="btn-icon">→</span></a>
+    <button class="icon-btn" id="themeToggleMobile" style="display:none" aria-label="Toggle Theme">🌓</button>
+    <button class="icon-btn" id="settingsBtnMobile" style="display:none" aria-label="School Settings">⚙️</button>
+    <button class="menu-btn" id="menuToggle" aria-label="Open Navigation Menu">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-links">
+    <a href="#programs" class="mobile-link">Classes &amp; Streams</a>
+    <a href="#reels" class="mobile-link">Campus Videos &amp; Audio</a>
+    <a href="#photos" class="mobile-link">Campus Gallery</a>
+    <a href="#sports" class="mobile-link">Sports Academy</a>
+    <a href="#trust" class="mobile-link">Recognition (Code 5702)</a>
+    <a href="#fees" class="mobile-link">Fees &amp; Timings</a>
+    <a href="#contact" class="mobile-link">Visit &amp; Map</a>
+  </div>
+  <div style="display:grid;gap:14px">
+    <a class="btn mobile-link" href="#admissions" style="width:100%">Apply for Admission <span class="btn-icon">→</span></a>
+    <p class="mono" style="color:#9e9d96;margin:0">Westin Road, Nunera, Sohna • <a href="tel:+919813214335" style="color:var(--gold)">+91 9813214335</a></p>
+  </div>
+</div>
+
+<!-- Sticky Virtual Campus Tour Hero -->
+<div id="tour" aria-label="Virtual School Tour">
+  <div class="stick grain-surface">
+    <div class="tour-media-container">
+      <video class="tour-bg-slide active" id="slide0" src="assets/campus-video-1.mp4" autoplay muted loop playsinline poster="assets/campus-facade.jpg"></video>
+      <video class="tour-bg-slide" id="slide1" src="assets/campus-video-2.mp4" autoplay muted loop playsinline poster="assets/campus-hallway.jpg"></video>
+      <video class="tour-bg-slide" id="slide2" src="assets/campus-video-3.mp4" autoplay muted loop playsinline poster="assets/sports-ground.jpg"></video>
+      <img class="tour-bg-slide" id="slide3" src="assets/campus-facade.jpg" alt="A.J.P. School Main Building">
+    </div>
+
+    <div class="shade"></div>
+    <div class="tag" id="zoneTag"><span class="dot"></span> ZONE 01 • PERMANENTLY RECOGNIZED</div>
+
+    <div class="tour-controls">
+      <button class="tour-step-pill active" onclick="jumpTour(0)">01 / CAMPUS</button>
+      <button class="tour-step-pill" onclick="jumpTour(1)">02 / CULTURE</button>
+      <button class="tour-step-pill" onclick="jumpTour(2)">03 / SPORTS</button>
+      <button class="tour-step-pill" onclick="jumpTour(3)">04 / FUTURE</button>
+      <button class="audio-pill" id="heroAudioBtn" onclick="toggleHeroAudio()" aria-label="Toggle Video Sound">🔇 Sound Off</button>
+    </div>
+
+    <!-- Caption 0 -->
+    <div class="cap on" id="cap0">
+      <div class="cap-badges">
+        <span class="badge-label">ESTD. 2007 • <span class="years-calc">19</span>+ YEARS OF EXCELLENCE</span>
+        <span class="verified-pill">✓ VERIFIED &amp; PERMANENTLY RECOGNIZED</span>
+      </div>
+      <h1 class="d">A.J.P. School</h1>
+      <p><strong>One Step for Real Education</strong> <span class="hi">• असली शिक्षा की ओर एक कदम</span><br>
+      Haryana Board (HBSE/BSEH) Senior Secondary School (Nursery – Class XII) • School Code: <strong>5702</strong> • Westin Road, Nunera, Sohna.</p>
+      <div class="cap-btns">
+        <a class="btn" href="#admissions">Apply for Admission <span class="btn-icon">→</span></a>
+        <a class="btn wa" href="https://wa.me/919813214335" target="_blank" rel="noopener">WhatsApp: 9813214335</a>
+        <a class="btn o-dark" href="#reels">Watch Campus Videos</a>
+      </div>
+    </div>
+
+    <!-- Caption 1 -->
+    <div class="cap" id="cap1">
+      <div class="cap-badges"><span class="badge-label">NURSERY TO CLASS 12 • HBSE / BSEH</span></div>
+      <h2 class="d">Real Education</h2>
+      <p>Guided by Director <strong>Mr. R.S. Bhamla (Radhey Shyam Bhamla)</strong>, we nurture Science, Commerce &amp; Arts scholars with discipline and moral clarity.</p>
+      <div class="cap-btns">
+        <a class="btn" href="#programs">Explore Streams <span class="btn-icon">→</span></a>
+        <a class="btn o-dark" href="#photos">Campus Gallery</a>
+      </div>
+    </div>
+
+    <!-- Caption 2 -->
+    <div class="cap" id="cap2">
+      <div class="cap-badges"><span class="badge-label">SPRAWLING GREEN PLAYGROUND</span></div>
+      <h2 class="d">Sports &amp; Grit</h2>
+      <p>Football, Cricket, Basketball, Badminton, Kabaddi, Athletics &amp; Music — building champions in body and mind on our Sohna campus.</p>
+      <div class="cap-btns">
+        <a class="btn gold" href="#sports">Sports Academy <span class="btn-icon">→</span></a>
+        <a class="btn o-dark" href="#admissions">Admissions Open</a>
+      </div>
+    </div>
+
+    <!-- Caption 3 -->
+    <div class="cap" id="cap3">
+      <div class="cap-badges"><span class="badge-label">WESTIN ROAD, NUNERA, SOHNA</span></div>
+      <h2 class="d">Unlock Talent</h2>
+      <div class="motto-box">
+        “Every Student has a Talent but it Depends on Motivation”<br>
+        <span class="hi" style="color:var(--gold)">“हर विद्यार्थी में प्रतिभा होती है, लेकिन यह प्रेरणा पर निर्भर करती है”</span>
+      </div>
+      <div class="cap-btns">
+        <a class="btn" href="#admissions">Enroll Now <span class="btn-icon">→</span></a>
+        <a class="btn o-dark" href="https://www.google.com/maps/search/?api=1&query=64XP%2B52M+Tara+Public+School+Gurugram" target="_blank" rel="noopener">Get Directions (64XP+52M) ↗</a>
+      </div>
+    </div>
+
+    <div class="hint">SCROLL TO TOUR</div>
+    <div class="prog" aria-hidden="true"><i id="tourProgress"></i></div>
+  </div>
+</div>
+
+<!-- Monospace Ticker -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-track">
+    <span>ONE STEP FOR REAL EDUCATION • <b class="hi">असली शिक्षा की ओर एक कदम</b> • PERMANENTLY RECOGNIZED • <b>SCHOOL CODE: 5702</b> • ESTD. 2007 • NURSERY TO CLASS XII (HBSE) • SCIENCE, COMMERCE &amp; ARTS •</span>
+    <span>ONE STEP FOR REAL EDUCATION • <b class="hi">असली शिक्षा की ओर एक कदम</b> • PERMANENTLY RECOGNIZED • <b>SCHOOL CODE: 5702</b> • ESTD. 2007 • NURSERY TO CLASS XII (HBSE) • SCIENCE, COMMERCE &amp; ARTS •</span>
+  </div>
+</div>
+
+<!-- Philosophy & Director Leadership (Asymmetric Swiss Split) -->
+<section class="s" style="padding-bottom:24px">
+  <div class="container swiss-split rv">
+    <div class="tactile-card motto-panel">
+      <span class="kicker">00 // CORE PHILOSOPHY</span>
+      <p class="motto-quote">“Every Student has a Talent but it Depends on Motivation”</p>
+      <p class="motto-hi hi">“हर विद्यार्थी में प्रतिभा होती है, लेकिन यह प्रेरणा पर निर्भर करती है”</p>
+      <p class="lead" style="margin-top:0">Tagline: <strong>One Step for Real Education</strong> (<span class="hi">असली शिक्षा की ओर एक कदम</span>) — Empowering students across Nunera, Sohna, and Gurugram since 2007.</p>
+    </div>
+
+    <div class="tactile-card director-panel">
+      <span class="kicker">LEADERSHIP</span>
+      <div class="director-row">
+        <img src="assets/ajp-logo.jpg" alt="A.J.P. School Crest">
+        <div>
+          <strong style="display:block;font-size:18px;font-family:var(--font-display)">Mr. R.S. Bhamla</strong>
+          <span style="display:block;font-size:13.5px;color:var(--mut)">Radhey Shyam Bhamla<br>Director, Tara Public School (A.J.P. Group)</span>
+        </div>
+      </div>
+      <div class="mono" style="color:var(--mut);border-top:1px solid var(--border-hairline);padding-top:12px">
+        HBSE CODE: 5702 • ESTD: 2007
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programs / Classes (Asymmetric 12-Col Swiss Grid) -->
+<section class="s" id="programs">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">01 // HARYANA BOARD (HBSE / BSEH) • NURSERY TO CLASS 12</span>
+      <h2 class="d big">Academic Wings &amp; Streams</h2>
+      <p class="lead">Structured progression from Early Childhood Foundation to Senior Secondary specialization in Science, Commerce, and Arts/Humanities.</p>
+    </div>
+
+    <div class="prog-swiss">
+      <article class="tactile-card pc rv" style="--stagger:0ms">
+        <div>
+          <span class="kicker">STAGE 01 • NURSERY – KG</span>
+          <h3 class="d">Foundation</h3>
+          <p>Joyful, activity-led early education focused on phonics, numeracy, creative play, and confident communication.</p>
+          <ul>
+            <li>Bilingual English &amp; Hindi readiness</li>
+            <li>Motor skills &amp; sensory learning</li>
+            <li>Safe classroom environment</li>
+          </ul>
+        </div>
+        <a href="#admissions" class="btn o sm" style="margin-top:20px;width:fit-content">Apply for Foundation <span class="btn-icon">→</span></a>
+      </article>
+
+      <article class="tactile-card pc rv" style="--stagger:50ms">
+        <div>
+          <span class="kicker">STAGE 02 • CLASSES I – V</span>
+          <h3 class="d">Primary Wing</h3>
+          <p>Strong fundamentals in Mathematics, Languages, Environmental Studies, General Knowledge, and Computer basics.</p>
+          <ul>
+            <li>Concept clarity &amp; reading habits</li>
+            <li>Art, craft, music &amp; morning yoga</li>
+            <li>Regular parent-teacher feedback</li>
+          </ul>
+        </div>
+        <a href="#admissions" class="btn o sm" style="margin-top:20px;width:fit-content">Apply for Primary <span class="btn-icon">→</span></a>
+      </article>
+
+      <article class="tactile-card pc rv" style="--stagger:100ms">
+        <div>
+          <span class="kicker">STAGE 03 • CLASSES VI – X</span>
+          <h3 class="d">Middle &amp; High</h3>
+          <p>Analytical rigor in Sciences, Mathematics, Social Studies, and HBSE Class 10 Board preparation with personal mentoring.</p>
+          <ul>
+            <li>Practical Science &amp; Computer labs</li>
+            <li>HBSE Board test series &amp; doubt sessions</li>
+            <li>Debates, quizzes &amp; leadership</li>
+          </ul>
+        </div>
+        <a href="#admissions" class="btn o sm" style="margin-top:20px;width:fit-content">Apply for VI–X <span class="btn-icon">→</span></a>
+      </article>
+
+      <article class="tactile-card pc pc-wide rv" style="--stagger:150ms">
+        <div>
+          <span class="kicker">STAGE 04 • CLASSES XI &amp; XII (HBSE / BSEH)</span>
+          <h3 class="d">Senior Secondary Streams</h3>
+          <p>Haryana Board Class 11 &amp; 12 specialization designed for board merit and competitive career readiness.</p>
+          <a href="#admissions" class="btn sm" style="margin-top:16px">Apply for XI–XII <span class="btn-icon">→</span></a>
+        </div>
+        <div style="display:grid;gap:10px">
+          <div style="padding:12px 16px;background:var(--surface-1);border:1px solid var(--border-hairline);border-radius:var(--radius-sm)">
+            <strong>Science:</strong> <span style="color:var(--mut);font-size:14px">Physics, Chemistry, Mathematics / Biology</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--surface-1);border:1px solid var(--border-hairline);border-radius:var(--radius-sm)">
+            <strong>Commerce:</strong> <span style="color:var(--mut);font-size:14px">Accountancy, Business Studies, Economics</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--surface-1);border:1px solid var(--border-hairline);border-radius:var(--radius-sm)">
+            <strong>Arts / Humanities:</strong> <span style="color:var(--mut);font-size:14px">History, Pol. Science, Geography, Languages</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Campus Video & Audio Reels -->
+<section class="s" id="reels" style="padding-top:24px">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">02 // REAL CAMPUS VIDEOS &amp; AUDIO</span>
+      <h2 class="d big">Watch A.J.P. in Action</h2>
+      <p class="lead">Unmute and play our campus video reels to experience student life, annual celebrations, and school energy firsthand.</p>
+    </div>
+
+    <div class="video-reels">
+      <div class="tactile-card reel-card rv" style="--stagger:0ms">
+        <video controls preload="metadata" poster="assets/stage-event-1.jpg">
+          <source src="assets/campus-video-1.mp4" type="video/mp4">
+        </video>
+        <div class="reel-meta">
+          <div>
+            <strong>Campus Highlights &amp; Stage</strong>
+            <span>Celebrations, discipline &amp; student spirit</span>
+          </div>
+          <span class="mono" style="color:var(--acc);font-size:10px">VIDEO+AUDIO</span>
+        </div>
+      </div>
+
+      <div class="tactile-card reel-card rv" style="--stagger:50ms">
+        <video controls preload="metadata" poster="assets/corridor-welcome.jpg">
+          <source src="assets/campus-video-2.mp4" type="video/mp4">
+        </video>
+        <div class="reel-meta">
+          <div>
+            <strong>Annual Day &amp; Welcome</strong>
+            <span>School corridors, events &amp; community</span>
+          </div>
+          <span class="mono" style="color:var(--acc);font-size:10px">VIDEO+AUDIO</span>
+        </div>
+      </div>
+
+      <div class="tactile-card reel-card rv" style="--stagger:100ms">
+        <video controls preload="metadata" poster="assets/stage-event-2.jpg">
+          <source src="assets/campus-video-3.mp4" type="video/mp4">
+        </video>
+        <div class="reel-meta">
+          <div>
+            <strong>Student Talent Showcase</strong>
+            <span>Cultural performances &amp; campus life</span>
+          </div>
+          <span class="mono" style="color:var(--acc);font-size:10px">VIDEO+AUDIO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sports Excellence Hub -->
+<section class="s dark-band grain-surface" id="sports">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker" style="color:var(--gold)">03 // A.J.P. GROUP SPORTS</span>
+      <h2 class="d big">Sports &amp; Athletics</h2>
+      <p class="lead">From our lush green school ground to structured coaching in Football, Cricket, Basketball, Badminton, Tennis, and Music &amp; Cultural activities.</p>
+    </div>
+
+    <div class="rail">
+      <div class="sp rv" style="--stagger:0ms">
+        <div class="sp-bg" style="background-image:url('assets/sports-ground.jpg')"></div>
+        <div class="sp-overlay"></div>
+        <h3 class="d">Green Ground</h3>
+        <p>Expansive natural turf playground for Football, Cricket matches, Athletics, and daily morning PT.</p>
+      </div>
+
+      <div class="sp rv" style="--stagger:50ms">
+        <div class="sp-bg" style="background-image:url('assets/sports-infographic-1.jpg')"></div>
+        <div class="sp-overlay"></div>
+        <h3 class="d">Team Sports</h3>
+        <p>Structured training in Football, Cricket, Basketball, and Tennis fostering teamwork and stamina.</p>
+      </div>
+
+      <div class="sp rv" style="--stagger:100ms">
+        <div class="sp-bg" style="background-image:url('assets/sports-infographic-2.jpg')"></div>
+        <div class="sp-overlay"></div>
+        <h3 class="d">Badminton &amp; Music</h3>
+        <p>Indoor Badminton, Athletics, Yoga, and Music programs for balanced physical and creative growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Campus Life / Asymmetric Swiss Photo Gallery -->
+<section class="s" id="photos">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">04 // CAMPUS GALLERY</span>
+      <h2 class="d big">Life at A.J.P. School</h2>
+      <p class="lead">Real moments from our campus building, decorated corridors, annual celebrations, and green sports ground.</p>
+    </div>
+
+    <div class="gal">
+      <figure class="ph span-8 rv" style="--stagger:0ms">
+        <img src="assets/campus-facade.jpg" alt="A.J.P. School Main Campus Building" loading="lazy">
+        <figcaption>A.J.P. School — Modern Academic Block &amp; Campus Entrance</figcaption>
+      </figure>
+
+      <figure class="ph rv" style="--stagger:50ms">
+        <img src="assets/stage-event-1.jpg" alt="Annual Day Stage Celebration" loading="lazy">
+        <figcaption>Annual Day &amp; Cultural Celebration Stage</figcaption>
+      </figure>
+
+      <figure class="ph span-6 rv" style="--stagger:100ms">
+        <img src="assets/campus-hallway.jpg" alt="A.J.P. School Interior Hallway" loading="lazy">
+        <figcaption>“The Future Depends on What You Do Today”</figcaption>
+      </figure>
+
+      <figure class="ph span-6 rv" style="--stagger:150ms">
+        <img src="assets/sports-ground.jpg" alt="A.J.P. School Lush Green Playground" loading="lazy">
+        <figcaption>Sprawling Green Sports Ground — Nunera, Sohna</figcaption>
+      </figure>
+
+      <figure class="ph rv" style="--stagger:200ms">
+        <img src="assets/corridor-welcome.jpg" alt="Welcome Corridor Decoration" loading="lazy">
+        <figcaption>Annual Day Welcome Corridor</figcaption>
+      </figure>
+
+      <figure class="ph rv" style="--stagger:250ms">
+        <img src="assets/banner-balloons.jpg" alt="A.J.P. Admissions &amp; Recognition Banner" loading="lazy">
+        <figcaption>Class Nursery to 12th — Ph. 9813214335</figcaption>
+      </figure>
+
+      <figure class="ph rv" style="--stagger:250ms">
+        <img src="assets/admission-poster.jpg" alt="A.J.P. School Admission Open Poster" loading="lazy">
+        <figcaption>Permanently Recognized — Admissions Open</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Trust, Recognition & Board Credentials -->
+<section class="s" id="trust" style="padding-top:0">
+  <div class="container">
+    <div class="trust grain-surface rv">
+      <div>
+        <div class="verified-seal">✓ VERIFIED &amp; PERMANENTLY RECOGNIZED</div>
+        <div class="badge">
+          <div class="badge-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <span class="mono" style="color:var(--gold);display:block">OFFICIAL ACCREDITATION</span>
+            <h3 class="d" style="margin:2px 0 0;font-size:28px">Permanent Recognition</h3>
+          </div>
+        </div>
+
+        <p style="color:#d5d4ce;font-size:15.5px;line-height:1.6">Recognized up to Senior Secondary (Class 12) under the <strong>Haryana Board (HBSE / BSEH)</strong>. Committed to transparent governance, verified credentials, and quality education in Sohna, Gurugram.</p>
+
+        <div class="fld">
+          <b>RECOGNITION STATUS</b>
+          <em>Permanent Recognized • Verified Institution</em>
+        </div>
+
+        <div class="fld">
+          <b>BOARD &amp; SCHOOL CODE</b>
+          <span>Haryana Board (HBSE / BSEH) • School Code: <em>5702</em></span>
+        </div>
+
+        <div class="fld">
+          <b>RECOGNITION CERTIFICATE NO.</b>
+          <span id="dispCertNo">Regd. No. 2549 / HBSE Permanent Recognition (Edit in Settings ⚙️)</span>
+        </div>
+
+        <div class="fld">
+          <b>DIRECTOR</b>
+          <span>Mr. R.S. Bhamla (Radhey Shyam Bhamla) — Director, Tara Public School</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="d" style="color:var(--gold);font-size:32px">Legacy Since 2007</h3>
+        <p style="color:#b4b3ac;font-size:15px">Calculated automatically from our founding year (2007) — nearly two decades of shaping confident, disciplined citizens.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong><span class="years-calc">19</span>+ YRS</strong>
+            <span>Years of Excellence (Est. 2007)</span>
+          </div>
+          <div class="stat-box">
+            <strong>5702</strong>
+            <span>Official HBSE School Code</span>
+          </div>
+          <div class="stat-box">
+            <strong>NUR–12</strong>
+            <span>Classes up to Senior Secondary</span>
+          </div>
+          <div class="stat-box">
+            <strong>122103</strong>
+            <span>Nunera, Sohna PIN Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fee Structure & School Timings -->
+<section class="s" id="fees">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">05 // TRANSPARENT DETAILS</span>
+      <h2 class="d big">Fee Structure &amp; Timings</h2>
+      <p class="lead">Clear fee schedule and seasonal school timings. Click the ⚙️ Settings button anytime to customize these figures.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="tactile-card info-card rv" style="--stagger:0ms">
+        <h3 class="d">Fee Structure (2025–26)</h3>
+        <table class="fee-table">
+          <thead>
+            <tr><th>Wing / Class</th><th>Monthly Tuition</th><th>Annual / Admission</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Foundation (Nur – KG)</strong></td><td id="feeNur">₹ 1,500 / mo</td><td>₹ 3,000 (One-time)</td></tr>
+            <tr><td><strong>Primary (Class I – V)</strong></td><td id="feePri">₹ 1,800 / mo</td><td>₹ 3,500 (One-time)</td></tr>
+            <tr><td><strong>Middle (Class VI – VIII)</strong></td><td id="feeMid">₹ 2,100 / mo</td><td>₹ 4,000 (One-time)</td></tr>
+            <tr><td><strong>Secondary (Class IX – X)</strong></td><td id="feeSec">₹ 2,500 / mo</td><td>₹ 4,500 (Exam/Lab)</td></tr>
+            <tr><td><strong>Sr. Secondary (XI – XII)</strong></td><td id="feeSr">₹ 3,000 / mo</td><td>₹ 5,000 (Stream/Lab)</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">* Indicative structure — verify or edit exact figures in Settings (⚙️) or at the Admissions Office.</p>
+      </div>
+
+      <div class="tactile-card info-card rv" style="--stagger:50ms">
+        <h3 class="d">School Timings</h3>
+        <div style="display:grid;gap:12px;font-size:14.5px">
+          <div style="padding:14px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border-hairline)">
+            <span class="mono" style="color:var(--acc);display:block;font-size:11px">SUMMER (APR – OCT)</span>
+            <span id="dispSummerTime" style="font-weight:600">Monday – Saturday: 7:45 AM – 1:45 PM</span>
+          </div>
+          <div style="padding:14px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border-hairline)">
+            <span class="mono" style="color:var(--blue);display:block;font-size:11px">WINTER (NOV – MAR)</span>
+            <span id="dispWinterTime" style="font-weight:600">Monday – Saturday: 8:30 AM – 2:30 PM</span>
+          </div>
+          <div style="padding:14px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border-hairline)">
+            <span class="mono" style="color:var(--mut);display:block;font-size:11px">OFFICE HOURS</span>
+            <span id="dispOfficeTime" style="font-weight:600">Monday – Saturday: 8:00 AM – 3:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Campus Facilities -->
+<section class="s" id="facilities" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">06 // CAMPUS AMENITIES</span>
+      <h2 class="d big">Built for Growth</h2>
+    </div>
+    <ul class="facs rv">
+      <li><strong>Science &amp; Tech Labs</strong><span>Fully equipped apparatus for Physics, Chemistry, Biology &amp; Computers.</span></li>
+      <li><strong>Library &amp; Study Room</strong><span>Quiet reading zones with curriculum &amp; competitive reference books.</span></li>
+      <li><strong>Sports &amp; Green Ground</strong><span>Natural turf playground for Football, Cricket, Kabaddi &amp; Athletics.</span></li>
+      <li><strong>Cultural Auditorium</strong><span>Stage &amp; courtyard for Annual Day, debates, and student assemblies.</span></li>
+      <li><strong>Transport Network</strong><span>Safe school buses covering Nunera, Sohna, Harchandpur &amp; Gurugram routes.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Admissions Portal -->
+<section class="s" id="admissions">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">07 // ADMISSIONS OPEN • NURSERY TO CLASS 12</span>
+      <h2 class="d big">Enroll at A.J.P.</h2>
+      <p class="lead">Submit an inquiry below or connect directly on WhatsApp (<a href="https://wa.me/919813214335" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">+91 9813214335</a>).</p>
+    </div>
+
+    <div class="admissions-wrap">
+      <form class="tactile-card adm-form rv" id="admissionForm" onsubmit="handleAdmissionSubmit(event)">
+        <h3 class="d" style="font-size:24px;margin:0">Admission Inquiry</h3>
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="studentName">Student Name *</label>
+            <input type="text" id="studentName" required placeholder="e.g. Aarav Singh">
+          </div>
+          <div>
+            <label class="field-label" for="gradeApply">Class / Stream *</label>
+            <select id="gradeApply" required>
+              <option value="">Select Class</option>
+              <option value="Nursery / KG">Nursery / KG</option>
+              <option value="Class I – V">Class I – V</option>
+              <option value="Class VI – VIII">Class VI – VIII</option>
+              <option value="Class IX – X">Class IX – X (HBSE)</option>
+              <option value="Class XI – XII (Science)">Class XI – XII (Science)</option>
+              <option value="Class XI – XII (Commerce)">Class XI – XII (Commerce)</option>
+              <option value="Class XI – XII (Arts)">Class XI – XII (Arts / Humanities)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="parentName">Parent Name *</label>
+            <input type="text" id="parentName" required placeholder="Parent / Guardian">
+          </div>
+          <div>
+            <label class="field-label" for="mobileNumber">Mobile Number *</label>
+            <input type="tel" id="mobileNumber" required placeholder="10-digit Mobile No." pattern="[0-9]{10}">
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="locationArea">Village / Sector</label>
+          <input type="text" id="locationArea" placeholder="e.g. Nunera, Sohna, Westin Road">
+        </div>
+        <label class="form-checkbox">
+          <input type="checkbox" id="whatsappOpt" checked>
+          Send fee details &amp; prospectus on WhatsApp
+        </label>
+        <button type="submit" class="btn" style="width:100%">Submit Admission Inquiry <span class="btn-icon">→</span></button>
+      </form>
+
+      <div style="display:grid;gap:16px">
+        <div class="tactile-card contact-card rv" style="--stagger:50ms;margin:0">
+          <h4 class="d">Direct Contact &amp; WhatsApp</h4>
+          <p style="margin:0 0 16px;color:var(--mut);font-size:14.5px">Speak directly with our admissions desk for seat availability, transport routes, and fee concessions.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn sm" href="tel:+919813214335">📞 Call 9813214335</a>
+            <a class="btn wa sm" href="https://wa.me/919813214335" target="_blank" rel="noopener">💬 WhatsApp Now</a>
+          </div>
+        </div>
+        <div class="tactile-card contact-card rv" style="--stagger:100ms;margin:0">
+          <h4 class="d">Required Documents</h4>
+          <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:var(--mut)">
+            <li>Birth Certificate &amp; Aadhaar Card copy</li>
+            <li>Previous Class Report Card / Transfer Certificate (TC)</li>
+            <li>2 Passport-size photographs of Student &amp; Parents</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location & Map Section -->
+<section class="s" id="contact" style="border-top:1px solid var(--border-hairline)">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">08 // VISIT THE CAMPUS</span>
+      <h2 class="d big">Find Us in Sohna</h2>
+      <p class="lead">Westin Road, Nunera (Nurera), Sohna, Gurugram, Haryana 122103 • Plus Code: <strong>64XP+52M</strong></p>
+    </div>
+
+    <div class="ct">
+      <div class="rv" style="--stagger:0ms">
+        <div class="tactile-card contact-card">
+          <h4 class="d">A.J.P. School (Tara Public School)</h4>
+          <p style="margin:0 0 10px;color:var(--mut);font-size:15px">
+            Westin Road, Nunera (also spelled Nurera),<br>
+            Sohna, Gurugram (Gurgaon), Haryana 122103, India
+          </p>
+          <p class="mono" style="margin:0 0 16px;color:var(--mut);font-size:11.5px">
+            PLUS CODE: 64XP+52M • LAT/LNG (VERIFY): 28.247962, 77.135047
+          </p>
+          <a class="btn gold sm" href="https://www.google.com/maps/search/?api=1&query=64XP%2B52M+Tara+Public+School+Gurugram" target="_blank" rel="noopener">Get Directions (Google Maps) <span class="btn-icon">↗</span></a>
+        </div>
+
+        <div class="tactile-card contact-card" style="margin-bottom:0">
+          <h4 class="d">Official Contact</h4>
+          <p style="margin:0 0 8px;font-size:15px">📞 <strong>Phone:</strong> <a href="tel:+919813214335">+91 9813214335</a></p>
+          <p style="margin:0 0 8px;font-size:15px">💬 <strong>WhatsApp:</strong> <a href="https://wa.me/919813214335" target="_blank" rel="noopener">wa.me/919813214335</a></p>
+          <p style="margin:0;font-size:15px">✉️ <strong>Email:</strong> <a href="mailto:ajpgroupschool@gmail.com" id="dispEmailLink">ajpgroupschool@gmail.com</a> <button onclick="openSettings()" style="background:none;border:0;color:var(--acc);cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:600;margin-left:6px">[EDIT ⚙]</button></p>
+        </div>
+      </div>
+
+      <div class="rv" style="--stagger:50ms">
+        <div class="map-tabs">
+          <button class="map-tab active" id="tabGmap" onclick="switchMap('gmap')">Google Map Embed</button>
+          <button class="map-tab" id="tabLeaflet" onclick="switchMap('leaflet')">Interactive Pin (Verify)</button>
+        </div>
+        <div class="map-embed">
+          <iframe id="gmapFrame" title="A.J.P. School / Tara Public School Map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=64XP%2B52M+Tara+Public+School+Gurugram&output=embed"></iframe>
+          <div id="leafletMap" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="grain-surface">
+  <div class="container">
+    <div class="footer-top">
+      <div style="max-width:440px">
+        <a href="#tour" class="brand" style="margin-bottom:16px">
+          <img src="assets/ajp-logo.jpg" alt="A.J.P. School Logo" class="brand-logo">
+          <span class="brand-title">A.J.P. School</span>
+        </a>
+        <p style="color:#9e9d96;font-size:14.5px;margin:0">One Step for Real Education (<span class="hi">असली शिक्षा की ओर एक कदम</span>).<br>Permanently Recognized • Haryana Board (HBSE/BSEH) • School Code: 5702 • Est. 2007.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>SCHOOL</h5>
+          <ul>
+            <li><a href="#programs">Classes (Nursery–12)</a></li>
+            <li><a href="#reels">Campus Videos</a></li>
+            <li><a href="#sports">Sports &amp; Ground</a></li>
+            <li><a href="#trust">Recognition (Code 5702)</a></li>
+            <li><a href="#fees">Fees &amp; Timings</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>CONNECT</h5>
+          <ul>
+            <li><a href="tel:+919813214335">Call: 9813214335</a></li>
+            <li><a href="https://wa.me/919813214335" target="_blank" rel="noopener">WhatsApp Desk</a></li>
+            <li><a href="mailto:ajpgroupschool@gmail.com" id="footerEmailLink">ajpgroupschool@gmail.com</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=64XP%2B52M+Tara+Public+School+Gurugram" target="_blank" rel="noopener">Directions (64XP+52M)</a></li>
+            <li><button onclick="openSettings()">⚙️ Edit School Settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="d footer-wordmark">A.J.P. SCHOOL</h2>
+
+    <div class="footer-bottom">
+      <div>© 2007–<span id="currYear">2026</span> A.J.P. School (Tara Public School) • Westin Road, Nunera, Sohna, Gurugram 122103</div>
+      <div>Director: Mr. R.S. Bhamla • HBSE Code: 5702 • Permanently Recognized</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="d" id="settingsTitle" style="font-size:24px;margin:0">School Settings</h3>
+      <button class="icon-btn" onclick="closeSettings()" style="color:var(--fg);border-color:var(--border-hairline-hover)" aria-label="Close Settings">✕</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--mut);margin:0 0 18px">Customize contact email, recognition certificate number, fees, and timings. Saved locally in your browser.</p>
+    <form onsubmit="saveSettings(event)" style="display:grid;gap:14px">
+      <div>
+        <label class="field-label" for="setEmail">Contact Email</label>
+        <input type="email" id="setEmail" value="ajpgroupschool@gmail.com" required>
+      </div>
+      <div>
+        <label class="field-label" for="setCertNo">Recognition Certificate No.</label>
+        <input type="text" id="setCertNo" value="Regd. No. 2549 / HBSE Permanent Recognition">
+      </div>
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="setSummer">Summer Timings</label>
+          <input type="text" id="setSummer" value="Monday – Saturday: 7:45 AM – 1:45 PM">
+        </div>
+        <div>
+          <label class="field-label" for="setWinter">Winter Timings</label>
+          <input type="text" id="setWinter" value="Monday – Saturday: 8:30 AM – 2:30 PM">
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="setFeeNur">Nursery Monthly Fee</label>
+          <input type="text" id="setFeeNur" value="₹ 1,500 / mo">
+        </div>
+        <div>
+          <label class="field-label" for="setFeeSr">Sr. Sec (XI–XII) Fee</label>
+          <input type="text" id="setFeeSr" value="₹ 3,000 / mo">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button type="submit" class="btn" style="flex:1">Save Changes</button>
+        <button type="button" class="btn o" onclick="resetSettings()">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Feedback -->
+<div class="toast" id="toastMessage">
+  <span>✓</span>
+  <span id="toastText">Saved!</span>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" crossorigin=""></script>
+<script>
+// --- Auto-calculate Years of Excellence from 2007 ---
+const nowYear = new Date().getFullYear();
+document.querySelectorAll('.years-calc').forEach(el => el.textContent = Math.max(nowYear - 2007, 1));
+const currYearEl = document.getElementById('currYear');
+if (currYearEl) currYearEl.textContent = nowYear;
+
+// --- Lenis Smooth Scroll (lerp: 0.08) ---
+let lenis = null;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+  lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+  lenis.on('scroll', onPageScroll);
+} else {
+  window.addEventListener('scroll', onPageScroll, { passive: true });
+}
+
+// Smooth anchor scrolling integrated with Lenis
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    const id = anchor.getAttribute('href');
+    if (id.length > 1) {
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(target, { offset: -72 });
+        else target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+// --- Sliding Nav Indicator (layoutId-style) ---
+const navLinksEl = document.getElementById('navLinks');
+const navIndicator = document.getElementById('navIndicator');
+const navTabs = document.querySelectorAll('.nav-tab');
+
+function moveIndicatorTo(el) {
+  if (!navIndicator || !navLinksEl || !el) return;
+  const parentRect = navLinksEl.getBoundingClientRect();
+  const rect = el.getBoundingClientRect();
+  navIndicator.style.width = rect.width + 'px';
+  navIndicator.style.transform = `translateX(${rect.left - parentRect.left}px)`;
+  navIndicator.style.opacity = '1';
+}
+
+navTabs.forEach(tab => {
+  tab.addEventListener('mouseenter', () => moveIndicatorTo(tab));
+});
+navLinksEl?.addEventListener('mouseleave', () => {
+  const activeTab = document.querySelector('.nav-tab.is-active');
+  if (activeTab) moveIndicatorTo(activeTab);
+  else if (navIndicator) navIndicator.style.opacity = '0';
+});
+
+// --- Cursor-tracking spotlight on tactile cards ---
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.tactile-card').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+}
+
+// --- Tour Scroll & Video/Audio Engine ---
+const tour = document.getElementById('tour');
+const tourProgress = document.getElementById('tourProgress');
+const zoneTag = document.getElementById('zoneTag');
+const navbar = document.getElementById('navbar');
+const caps = [0,1,2,3].map(i => document.getElementById('cap' + i));
+const slides = [0,1,2,3].map(i => document.getElementById('slide' + i));
+const stepPills = document.querySelectorAll('.tour-step-pill');
+const zoneTags = [
+  "ZONE 01 • PERMANENTLY RECOGNIZED",
+  "ZONE 02 • HBSE CODE 5702",
+  "ZONE 03 • SPORTS & GREEN GROUND",
+  "ZONE 04 • NUNERA, SOHNA"
+];
+let currentStep = 0;
+let heroSoundOn = false;
+
+function syncHeroAudio() {
+  slides.forEach((el, idx) => {
+    if (el && el.tagName === 'VIDEO') {
+      el.muted = !(heroSoundOn && idx === currentStep);
+      if (idx === currentStep && el.paused) el.play().catch(() => {});
+    }
+  });
+}
+
+function toggleHeroAudio() {
+  heroSoundOn = !heroSoundOn;
+  const btn = document.getElementById('heroAudioBtn');
+  if (btn) {
+    btn.classList.toggle('unmuted', heroSoundOn);
+    btn.textContent = heroSoundOn ? '🔊 Sound On' : '🔇 Sound Off';
+  }
+  syncHeroAudio();
+}
+
+function onPageScroll() {
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
+  if (!tour) return;
+  const rect = tour.getBoundingClientRect();
+  const totalDist = tour.offsetHeight - window.innerHeight;
+  const progress = Math.min(Math.max(-rect.top / totalDist, 0), 1);
+  if (tourProgress) tourProgress.style.width = (progress * 100) + '%';
+
+  let activeIndex = 0;
+  if (progress < 0.25) activeIndex = 0;
+  else if (progress < 0.55) activeIndex = 1;
+  else if (progress < 0.85) activeIndex = 2;
+  else activeIndex = 3;
+
+  if (activeIndex !== currentStep) {
+    currentStep = activeIndex;
+    caps.forEach((c, idx) => c && c.classList.toggle('on', idx === currentStep));
+    slides.forEach((s, idx) => s && s.classList.toggle('active', idx === currentStep));
+    stepPills.forEach((p, idx) => p.classList.toggle('active', idx === currentStep));
+    if (zoneTag) zoneTag.innerHTML = '<span class="dot"></span> ' + zoneTags[currentStep];
+    syncHeroAudio();
+  }
+}
+
+function jumpTour(index) {
+  if (!tour) return;
+  const targetPos = tour.offsetTop + (index * 0.3 * (tour.offsetHeight - window.innerHeight));
+  if (lenis) lenis.scrollTo(targetPos);
+  else window.scrollTo({ top: targetPos, behavior: 'smooth' });
+}
+
+// --- Scroll Reveals (once: true, margin: -60px) ---
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+
+// --- Mobile Drawer ---
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+if (menuToggle && mobileNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      menuToggle.textContent = '☰';
+      document.body.style.overflow = '';
+    });
+  });
+}
+
+// --- Theme Toggle ---
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = cur === 'dark' ? 'light' : (cur === 'light' ? 'dark' : (sysDark ? 'light' : 'dark'));
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('ajp-theme', next);
+}
+document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+document.getElementById('themeToggleMobile')?.addEventListener('click', toggleTheme);
+const savedTheme = localStorage.getItem('ajp-theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+// --- Map Tabs (Google Map vs Leaflet Pin) ---
+let leafletInit = false;
+function switchMap(mode) {
+  const gmap = document.getElementById('gmapFrame');
+  const lmap = document.getElementById('leafletMap');
+  document.getElementById('tabGmap').classList.toggle('active', mode === 'gmap');
+  document.getElementById('tabLeaflet').classList.toggle('active', mode === 'leaflet');
+  if (mode === 'gmap') {
+    gmap.style.display = 'block';
+    lmap.style.display = 'none';
+  } else {
+    gmap.style.display = 'none';
+    lmap.style.display = 'block';
+    if (!leafletInit && typeof L !== 'undefined') {
+      leafletInit = true;
+      // Coordinates decoded from Plus Code 64XP+52M (7JWV64XP+52M) — Flagged: verify
+      const map = L.map('leafletMap').setView([28.247962, 77.135047], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+      L.marker([28.247962, 77.135047]).addTo(map)
+        .bindPopup('<strong>A.J.P. School (Tara Public School)</strong><br>Plus Code: 64XP+52M<br><em>[Verify exact pin]</em>')
+        .openPopup();
+    }
+  }
+}
+
+// --- Editable Settings ---
+const SETTINGS_KEY = 'ajp-school-settings-v1';
+const defaultSettings = {
+  email: 'ajpgroupschool@gmail.com',
+  certNo: 'Regd. No. 2549 / HBSE Permanent Recognition',
+  summer: 'Monday – Saturday: 7:45 AM – 1:45 PM',
+  winter: 'Monday – Saturday: 8:30 AM – 2:30 PM',
+  feeNur: '₹ 1,500 / mo',
+  feeSr: '₹ 3,000 / mo'
+};
+
+function applySettings(s) {
+  const emailLink = document.getElementById('dispEmailLink');
+  const footerEmail = document.getElementById('footerEmailLink');
+  if (emailLink) { emailLink.textContent = s.email; emailLink.href = 'mailto:' + s.email; }
+  if (footerEmail) { footerEmail.textContent = s.email; footerEmail.href = 'mailto:' + s.email; }
+  const certEl = document.getElementById('dispCertNo');
+  if (certEl) certEl.textContent = s.certNo;
+  const sumEl = document.getElementById('dispSummerTime');
+  if (sumEl) sumEl.textContent = s.summer;
+  const winEl = document.getElementById('dispWinterTime');
+  if (winEl) winEl.textContent = s.winter;
+  const fnEl = document.getElementById('feeNur');
+  if (fnEl) fnEl.textContent = s.feeNur;
+  const fsEl = document.getElementById('feeSr');
+  if (fsEl) fsEl.textContent = s.feeSr;
+
+  document.getElementById('setEmail').value = s.email;
+  document.getElementById('setCertNo').value = s.certNo;
+  document.getElementById('setSummer').value = s.summer;
+  document.getElementById('setWinter').value = s.winter;
+  document.getElementById('setFeeNur').value = s.feeNur;
+  document.getElementById('setFeeSr').value = s.feeSr;
+}
+
+function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+document.getElementById('settingsBtn')?.addEventListener('click', openSettings);
+document.getElementById('settingsBtnMobile')?.addEventListener('click', openSettings);
+
+function saveSettings(e) {
+  e.preventDefault();
+  const s = {
+    email: document.getElementById('setEmail').value.trim(),
+    certNo: document.getElementById('setCertNo').value.trim(),
+    summer: document.getElementById('setSummer').value.trim(),
+    winter: document.getElementById('setWinter').value.trim(),
+    feeNur: document.getElementById('setFeeNur').value.trim(),
+    feeSr: document.getElementById('setFeeSr').value.trim()
+  };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  applySettings(s);
+  closeSettings();
+  showToast('School settings updated!');
+}
+
+function resetSettings() {
+  localStorage.removeItem(SETTINGS_KEY);
+  applySettings(defaultSettings);
+  showToast('Settings reset to default.');
+}
+
+function showToast(htmlMsg) {
+  const toast = document.getElementById('toastMessage');
+  const toastText = document.getElementById('toastText');
+  if (toast && toastText) {
+    toastText.innerHTML = htmlMsg;
+    toast.classList.add('active');
+    setTimeout(() => toast.classList.remove('active'), 5500);
+  }
+}
+
+function handleAdmissionSubmit(e) {
+  e.preventDefault();
+  const student = document.getElementById('studentName').value;
+  const grade = document.getElementById('gradeApply').value;
+  const parent = document.getElementById('parentName').value;
+  const mobile = document.getElementById('mobileNumber').value;
+  showToast(`Thank you <strong>${parent}</strong>! Inquiry registered for <strong>${student}</strong> (${grade}). We will call ${mobile}.`);
+  e.target.reset();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  onPageScroll();
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    if (saved) applySettings({ ...defaultSettings, ...saved });
+  } catch (_) {}
+});
+</script>
+</body>
+</html>

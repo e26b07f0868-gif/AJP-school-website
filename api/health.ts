@@ -1,0 +1,43 @@
+import { DatabaseNotConfiguredError, getSql } from '../lib/db.ts';
+import { jsonResponse } from '../lib/security.ts';
+
+export async function GET(): Promise<Response> {
+  const timestamp = new Date().toISOString();
+
+  try {
+    const sql = getSql();
+    await sql`SELECT 1 AS ok`;
+    return jsonResponse(
+      {
+        ok: true,
+        service: 'ajp-school-api',
+        database: 'connected',
+        timestamp,
+      },
+      200
+    );
+  } catch (err) {
+    if (err instanceof DatabaseNotConfiguredError) {
+      return jsonResponse(
+        {
+          ok: true,
+          service: 'ajp-school-api',
+          database: 'unconfigured',
+          timestamp,
+        },
+        200
+      );
+    }
+
+    console.error('[health:GET] Database check failed:', err instanceof Error ? err.message : 'unknown');
+    return jsonResponse(
+      {
+        ok: false,
+        service: 'ajp-school-api',
+        database: 'error',
+        timestamp,
+      },
+      503
+    );
+  }
+}
