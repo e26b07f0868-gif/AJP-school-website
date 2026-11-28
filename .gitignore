@@ -8,6 +8,7 @@ node_modules/
 
 # Vercel local config & build output
 .vercel/
+.impeccable/
 
 # OS & Editor files
 .DS_Store
