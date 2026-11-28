@@ -7,6 +7,12 @@ import {
   type AdmissionsStore,
 } from '../api/admissions.js';
 import {
+  buildAdmissionEmail,
+  escapeHtml,
+  getNotificationProvider,
+  type NotificationPayload,
+} from '../lib/notify.js';
+import {
   escapeCsvCell,
   normalizeMobile,
   verifyAdminToken,
@@ -242,4 +248,38 @@ test('validation helpers handle mobile normalization, constant-time auth, and CS
   assert.equal(verifyAdminToken('Bearer wrong', 'my-secret-token-value'), false);
   assert.equal(escapeCsvCell('=1+1'), "'=1+1");
   assert.equal(escapeCsvCell('Hello, "World"'), '"Hello, ""World"""');
+});
+
+test('notification builder escapes HTML and detects configured email provider', async () => {
+  assert.equal(getNotificationProvider({}), 'unconfigured');
+  assert.equal(getNotificationProvider({ RESEND_API_KEY: 're_test_123' }), 'resend');
+  assert.equal(
+    getNotificationProvider({ GMAIL_USER: 'school@gmail.com', GMAIL_APP_PASSWORD: 'abcd' }),
+    'gmail'
+  );
+  assert.equal(escapeHtml('<script>alert("x")</script>'), '&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;');
+
+  const received: NotificationPayload[] = [];
+  const store = createMockStore();
+  const res = await handlePostAdmission(
+    jsonRequest({
+      studentName: 'Meera <script>',
+      gradeApply: 'Class 1 to 5',
+      parentName: 'Sunita Devi',
+      mobileNumber: '9813214335',
+      emailAddr: 'sunita@example.com',
+      locationArea: 'Sohna',
+      whatsappOpt: true,
+    }),
+    () => store,
+    async (p) => {
+      received.push(p);
+    }
+  );
+  assert.equal(res.status, 201);
+  assert.equal(received.length, 1);
+  const mail = buildAdmissionEmail(received[0]!);
+  assert.match(mail.subject, /Meera <script>/);
+  assert.match(mail.html, /Meera &lt;script&gt;/);
+  assert.match(mail.html, /https:\/\/wa\.me\/919813214335/);
 });

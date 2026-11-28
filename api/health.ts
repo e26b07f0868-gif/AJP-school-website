@@ -1,8 +1,10 @@
 import { DatabaseNotConfiguredError, getSql } from '../lib/db.js';
+import { getNotificationProvider } from '../lib/notify.js';
 import { jsonResponse } from '../lib/security.js';
 
 export async function GET(): Promise<Response> {
   const timestamp = new Date().toISOString();
+  const notifications = getNotificationProvider();
 
   try {
     const sql = getSql();
@@ -12,6 +14,7 @@ export async function GET(): Promise<Response> {
         ok: true,
         service: 'ajp-school-api',
         database: 'connected',
+        notifications,
         timestamp,
       },
       200
@@ -23,6 +26,7 @@ export async function GET(): Promise<Response> {
           ok: true,
           service: 'ajp-school-api',
           database: 'unconfigured',
+          notifications,
           timestamp,
         },
         200
@@ -35,6 +39,7 @@ export async function GET(): Promise<Response> {
         ok: false,
         service: 'ajp-school-api',
         database: 'error',
+        notifications,
         timestamp,
       },
       503

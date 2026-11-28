@@ -1,5 +1,6 @@
-import { metric } from '@vercel/functions';
+import { metric, waitUntil } from '@vercel/functions';
 import { DatabaseNotConfiguredError, ensureSchema, getSql, type SqlClient } from '../lib/db.js';
+import { sendAdmissionNotification, type NotificationPayload } from '../lib/notify.js';
 import {
   checkRateLimit,
   getClientIp,
@@ -148,7 +149,9 @@ const MAX_BODY_BYTES = 8 * 1024; // 8 KB is plenty for an admission form
 
 export async function handlePostAdmission(
   request: Request,
-  storeFactory: () => AdmissionsStore = () => createNeonStore(getSql())
+  storeFactory: () => AdmissionsStore = () => createNeonStore(getSql()),
+  notifyFn: (payload: NotificationPayload) => Promise<unknown> = (p) =>
+    sendAdmissionNotification(p)
 ): Promise<Response> {
   const startedAt = performance.now();
   let outcome = 'error';
@@ -239,6 +242,16 @@ export async function handlePostAdmission(
 
     const referenceCode = generateReferenceCode();
     const inserted = await store.insertAdmission(data, referenceCode, ipHash);
+
+    // Send instant email notification in the background so form response stays fast
+    const notifyPromise = notifyFn({
+      referenceCode: inserted.reference_code,
+      createdAt: inserted.created_at,
+      input: data,
+    }).catch((err) => {
+      console.error('[admissions:POST] Notification error:', err instanceof Error ? err.message : 'unknown');
+    });
+    waitUntil(notifyPromise);
 
     outcome = 'success';
     metric('admissions.submitted', 1, { outcome: 'success', grade: data.gradeApply });
