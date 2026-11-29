@@ -480,11 +480,134 @@ p {
 .hero-copy > :nth-child(3) { animation-delay: 140ms; }
 
 /* ==========================================================
+   Soothing Left-to-Right School Views Slider (Below Hero)
+   ========================================================== */
+.views-strip {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-top: clamp(36px, 5vw, 56px);
+  padding-bottom: clamp(36px, 5vw, 56px);
+  overflow: hidden;
+}
+.views-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.views-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+}
+.views-head h2 .sub-tone {
+  color: var(--sub-tone);
+  font-weight: 600;
+}
+.views-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slide-nav-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.8125rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-spring);
+}
+.slide-nav-btn:hover {
+  background: var(--surface-hi);
+  border-color: var(--gold-solid);
+}
+.slide-nav-btn:active {
+  transform: scale(0.97);
+}
+.views-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+.views-rail::-webkit-scrollbar { display: none; }
+.views-rail.dragging { cursor: grabbing; user-select: none; }
+.view-slide {
+  flex: 0 0 min(82vw, 440px);
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--specular);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 240ms ease, transform 320ms var(--ease-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .view-slide:hover {
+    border-color: var(--gold-solid);
+    transform: translateY(-3px);
+  }
+  .view-slide:hover .view-slide-media img {
+    transform: scale(1.04);
+  }
+}
+.view-slide-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #060913;
+}
+.view-slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-spring);
+}
+.view-slide-media img.crop-watermark {
+  transform: scale(1.15);
+  transform-origin: center top;
+}
+.view-slide-info {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+}
+.view-slide-info strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.view-slide-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ==========================================================
    Architectural Metrics Strip
    ========================================================== */
 .fact-bar {
-  background: var(--bg-elevated);
-  border-top: 1px solid var(--border);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .fact-list {
@@ -669,7 +792,7 @@ section.band-section.alt {
 }
 
 /* ==========================================================
-   Framer Bento Grid — Pointer-Tracked Specular Cards (#programs)
+   Framer Bento Grid — Theme-Colored Four Academic Wings (#programs)
    ========================================================== */
 .bento-grid {
   display: grid;
@@ -677,11 +800,19 @@ section.band-section.alt {
   gap: 18px;
 }
 .bento-card {
+  --w-accent: var(--gold);
+  --w-bg: var(--surface);
+  --w-bg-hover: var(--surface-hover);
+  --w-border: var(--border);
+  --w-border-hover: var(--border-strong);
+  --w-pill-bg: var(--gold-soft);
+  --w-spot: rgba(240, 180, 67, 0.14);
+
   grid-column: span 6;
   position: relative;
   border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--w-bg);
+  border: 1px solid var(--w-border);
   box-shadow: var(--specular);
   padding: clamp(24px, 3vw, 36px);
   display: flex;
@@ -689,26 +820,67 @@ section.band-section.alt {
   justify-content: space-between;
   gap: 24px;
   overflow: hidden;
-  transition: border-color 220ms ease, background-color 220ms ease;
+  transition: border-color 240ms ease, background-color 240ms ease, transform 240ms var(--ease-spring);
 }
+/* Wing 1: Foundation Wing — Warm Crest Amber-Gold */
+.bento-card[data-wing="amber"] {
+  --w-accent: light-dark(#8f4f00, #f5bd4f);
+  --w-bg: light-dark(#fffaf0, #171510);
+  --w-bg-hover: light-dark(#fff5e0, #1f1c14);
+  --w-border: light-dark(rgba(180, 105, 14, 0.26), rgba(245, 189, 79, 0.28));
+  --w-border-hover: light-dark(rgba(180, 105, 14, 0.55), rgba(245, 189, 79, 0.58));
+  --w-pill-bg: light-dark(rgba(180, 105, 14, 0.12), rgba(245, 189, 79, 0.15));
+  --w-spot: rgba(245, 189, 79, 0.16);
+}
+/* Wing 2: Primary School — Botanical Emerald-Teal */
+.bento-card[data-wing="emerald"] {
+  --w-accent: light-dark(#0b6354, #3ce0c4);
+  --w-bg: light-dark(#f2fbf9, #0c1a1c);
+  --w-bg-hover: light-dark(#e6f7f3, #112427);
+  --w-border: light-dark(rgba(13, 118, 100, 0.26), rgba(60, 224, 196, 0.28));
+  --w-border-hover: light-dark(rgba(13, 118, 100, 0.55), rgba(60, 224, 196, 0.58));
+  --w-pill-bg: light-dark(rgba(13, 118, 100, 0.11), rgba(60, 224, 196, 0.14));
+  --w-spot: rgba(60, 224, 196, 0.15);
+}
+/* Wing 3: Middle Wing — Royal Cobalt-Sapphire */
+.bento-card[data-wing="sapphire"] {
+  --w-accent: light-dark(#15489c, #72b4ff);
+  --w-bg: light-dark(#f3f7ff, #0d1629);
+  --w-bg-hover: light-dark(#e8f0ff, #13203b);
+  --w-border: light-dark(rgba(29, 95, 204, 0.26), rgba(114, 180, 255, 0.28));
+  --w-border-hover: light-dark(rgba(29, 95, 204, 0.55), rgba(114, 180, 255, 0.58));
+  --w-pill-bg: light-dark(rgba(29, 95, 204, 0.11), rgba(114, 180, 255, 0.15));
+  --w-spot: rgba(114, 180, 255, 0.16);
+}
+/* Wing 4: Senior Secondary — Imperial Terracotta-Coral */
+.bento-card[data-wing="coral"] {
+  --w-accent: light-dark(#992b15, #ff8f73);
+  --w-bg: light-dark(#fff5f2, #1b1214);
+  --w-bg-hover: light-dark(#ffebe5, #25171a);
+  --w-border: light-dark(rgba(185, 56, 30, 0.26), rgba(255, 143, 115, 0.28));
+  --w-border-hover: light-dark(rgba(185, 56, 30, 0.55), rgba(255, 143, 115, 0.58));
+  --w-pill-bg: light-dark(rgba(185, 56, 30, 0.11), rgba(255, 143, 115, 0.15));
+  --w-spot: rgba(255, 143, 115, 0.16);
+}
+
 @media (min-width: 960px) {
   .bento-card.wide { grid-column: span 7; }
   .bento-card.narrow { grid-column: span 5; }
 }
-/* Subtle Framer radial pointer spotlight inside surface (zero outer glow) */
 .bento-card::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(240, 180, 67, 0.09), transparent 65%);
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 0%), var(--w-spot), transparent 68%);
   transition: opacity 260ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .bento-card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
+    border-color: var(--w-border-hover);
+    background: var(--w-bg-hover);
+    transform: translateY(-3px);
   }
   .bento-card:hover::before { opacity: 1; }
 }
@@ -718,10 +890,14 @@ section.band-section.alt {
   z-index: 1;
 }
 .wing-meta {
+  display: inline-block;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--gold);
-  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--w-accent);
+  background: var(--w-pill-bg);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
 }
 .bento-card h3 {
   font-size: clamp(1.375rem, 2.2vw, 1.75rem);
@@ -740,15 +916,25 @@ section.band-section.alt {
   color: var(--ink);
   font-size: 0.9375rem;
 }
+.wing-points li::marker {
+  color: var(--w-accent);
+}
 .wing-action {
-  display: inline-block;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  background: var(--w-pill-bg);
+  border: 1px solid var(--w-border);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--w-accent);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.wing-action:hover {
+  border-color: var(--w-border-hover);
 }
 
 /* ==========================================================
@@ -786,29 +972,44 @@ section.band-section.alt {
 }
 
 /* ==========================================================
-   Sports Academy Bento (#sports)
+   Sports Academy — Interactive 3D Perspective Hover Tiles (#sports)
    ========================================================== */
 .sports-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
+  gap: 22px;
+}
+.sport-3d-stage {
+  grid-column: span 2;
+  perspective: 1100px;
+  min-height: 370px;
+}
+.sport-3d-stage.featured {
+  grid-column: span 2;
+  min-height: 370px;
 }
 .sport-card {
-  grid-column: span 2;
   position: relative;
-  min-height: 350px;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
   border-radius: var(--r-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 28px;
+  justify-content: space-between;
+  padding: 26px;
   background: #0b1020;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: border-color 240ms ease, box-shadow 260ms ease;
+  will-change: transform;
 }
-.sport-card.featured {
-  grid-column: span 3;
-  min-height: 390px;
+.sport-3d-stage:hover .sport-card {
+  border-color: rgba(240, 180, 67, 0.55);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.52);
 }
 .sport-card img {
   position: absolute;
@@ -816,22 +1017,44 @@ section.band-section.alt {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-spring);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.09);
+  transition: transform 280ms var(--ease-spring);
 }
 .sport-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 9, 19, 0.06) 0%, rgba(6, 9, 19, 0.44) 48%, rgba(6, 9, 19, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 19, 0.22) 0%, rgba(6, 9, 19, 0.45) 46%, rgba(6, 9, 19, 0.93) 100%);
   pointer-events: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .sport-card:hover img { transform: scale(1.03); }
+.sport-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--glare-o, 0);
+  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.22), transparent 65%);
+  transition: opacity 240ms ease;
 }
-.sport-card h3,
-.sport-card p {
+.sport-badge-top {
   position: relative;
   z-index: 2;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 9, 19, 0.72);
+  border: 1px solid rgba(240, 180, 67, 0.42);
+  color: var(--gold-solid);
+  font-size: 0.75rem;
+  font-weight: 700;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform: translateZ(24px);
+}
+.sport-card-content {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(30px);
 }
 .sport-card h3 {
   font-size: clamp(1.375rem, 2vw, 1.65rem);
@@ -841,7 +1064,7 @@ section.band-section.alt {
 .sport-card p {
   font-size: 0.9375rem;
   color: #dce3f2;
-  max-width: 38ch;
+  max-width: 40ch;
 }
 
 /* ==========================================================
@@ -1403,10 +1626,10 @@ section.band-section.alt {
   .sports-grid {
     grid-template-columns: 1fr;
   }
-  .sport-card,
-  .sport-card.featured {
+  .sport-3d-stage,
+  .sport-3d-stage.featured {
     grid-column: span 1;
-    min-height: 300px;
+    min-height: 320px;
   }
   .photo-tile,
   .photo-tile.span-7,
@@ -1522,6 +1745,100 @@ section.band-section.alt {
     </div>
   </section>
 
+  <!-- Soothing Left-to-Right School & Master Plan Views Slider (Right Below Hero) -->
+  <section class="views-strip" id="campus-views" aria-label="School perspectives and architectural views">
+    <div class="wrap views-head">
+      <h2>Campus from every perspective. <span class="sub-tone">Slide left to right across our buildings and 28,140 sq.ft. sports master plan.</span></h2>
+      <div class="views-controls">
+        <button class="slide-nav-btn" id="viewsPrevBtn" type="button" aria-label="Scroll views left">← Prev</button>
+        <button class="slide-nav-btn" id="viewsGlideBtn" type="button" aria-pressed="false">Pause glide</button>
+        <button class="slide-nav-btn" id="viewsNextBtn" type="button" aria-label="Scroll views right">Next →</button>
+      </div>
+    </div>
+
+    <div class="views-rail" id="viewsRail" tabindex="0" aria-label="Horizontal school views gallery">
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/concept-facade.jpg" alt="Front architectural elevation of the main A.J.P. School academic block">
+        </div>
+        <div class="view-slide-info">
+          <strong>Main Academic Block · Front View</strong>
+          <span class="view-slide-tag">Elevation</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/sports-aerial-view.jpg" alt="Aerial 3D master plan of the 28,140 sq.ft. AJP Sports Club">
+        </div>
+        <div class="view-slide-info">
+          <strong>AJP Sports Club · Aerial View</strong>
+          <span class="view-slide-tag">28,140 sq.ft.</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/sports-front-view.jpg" alt="Front entrance gate concept of the AJP Sports Club" loading="lazy">
+        </div>
+        <div class="view-slide-info">
+          <strong>Sports Complex · Main Gate View</strong>
+          <span class="view-slide-tag">Front Concept</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img class="crop-watermark" src="assets/concept-corridor.jpg" alt="Interior learning corridor and crest wall at A.J.P. School" loading="lazy">
+        </div>
+        <div class="view-slide-info">
+          <strong>Academic Learning Corridor</strong>
+          <span class="view-slide-tag">Interior Wing</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/sports-badminton-view.jpg" alt="3D top view of the 5,200 sq.ft. indoor badminton hall, gym, and reception" loading="lazy">
+        </div>
+        <div class="view-slide-info">
+          <strong>Indoor Badminton &amp; Gym Wing</strong>
+          <span class="view-slide-tag">5,200 sq.ft.</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/sports-pool-court-view.jpg" alt="3D view of the swimming pool and volleyball court extension" loading="lazy">
+        </div>
+        <div class="view-slide-info">
+          <strong>Swimming Pool &amp; Volleyball Zone</strong>
+          <span class="view-slide-tag">3,150 sq.ft.</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/entrance.jpg" alt="Main entrance porch of A.J.P. School decorated with marigold garlands" loading="lazy">
+        </div>
+        <div class="view-slide-info">
+          <strong>Ceremonial Entrance Porch</strong>
+          <span class="view-slide-tag">Courtyard</span>
+        </div>
+      </article>
+
+      <article class="view-slide">
+        <div class="view-slide-media">
+          <img src="assets/field.jpg" alt="Open six-acre green playground and turf at A.J.P. School" loading="lazy">
+        </div>
+        <div class="view-slide-info">
+          <strong>Six-Acre Green Grounds</strong>
+          <span class="view-slide-tag">South View</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- Architectural Fact Strip -->
   <div class="fact-bar" aria-label="Key school facts">
     <div class="wrap">
@@ -1592,7 +1909,7 @@ section.band-section.alt {
       </div>
 
       <div class="bento-grid">
-        <article class="bento-card wide">
+        <article class="bento-card wide" data-wing="amber">
           <div class="bento-body">
             <div class="wing-meta">Ages 3 to 6 · Pre-Nursery, Nursery &amp; KG</div>
             <h3>Foundation Wing</h3>
@@ -1608,7 +1925,7 @@ section.band-section.alt {
           </div>
         </article>
 
-        <article class="bento-card narrow">
+        <article class="bento-card narrow" data-wing="emerald">
           <div class="bento-body">
             <div class="wing-meta">Classes I to V</div>
             <h3>Primary School</h3>
@@ -1624,7 +1941,7 @@ section.band-section.alt {
           </div>
         </article>
 
-        <article class="bento-card narrow">
+        <article class="bento-card narrow" data-wing="sapphire">
           <div class="bento-body">
             <div class="wing-meta">Classes VI to VIII</div>
             <h3>Middle Wing</h3>
@@ -1640,7 +1957,7 @@ section.band-section.alt {
           </div>
         </article>
 
-        <article class="bento-card wide">
+        <article class="bento-card wide" data-wing="coral">
           <div class="bento-body">
             <div class="wing-meta">Classes IX to XII · CBSE Pattern</div>
             <h3>Senior Secondary</h3>
@@ -1687,44 +2004,86 @@ section.band-section.alt {
     </div>
   </section>
 
-  <!-- Sports Academy -->
+  <!-- Sports Academy — 3D Perspective Hover Tiles -->
   <section class="band-section alt" id="sports">
     <div class="wrap">
       <div class="section-head">
-        <h2>Six acres built for regional sport. <span class="sub-tone">Daily coaching from grassroots fitness to state meets.</span></h2>
-        <p class="lead">Physical grit and teamwork sit beside academics. A.J.P. athletes regularly represent Gurugram in district, Haryana state, and national tournaments.</p>
+        <h2>AJP Sports Club &amp; six-acre arena. <span class="sub-tone">28,140 sq.ft. master-planned complex in interactive 3D tiles.</span></h2>
+        <p class="lead">Hover across each 3D facility tile below — featuring a 200m perimeter running track with zero vehicle crossings, indoor badminton &amp; gym hall, twin-lane cricket box, swimming pool, and volleyball courts.</p>
       </div>
 
       <div class="sports-grid">
-        <article class="sport-card featured">
-          <img src="assets/field.jpg" alt="Six-acre green playground at A.J.P. School, Sohna" loading="lazy">
-          <h3>Cricket and Turf Ground</h3>
-          <p>Standardised practice pitch, dedicated nets, and certified coaches mentoring U-14 and U-17 school teams.</p>
-        </article>
+        <div class="sport-3d-stage featured">
+          <article class="sport-card">
+            <img src="assets/sports-aerial-view.jpg" alt="Aerial 3D master plan of the 28,140 sq.ft. AJP Sports Club" loading="lazy">
+            <span class="sport-glare" aria-hidden="true"></span>
+            <span class="sport-badge-top">28,140 sq.ft. Master Plan</span>
+            <div class="sport-card-content">
+              <h3>AJP Sports Club Complex</h3>
+              <p>Complete master-planned sports hub with separate pedestrian and vehicle entries, 3,000 sq.ft. parking, and green expansion zone.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="sport-card featured">
-          <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
-          <h3>Kabaddi Arena</h3>
-          <p>Padded indoor mats and traditional soil courts carrying forward Haryana's sporting pride and state medalists.</p>
-        </article>
+        <div class="sport-3d-stage featured">
+          <article class="sport-card">
+            <img src="assets/sports-badminton-view.jpg" alt="5,200 sq.ft. Indoor Badminton Hall and Gym wing" loading="lazy">
+            <span class="sport-glare" aria-hidden="true"></span>
+            <span class="sport-badge-top">5,200 sq.ft. Indoor Hall</span>
+            <div class="sport-card-content">
+              <h3>Indoor Badminton &amp; Gym</h3>
+              <p>Two indoor synthetic badminton courts, fitness gym, reception lobby, washrooms, changing rooms, and spectator seating.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="sport-card">
-          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" alt="Athletics running track" loading="lazy">
-          <h3>Track and Field</h3>
-          <p>200m running tracks, long-jump pits, and shot-put rings developing raw stamina and speed.</p>
-        </article>
+        <div class="sport-3d-stage">
+          <article class="sport-card">
+            <img src="assets/sports-cricket-view.jpg" alt="2,600 sq.ft. Twin-Lane Cricket Box arena" loading="lazy">
+            <span class="sport-glare" aria-hidden="true"></span>
+            <span class="sport-badge-top">2,600 sq.ft. · 2 Lanes</span>
+            <div class="sport-card-content">
+              <h3>Cricket Box Arena</h3>
+              <p>Enclosed twin-lane turf cricket nets with dedicated player benches, washroom block, and certified U-14/U-17 coaching.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="sport-card">
-          <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Volleyball court match" loading="lazy">
-          <h3>Volleyball and Badminton</h3>
-          <p>Floodlit outdoor volleyball courts and indoor synthetic badminton courts for all-weather training.</p>
-        </article>
+        <div class="sport-3d-stage">
+          <article class="sport-card">
+            <img src="assets/sports-pool-court-view.jpg" alt="Swimming Pool and Volleyball Court extension" loading="lazy">
+            <span class="sport-glare" aria-hidden="true"></span>
+            <span class="sport-badge-top">1,350 + 1,800 sq.ft.</span>
+            <div class="sport-card-content">
+              <h3>Swimming Pool &amp; Volleyball</h3>
+              <p>1,350 sq.ft. swimming pool with changing rooms beside an 1,800 sq.ft. floodlit volleyball court extension.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="sport-card">
-          <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Morning yoga session" loading="lazy">
-          <h3>Yoga and Self-Defense</h3>
-          <p>Daily morning Pranayama assemblies and Taekwondo training for focus, balance, and confidence.</p>
-        </article>
+        <div class="sport-3d-stage">
+          <article class="sport-card">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" alt="200m perimeter running track loop" loading="lazy">
+            <span class="sport-glare" aria-hidden="true"></span>
+            <span class="sport-badge-top">8,000 sq.ft. · 200m Loop</span>
+            <div class="sport-card-content">
+              <h3>Perimeter Running Track</h3>
+              <p>3.5m-wide rounded-rectangle track (190–200m loop) encircling the entire sports club with safe pedestrian-only crossings.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="sport-3d-stage">
+          <article class="sport-card">
+            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
+            <span class="sport-glare" aria-hidden="true"></span>
+            <span class="sport-badge-top">State Medalist Coaching</span>
+            <div class="sport-card-content">
+              <h3>Kabaddi &amp; Martial Arts Arena</h3>
+              <p>Padded indoor mats, traditional soil practice courts, and morning Taekwondo sessions honoring Haryana's sporting heritage.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -2568,7 +2927,8 @@ new IntersectionObserver(entries => {
 }, { threshold: 0.3 }).observe($('#film'));
 
 /* ==========================================================
-   5. Framer Bento Card Radial Pointer Tracking
+   5. Framer Bento Card Radial Pointer Tracking + 3D Sports Tiles
+      + Soothing Left-to-Right Campus Views Glide
    ========================================================== */
 if (finePointer) {
   $$('.bento-card').forEach(card => {
@@ -2578,7 +2938,165 @@ if (finePointer) {
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
     }, { passive: true });
   });
+
+  // Smooth spring-damped 3D perspective hover tiles for Sports Club
+  if (!reduceMotion) {
+    $$('.sport-3d-stage').forEach(stage => {
+      const card = stage.querySelector('.sport-card');
+      if (!card) return;
+      let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
+      let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0;
+      let hovering = false, raf = 0;
+
+      function tick3d() {
+        raf = 0;
+        curRx += (targetRx - curRx) * 0.14;
+        curRy += (targetRy - curRy) * 0.14;
+        curPx += (targetPx - curPx) * 0.14;
+        curPy += (targetPy - curPy) * 0.14;
+
+        card.style.setProperty('--rx', `${curRx.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${curRy.toFixed(2)}deg`);
+        card.style.setProperty('--px', `${curPx.toFixed(1)}px`);
+        card.style.setProperty('--py', `${curPy.toFixed(1)}px`);
+
+        const stillMoving =
+          Math.abs(targetRx - curRx) > 0.04 ||
+          Math.abs(targetRy - curRy) > 0.04 ||
+          Math.abs(targetPx - curPx) > 0.1 ||
+          Math.abs(targetPy - curPy) > 0.1;
+
+        if (hovering || stillMoving) {
+          raf = requestAnimationFrame(tick3d);
+        } else {
+          card.style.removeProperty('--rx');
+          card.style.removeProperty('--ry');
+          card.style.removeProperty('--px');
+          card.style.removeProperty('--py');
+        }
+      }
+
+      stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width);
+        const ny = (e.clientY - r.top) / Math.max(1, r.height);
+        targetRy = (nx - 0.5) * 14;   // -7deg to +7deg horizontal 3D tilt
+        targetRx = (0.5 - ny) * 12;   // -6deg to +6deg vertical 3D tilt
+        targetPx = (0.5 - nx) * 14;   // inner photo depth parallax
+        targetPy = (0.5 - ny) * 12;
+        card.style.setProperty('--gx', `${(nx * 100).toFixed(1)}%`);
+        card.style.setProperty('--gy', `${(ny * 100).toFixed(1)}%`);
+        card.style.setProperty('--glare-o', '1');
+        hovering = true;
+        if (!raf) raf = requestAnimationFrame(tick3d);
+      }, { passive: true });
+
+      stage.addEventListener('pointerleave', () => {
+        hovering = false;
+        targetRx = 0;
+        targetRy = 0;
+        targetPx = 0;
+        targetPy = 0;
+        card.style.setProperty('--glare-o', '0');
+        if (!raf) raf = requestAnimationFrame(tick3d);
+      });
+    });
+  }
 }
+
+// Soothing Left-to-Right Campus & Master Plan Views Slider
+(function initCampusViewsSlider() {
+  const rail = $('#viewsRail');
+  const prevBtn = $('#viewsPrevBtn');
+  const nextBtn = $('#viewsNextBtn');
+  const glideBtn = $('#viewsGlideBtn');
+  if (!rail) return;
+
+  let userPaused = reduceMotion;
+  let pointerInside = false;
+  let isDragging = false;
+  let startX = 0;
+  let startScroll = 0;
+  let direction = 1; // 1 = left-to-right scroll, -1 = gentle return
+  let inView = false;
+  let rafId = 0;
+
+  if (reduceMotion && glideBtn) {
+    glideBtn.textContent = 'Play glide';
+    glideBtn.setAttribute('aria-pressed', 'true');
+  }
+
+  function stepGlide() {
+    rafId = 0;
+    if (!inView || userPaused || pointerInside || isDragging || document.hidden) return;
+    const maxScroll = rail.scrollWidth - rail.clientWidth;
+    if (maxScroll > 4) {
+      rail.scrollLeft += direction * 0.55;
+      if (rail.scrollLeft >= maxScroll - 2) direction = -1;
+      else if (rail.scrollLeft <= 2) direction = 1;
+    }
+    rafId = requestAnimationFrame(stepGlide);
+  }
+
+  function wakeGlide() {
+    if (!rafId && inView && !userPaused && !pointerInside && !isDragging && !document.hidden) {
+      rafId = requestAnimationFrame(stepGlide);
+    }
+  }
+
+  rail.addEventListener('pointerenter', () => { pointerInside = true; });
+  rail.addEventListener('pointerleave', () => {
+    pointerInside = false;
+    isDragging = false;
+    rail.classList.remove('dragging');
+    wakeGlide();
+  });
+
+  rail.addEventListener('pointerdown', e => {
+    isDragging = true;
+    startX = e.clientX;
+    startScroll = rail.scrollLeft;
+    rail.classList.add('dragging');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    rail.scrollLeft = startScroll - (e.clientX - startX);
+  }, { passive: true });
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    rail.classList.remove('dragging');
+    wakeGlide();
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      rail.scrollBy({ left: -420, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      rail.scrollBy({ left: 420, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+  if (glideBtn) {
+    glideBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      glideBtn.textContent = userPaused ? 'Play glide' : 'Pause glide';
+      glideBtn.setAttribute('aria-pressed', String(userPaused));
+      if (!userPaused) wakeGlide();
+    });
+  }
+
+  new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    if (inView) wakeGlide();
+  }, { rootMargin: '15% 0px' }).observe(rail);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) wakeGlide();
+  });
+})();
 
 /* ==========================================================
    6. Wing Grade Preselection & Live Admissions API
