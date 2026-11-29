@@ -1094,6 +1094,45 @@ section.band-section.alt {
   color: var(--sub-tone);
   font-weight: 600;
 }
+.blender-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.blender-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(234, 118, 0, 0.12);
+  border: 1px solid rgba(234, 118, 0, 0.35);
+  color: #ff9838;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.blender-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 160ms ease;
+}
+.blender-dl-btn:hover {
+  background: var(--surface-hi);
+  color: var(--ink);
+  border-color: var(--gold-solid);
+  transform: translateY(-1px);
+}
 .model-3d-toolbar {
   display: flex;
   align-items: center;
@@ -1123,6 +1162,51 @@ section.band-section.alt {
   background: var(--surface-hi);
   color: var(--ink);
   border-color: var(--gold-solid);
+}
+.zone-pill kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  margin-right: 4px;
+  font-size: 0.6875rem;
+  font-family: var(--font-mono, monospace);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  color: var(--muted);
+}
+.model-shading-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(11, 21, 36, 0.65);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.shading-pill {
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sub-tone);
+  font: 600 0.75rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+.shading-pill:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+}
+.shading-pill.active {
+  background: var(--surface-hi);
+  color: var(--gold-solid);
+  border-color: rgba(240, 180, 67, 0.32);
+}
+.shading-pill.flood-active {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border-color: #fbbf24;
 }
 .model-zoom-controls {
   display: flex;
@@ -2212,25 +2296,46 @@ section.band-section.alt {
       <div class="model-3d-shell" id="sportsModelShell">
         <div class="model-3d-header">
           <div>
-            <h3>Interactive 3D Model — AJP Sports Club (28,140 sq.ft.). <span class="sub-tone">Zoom in, zoom out, and orbit from the top-down master plan view.</span></h3>
+            <h3>Interactive 3D Model — AJP Sports Club (28,140 sq.ft.). <span class="sub-tone">Blender 3D Viewport with EEVEE PBR, Clay Maquette, and Wireframe modes.</span></h3>
+          </div>
+          <div class="blender-badge-wrap">
+            <span class="blender-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+              <span>Blender 3D</span>
+            </span>
+            <a href="assets/ajp-sports-club.blend" download="ajp-sports-club.blend" class="blender-dl-btn" title="Download Blender 3D Source File (.blend)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>.blend</span>
+            </a>
+            <a href="assets/ajp-sports-club.glb" download="ajp-sports-club.glb" class="blender-dl-btn" title="Download 3D Model (.glb)">
+              <span>.glb</span>
+            </a>
           </div>
         </div>
 
         <div class="model-3d-toolbar">
           <div class="model-zone-pills" role="group" aria-label="3D camera views and zones">
-            <button class="zone-pill" type="button" data-cam="top" aria-pressed="true">Top Master View</button>
-            <button class="zone-pill" type="button" data-cam="aerial" aria-pressed="false">3D Aerial Angle</button>
+            <button class="zone-pill" type="button" data-cam="top" aria-pressed="true"><kbd>7</kbd> Top Master View</button>
+            <button class="zone-pill" type="button" data-cam="aerial" aria-pressed="false"><kbd>0</kbd> 3D Aerial Angle</button>
+            <button class="zone-pill" type="button" data-cam="front" aria-pressed="false"><kbd>1</kbd> Front Gate</button>
             <button class="zone-pill" type="button" data-cam="badminton" aria-pressed="false">Badminton &amp; Gym (5,200 sq.ft.)</button>
             <button class="zone-pill" type="button" data-cam="cricket" aria-pressed="false">Cricket Box (2,600 sq.ft.)</button>
             <button class="zone-pill" type="button" data-cam="pool" aria-pressed="false">Swimming Pool (1,350 sq.ft.)</button>
             <button class="zone-pill" type="button" data-cam="volleyball" aria-pressed="false">Volleyball (1,800 sq.ft.)</button>
           </div>
 
+          <div class="model-shading-pills" role="group" aria-label="Blender shading render modes">
+            <button class="shading-pill active" type="button" data-shade="pbr" title="Blender PBR Realistic Shading (Key: P)">PBR Render</button>
+            <button class="shading-pill" type="button" data-shade="clay" title="Architectural Clay Maquette (Key: C)">Clay</button>
+            <button class="shading-pill" type="button" data-shade="wire" title="CAD Wireframe Topology (Key: W)">Wireframe</button>
+            <button class="shading-pill" type="button" id="modelLightToggle" title="Toggle Stadium Evening Floodlights (Key: L)">💡 Floodlights</button>
+          </div>
+
           <div class="model-zoom-controls">
             <button class="slide-nav-btn" id="modelZoomOut" type="button" aria-label="Zoom out 3D model">− Zoom Out</button>
             <span class="zoom-readout" id="modelZoomReadout">100%</span>
             <button class="slide-nav-btn" id="modelZoomIn" type="button" aria-label="Zoom in 3D model">+ Zoom In</button>
-            <button class="slide-nav-btn" id="modelResetView" type="button">Reset Top View</button>
+            <button class="slide-nav-btn" id="modelResetView" type="button">Reset</button>
           </div>
         </div>
 
@@ -2247,7 +2352,7 @@ section.band-section.alt {
         </div>
 
         <div class="model-3d-footer">
-          <p>Drag to rotate or tilt in 3D · Use mouse wheel, pinch, or <strong>+ / −</strong> buttons to zoom in and out · Click any zone tag to focus.</p>
+          <p>Blender Viewport Controls: Drag to orbit/tilt · Scroll or <strong>+ / −</strong> to zoom · Shortcuts: <strong>7</strong> Top View · <strong>1</strong> Front · <strong>0</strong> Aerial · <strong>P</strong> PBR · <strong>C</strong> Clay · <strong>W</strong> Wireframe · <strong>L</strong> Floodlights</p>
           <span class="stage-stat">Fit Body · Sharp Mind · Strong Future</span>
         </div>
       </div>
@@ -2591,6 +2696,7 @@ section.band-section.alt {
 </div>
 
 <script src="assets/three.min.js"></script>
+<script src="assets/GLTFLoader.js"></script>
 <script>
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -3690,10 +3796,115 @@ if (finePointer) {
     addTree(10.5, z, 0.78);
   });
 
+  // 6. BLENDER VIEWPORT MODES & STADIUM FLOODLIGHTS
+  const shadeBtns = $$('.shading-pill[data-shade]');
+  const lightBtn = $('#modelLightToggle');
+  let currentShade = 'pbr';
+  let floodlightsOn = false;
+
+  // Cache original PBR materials of all meshes for instant Blender shader switching
+  const meshOriginalMats = new Map();
+  scene.traverse(obj => {
+    if (obj.isMesh && obj.material) {
+      meshOriginalMats.set(obj, obj.material);
+    }
+  });
+
+  const clayMat = new THREE.MeshStandardMaterial({
+    color: 0xd6d1c7,
+    roughness: 0.92,
+    metalness: 0.02
+  });
+  const wireMat = new THREE.MeshBasicMaterial({
+    color: 0x38bdf8,
+    wireframe: true
+  });
+
+  function setShading(mode) {
+    currentShade = mode;
+    shadeBtns.forEach(b => b.classList.toggle('active', b.dataset.shade === mode));
+    scene.traverse(obj => {
+      if (!obj.isMesh) return;
+      if (mode === 'pbr') {
+        const orig = meshOriginalMats.get(obj);
+        if (orig) obj.material = orig;
+      } else if (mode === 'clay') {
+        obj.material = clayMat;
+      } else if (mode === 'wire') {
+        obj.material = wireMat;
+      }
+    });
+    wakeModel();
+  }
+
+  shadeBtns.forEach(btn => {
+    btn.addEventListener('click', () => setShading(btn.dataset.shade));
+  });
+
+  // 4 Stadium Floodlight Towers (outside 200m track loop)
+  const floodlightGroup = new THREE.Group();
+  scene.add(floodlightGroup);
+
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 });
+  const spotLights = [];
+  const floodTowerPositions = [
+    { x: -58, z: -38, tx: -18, tz: -10 },
+    { x:  58, z: -38, tx:  18, tz: -10 },
+    { x: -58, z:  26, tx: -18, tz:  10 },
+    { x:  58, z:  26, tx:  18, tz:  10 }
+  ];
+
+  floodTowerPositions.forEach(pos => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.55, 18, 7), poleMat);
+    pole.position.set(pos.x, 9, pos.z);
+    pole.castShadow = true;
+
+    const crossArm = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 0.8), poleMat);
+    crossArm.position.set(pos.x, 18, pos.z);
+
+    const spot = new THREE.SpotLight(0xfff7e6, 0);
+    spot.position.set(pos.x, 18, pos.z);
+    spot.target.position.set(pos.tx, 0, pos.tz);
+    spot.angle = Math.PI / 3.2;
+    spot.penumbra = 0.65;
+    spot.distance = 190;
+    spot.castShadow = true;
+    spot.shadow.mapSize.width = 1024;
+    spot.shadow.mapSize.height = 1024;
+
+    scene.add(spot.target);
+    floodlightGroup.add(pole, crossArm, spot);
+    spotLights.push(spot);
+  });
+
+  function toggleFloodlights(forceState) {
+    floodlightsOn = typeof forceState === 'boolean' ? forceState : !floodlightsOn;
+    if (lightBtn) {
+      lightBtn.classList.toggle('flood-active', floodlightsOn);
+      lightBtn.setAttribute('aria-pressed', String(floodlightsOn));
+    }
+    spotLights.forEach(s => {
+      s.intensity = floodlightsOn ? 2.6 : 0;
+    });
+    if (floodlightsOn) {
+      scene.background.setHex(0x030712);
+      scene.fog.color.setHex(0x030712);
+      sun.intensity = 0.12;
+    } else {
+      scene.background.setHex(0x0b1524);
+      scene.fog.color.setHex(0x0b1524);
+      sun.intensity = 1.35;
+    }
+    wakeModel();
+  }
+
+  if (lightBtn) lightBtn.addEventListener('click', () => toggleFloodlights());
+
   // Camera Orbit / Zoom State — starts in Top-Down Master Plan View matching uploaded image
   const presets = {
     top:        { tx: 0,   tz: -2,  yaw: 0,     pitch: 1.36, dist: 102 },
     aerial:     { tx: 0,   tz: -2,  yaw: 0.28,  pitch: 0.82, dist: 108 },
+    front:      { tx: 0,   tz: 12,  yaw: 0,     pitch: 0.45, dist: 72 },
     badminton:  { tx: -33, tz: -6,  yaw: 0.18,  pitch: 0.92, dist: 54 },
     cricket:    { tx: -3,  tz: -6,  yaw: -0.14, pitch: 0.88, dist: 52 },
     pool:       { tx: 31,  tz: -18, yaw: -0.22, pitch: 0.90, dist: 44 },
@@ -3740,6 +3951,22 @@ if (finePointer) {
   if (zoomInBtn) zoomInBtn.addEventListener('click', () => zoomBy(-14));
   if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomBy(14));
   if (resetBtn) resetBtn.addEventListener('click', () => setPreset('top'));
+
+  // Keyboard Shortcuts (Blender Numpad 7 / 1 / 0, Shading P / C / W, Floodlights L)
+  window.addEventListener('keydown', e => {
+    // Ignore when typing in form inputs
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+    const key = e.key.toLowerCase();
+    if (key === '7') setPreset('top');
+    else if (key === '1') setPreset('front');
+    else if (key === '0') setPreset('aerial');
+    else if (key === 'p') setShading('pbr');
+    else if (key === 'c') setShading('clay');
+    else if (key === 'w') setShading('wire');
+    else if (key === 'l') toggleFloodlights();
+    else if (key === '+' || key === '=') zoomBy(-14);
+    else if (key === '-' || key === '_') zoomBy(14);
+  });
 
   // Mouse wheel & pinch zoom on the 3D stage
   stage.addEventListener('wheel', e => {
@@ -3805,6 +4032,12 @@ if (finePointer) {
     camera.position.set(camX, camY, camZ);
     camera.lookAt(camState.tx, 0, camState.tz);
 
+    // Subtle swimming pool water animation
+    if (poolWater && poolWater.material && poolWater.material.map && currentShade === 'pbr') {
+      const wt = performance.now() * 0.00018;
+      poolWater.material.map.offset.set(wt % 1, (wt * 0.6) % 1);
+    }
+
     renderer.render(scene, camera);
 
     // Project 3D zone pins onto 2D screen coordinates
@@ -3826,7 +4059,8 @@ if (finePointer) {
       Math.abs(camTarget.pitch - camState.pitch) > 0.002 ||
       Math.abs(camTarget.dist - camState.dist) > 0.05;
 
-    if (dragging || settling) {
+    // Keep animating smoothly if settling or if active in view for water ripples
+    if (dragging || settling || (inView && currentShade === 'pbr')) {
       rafId = requestAnimationFrame(renderModel);
     }
   }
