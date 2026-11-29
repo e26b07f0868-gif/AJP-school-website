@@ -972,99 +972,237 @@ section.band-section.alt {
 }
 
 /* ==========================================================
-   Sports Academy — Interactive 3D Perspective Hover Tiles (#sports)
+   Sports Section — 3D Circular Orbiting Tiles + Zoomable 3D Model
    ========================================================== */
-.sports-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 22px;
+.sports-3d-carousel-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: 12px;
+  padding-bottom: 16px;
 }
-.sport-3d-stage {
-  grid-column: span 2;
-  perspective: 1100px;
-  min-height: 370px;
+.carousel-3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.sport-3d-stage.featured {
-  grid-column: span 2;
-  min-height: 370px;
-}
-.sport-card {
+.carousel-3d-viewport {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: inherit;
+  height: 440px;
+  perspective: 1400px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+.carousel-3d-viewport.dragging {
+  cursor: grabbing;
+}
+.carousel-3d-ring {
+  position: relative;
+  width: min(78vw, 330px);
+  height: 380px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.sport-orbit-tile {
+  position: absolute;
+  inset: 0;
   border-radius: var(--r-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 26px;
   background: #0b1020;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
   transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  backface-visibility: visible;
+  cursor: pointer;
   transition: border-color 240ms ease, box-shadow 260ms ease;
-  will-change: transform;
 }
-.sport-3d-stage:hover .sport-card {
-  border-color: rgba(240, 180, 67, 0.55);
-  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.52);
+.sport-orbit-tile.is-front {
+  border-color: rgba(240, 180, 67, 0.72);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.62);
 }
-.sport-card img {
+.sport-orbit-tile:hover {
+  border-color: var(--gold-solid);
+}
+.sport-orbit-tile img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.09);
-  transition: transform 280ms var(--ease-spring);
+  transition: transform 420ms var(--ease-spring);
 }
-.sport-card::after {
+.sport-orbit-tile:hover img {
+  transform: scale(1.07);
+}
+.sport-orbit-tile::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 9, 19, 0.22) 0%, rgba(6, 9, 19, 0.45) 46%, rgba(6, 9, 19, 0.93) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 19, 0.1) 0%, rgba(6, 9, 19, 0.48) 46%, rgba(6, 9, 19, 0.94) 100%);
   pointer-events: none;
 }
-.sport-glare {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: var(--glare-o, 0);
-  background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.22), transparent 65%);
-  transition: opacity 240ms ease;
-}
-.sport-badge-top {
+.sport-orbit-body {
   position: relative;
   z-index: 2;
-  align-self: flex-start;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(6, 9, 19, 0.72);
-  border: 1px solid rgba(240, 180, 67, 0.42);
-  color: var(--gold-solid);
-  font-size: 0.75rem;
-  font-weight: 700;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   transform: translateZ(24px);
 }
-.sport-card-content {
-  position: relative;
-  z-index: 2;
-  transform: translateZ(30px);
-}
-.sport-card h3 {
-  font-size: clamp(1.375rem, 2vw, 1.65rem);
+.sport-orbit-tile h3 {
+  font-size: 1.5rem;
   color: #ffffff;
   margin-bottom: 8px;
 }
-.sport-card p {
+.sport-orbit-tile p {
   font-size: 0.9375rem;
   color: #dce3f2;
-  max-width: 40ch;
+  max-width: 34ch;
+}
+
+/* Interactive 3D Architectural Model (AJP Sports Club 28,140 sq.ft.) */
+.model-3d-shell {
+  margin-top: clamp(44px, 6vw, 72px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: var(--specular);
+}
+.model-3d-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.model-3d-header h3 {
+  font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+  line-height: 1.15;
+}
+.model-3d-header h3 .sub-tone {
+  color: var(--sub-tone);
+  font-weight: 600;
+}
+.model-3d-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.model-zone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.zone-pill {
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--muted);
+  font: 600 0.8125rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.zone-pill:hover,
+.zone-pill[aria-pressed="true"] {
+  background: var(--surface-hi);
+  color: var(--ink);
+  border-color: var(--gold-solid);
+}
+.model-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zoom-readout {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 54px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.model-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 60vh, 600px);
+  padding: 18px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #08111e;
+  border: 1px solid var(--border);
+  cursor: grab;
+  touch-action: none;
+}
+.model-3d-stage.dragging {
+  cursor: grabbing;
+}
+.model-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.model-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.model-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(6, 9, 19, 0.82);
+  border: 1px solid rgba(240, 180, 67, 0.48);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.model-pin:hover {
+  background: rgba(20, 29, 53, 0.95);
+  border-color: var(--gold-solid);
+}
+.model-pin strong {
+  color: var(--gold-solid);
+  margin-left: 4px;
+}
+.model-3d-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+.model-3d-footer p {
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* ==========================================================
@@ -1622,14 +1760,19 @@ section.band-section.alt {
 @media (max-width: 860px) {
   .bento-card { grid-column: span 12; }
   .facilities-list,
-  .form-row,
-  .sports-grid {
+  .form-row {
     grid-template-columns: 1fr;
   }
-  .sport-3d-stage,
-  .sport-3d-stage.featured {
-    grid-column: span 1;
-    min-height: 320px;
+  .carousel-3d-viewport {
+    height: 400px;
+  }
+  .carousel-3d-ring {
+    width: min(76vw, 290px);
+    height: 340px;
+  }
+  .model-pin {
+    font-size: 0.6875rem;
+    padding: 4px 8px;
   }
   .photo-tile,
   .photo-tile.span-7,
@@ -2004,85 +2147,108 @@ section.band-section.alt {
     </div>
   </section>
 
-  <!-- Sports Academy — 3D Perspective Hover Tiles -->
+  <!-- Sports Section: 3D Circular Orbiting Tiles + Real Zoomable 3D Sports Complex Model -->
   <section class="band-section alt" id="sports">
     <div class="wrap">
       <div class="section-head">
-        <h2>AJP Sports Club &amp; six-acre arena. <span class="sub-tone">28,140 sq.ft. master-planned complex in interactive 3D tiles.</span></h2>
-        <p class="lead">Hover across each 3D facility tile below — featuring a 200m perimeter running track with zero vehicle crossings, indoor badminton &amp; gym hall, twin-lane cricket box, swimming pool, and volleyball courts.</p>
+        <h2>Six acres built for regional sport. <span class="sub-tone">Explore our disciplines in a 3D circular orbit and inspect the 3D sports complex model.</span></h2>
+        <p class="lead">Physical grit and teamwork sit beside academics. Hover or spin the 3D circular carousel below, then zoom into the interactive 3D model of the 28,140 sq.ft. AJP Sports Club.</p>
       </div>
 
-      <div class="sports-grid">
-        <div class="sport-3d-stage featured">
-          <article class="sport-card">
-            <img src="assets/sports-aerial-view.jpg" alt="Aerial 3D master plan of the 28,140 sq.ft. AJP Sports Club" loading="lazy">
-            <span class="sport-glare" aria-hidden="true"></span>
-            <span class="sport-badge-top">28,140 sq.ft. Master Plan</span>
-            <div class="sport-card-content">
-              <h3>AJP Sports Club Complex</h3>
-              <p>Complete master-planned sports hub with separate pedestrian and vehicle entries, 3,000 sq.ft. parking, and green expansion zone.</p>
-            </div>
-          </article>
+      <!-- 1. Classic 5 Sports Cards in a Moving 3D Circular Carousel -->
+      <div class="sports-3d-carousel-wrap">
+        <div class="carousel-3d-controls">
+          <button class="slide-nav-btn" id="ringPrevBtn" type="button" aria-label="Rotate 3D sports ring left">← Rotate Left</button>
+          <button class="slide-nav-btn" id="ringPauseBtn" type="button" aria-pressed="false">Pause 3D Orbit</button>
+          <button class="slide-nav-btn" id="ringNextBtn" type="button" aria-label="Rotate 3D sports ring right">Rotate Right →</button>
         </div>
 
-        <div class="sport-3d-stage featured">
-          <article class="sport-card">
-            <img src="assets/sports-badminton-view.jpg" alt="5,200 sq.ft. Indoor Badminton Hall and Gym wing" loading="lazy">
-            <span class="sport-glare" aria-hidden="true"></span>
-            <span class="sport-badge-top">5,200 sq.ft. Indoor Hall</span>
-            <div class="sport-card-content">
-              <h3>Indoor Badminton &amp; Gym</h3>
-              <p>Two indoor synthetic badminton courts, fitness gym, reception lobby, washrooms, changing rooms, and spectator seating.</p>
-            </div>
-          </article>
+        <div class="carousel-3d-viewport" id="ringViewport" aria-label="3D circular sports carousel">
+          <div class="carousel-3d-ring" id="sportsRing3D">
+            <article class="sport-orbit-tile" data-index="0">
+              <img src="assets/field.jpg" alt="Six-acre green playground at A.J.P. School, Sohna" loading="lazy">
+              <div class="sport-orbit-body">
+                <h3>Cricket and Turf Ground</h3>
+                <p>Standardised practice pitch, dedicated nets, and certified coaches mentoring U-14 and U-17 school teams.</p>
+              </div>
+            </article>
+
+            <article class="sport-orbit-tile" data-index="1">
+              <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
+              <div class="sport-orbit-body">
+                <h3>Kabaddi Arena</h3>
+                <p>Padded indoor mats and traditional soil courts carrying forward Haryana's sporting pride and state medalists.</p>
+              </div>
+            </article>
+
+            <article class="sport-orbit-tile" data-index="2">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" alt="Athletics running track" loading="lazy">
+              <div class="sport-orbit-body">
+                <h3>Track and Field</h3>
+                <p>200m running tracks, long-jump pits, and shot-put rings developing raw stamina and speed.</p>
+              </div>
+            </article>
+
+            <article class="sport-orbit-tile" data-index="3">
+              <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Volleyball court match" loading="lazy">
+              <div class="sport-orbit-body">
+                <h3>Volleyball and Badminton</h3>
+                <p>Floodlit outdoor volleyball courts and indoor synthetic badminton courts for all-weather training.</p>
+              </div>
+            </article>
+
+            <article class="sport-orbit-tile" data-index="4">
+              <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Morning yoga session" loading="lazy">
+              <div class="sport-orbit-body">
+                <h3>Yoga and Self-Defense</h3>
+                <p>Daily morning Pranayama assemblies and Taekwondo training for focus, balance, and confidence.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Interactive Zoomable 3D Architectural Model of AJP Sports Club (28,140 sq.ft.) -->
+      <div class="model-3d-shell" id="sportsModelShell">
+        <div class="model-3d-header">
+          <div>
+            <h3>Interactive 3D Model — AJP Sports Club (28,140 sq.ft.). <span class="sub-tone">Zoom in, zoom out, and orbit from the top-down master plan view.</span></h3>
+          </div>
         </div>
 
-        <div class="sport-3d-stage">
-          <article class="sport-card">
-            <img src="assets/sports-cricket-view.jpg" alt="2,600 sq.ft. Twin-Lane Cricket Box arena" loading="lazy">
-            <span class="sport-glare" aria-hidden="true"></span>
-            <span class="sport-badge-top">2,600 sq.ft. · 2 Lanes</span>
-            <div class="sport-card-content">
-              <h3>Cricket Box Arena</h3>
-              <p>Enclosed twin-lane turf cricket nets with dedicated player benches, washroom block, and certified U-14/U-17 coaching.</p>
-            </div>
-          </article>
+        <div class="model-3d-toolbar">
+          <div class="model-zone-pills" role="group" aria-label="3D camera views and zones">
+            <button class="zone-pill" type="button" data-cam="top" aria-pressed="true">Top Master View</button>
+            <button class="zone-pill" type="button" data-cam="aerial" aria-pressed="false">3D Aerial Angle</button>
+            <button class="zone-pill" type="button" data-cam="badminton" aria-pressed="false">Badminton &amp; Gym (5,200 sq.ft.)</button>
+            <button class="zone-pill" type="button" data-cam="cricket" aria-pressed="false">Cricket Box (2,600 sq.ft.)</button>
+            <button class="zone-pill" type="button" data-cam="pool" aria-pressed="false">Swimming Pool (1,350 sq.ft.)</button>
+            <button class="zone-pill" type="button" data-cam="volleyball" aria-pressed="false">Volleyball (1,800 sq.ft.)</button>
+          </div>
+
+          <div class="model-zoom-controls">
+            <button class="slide-nav-btn" id="modelZoomOut" type="button" aria-label="Zoom out 3D model">− Zoom Out</button>
+            <span class="zoom-readout" id="modelZoomReadout">100%</span>
+            <button class="slide-nav-btn" id="modelZoomIn" type="button" aria-label="Zoom in 3D model">+ Zoom In</button>
+            <button class="slide-nav-btn" id="modelResetView" type="button">Reset Top View</button>
+          </div>
         </div>
 
-        <div class="sport-3d-stage">
-          <article class="sport-card">
-            <img src="assets/sports-pool-court-view.jpg" alt="Swimming Pool and Volleyball Court extension" loading="lazy">
-            <span class="sport-glare" aria-hidden="true"></span>
-            <span class="sport-badge-top">1,350 + 1,800 sq.ft.</span>
-            <div class="sport-card-content">
-              <h3>Swimming Pool &amp; Volleyball</h3>
-              <p>1,350 sq.ft. swimming pool with changing rooms beside an 1,800 sq.ft. floodlit volleyball court extension.</p>
-            </div>
-          </article>
+        <div class="model-3d-stage" id="sportsModelStage" aria-label="Interactive 3D architectural model of AJP Sports Club">
+          <canvas class="model-3d-canvas" id="sportsModelCanvas"></canvas>
+          <div class="model-pins-layer" id="sportsModelPins">
+            <button class="model-pin" type="button" data-cam="badminton" data-x="-33" data-y="6" data-z="-7">Indoor Badminton + Gym <strong>5,200 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="cricket" data-x="-3" data-y="7" data-z="-5">Cricket Box (2 Lanes) <strong>2,600 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="pool" data-x="31" data-y="3" data-z="-18">Swimming Pool <strong>1,350 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="volleyball" data-x="31" data-y="4" data-z="2">Volleyball Court <strong>1,800 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="top" data-x="0" data-y="2" data-z="-37">200m Running Track <strong>8,000 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="aerial" data-x="-33" data-y="2" data-z="23">Parking (10 Cars) <strong>3,000 sq.ft.</strong></button>
+          </div>
         </div>
 
-        <div class="sport-3d-stage">
-          <article class="sport-card">
-            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" alt="200m perimeter running track loop" loading="lazy">
-            <span class="sport-glare" aria-hidden="true"></span>
-            <span class="sport-badge-top">8,000 sq.ft. · 200m Loop</span>
-            <div class="sport-card-content">
-              <h3>Perimeter Running Track</h3>
-              <p>3.5m-wide rounded-rectangle track (190–200m loop) encircling the entire sports club with safe pedestrian-only crossings.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="sport-3d-stage">
-          <article class="sport-card">
-            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
-            <span class="sport-glare" aria-hidden="true"></span>
-            <span class="sport-badge-top">State Medalist Coaching</span>
-            <div class="sport-card-content">
-              <h3>Kabaddi &amp; Martial Arts Arena</h3>
-              <p>Padded indoor mats, traditional soil practice courts, and morning Taekwondo sessions honoring Haryana's sporting heritage.</p>
-            </div>
-          </article>
+        <div class="model-3d-footer">
+          <p>Drag to rotate or tilt in 3D · Use mouse wheel, pinch, or <strong>+ / −</strong> buttons to zoom in and out · Click any zone tag to focus.</p>
+          <span class="stage-stat">Fit Body · Sharp Mind · Strong Future</span>
         </div>
       </div>
     </div>
@@ -2424,6 +2590,7 @@ section.band-section.alt {
   <span id="toastText">Inquiry submitted successfully.</span>
 </div>
 
+<script src="assets/three.min.js"></script>
 <script>
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -2927,7 +3094,9 @@ new IntersectionObserver(entries => {
 }, { threshold: 0.3 }).observe($('#film'));
 
 /* ==========================================================
-   5. Framer Bento Card Radial Pointer Tracking + 3D Sports Tiles
+   5. Framer Bento Card Radial Pointer Tracking
+      + 3D Circular Sports Carousel
+      + Interactive Zoomable 3D AJP Sports Club Model (Three.js)
       + Soothing Left-to-Right Campus Views Glide
    ========================================================== */
 if (finePointer) {
@@ -2938,71 +3107,745 @@ if (finePointer) {
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
     }, { passive: true });
   });
+}
 
-  // Smooth spring-damped 3D perspective hover tiles for Sports Club
-  if (!reduceMotion) {
-    $$('.sport-3d-stage').forEach(stage => {
-      const card = stage.querySelector('.sport-card');
-      if (!card) return;
-      let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
-      let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0;
-      let hovering = false, raf = 0;
+// 5A. 3D Circular Orbiting Sports Tiles Carousel
+(function initSportsCircular3D() {
+  const viewport = $('#ringViewport');
+  const ring = $('#sportsRing3D');
+  const tiles = $$('.sport-orbit-tile', ring);
+  const prevBtn = $('#ringPrevBtn');
+  const nextBtn = $('#ringNextBtn');
+  const pauseBtn = $('#ringPauseBtn');
+  if (!viewport || !ring || !tiles.length) return;
 
-      function tick3d() {
-        raf = 0;
-        curRx += (targetRx - curRx) * 0.14;
-        curRy += (targetRy - curRy) * 0.14;
-        curPx += (targetPx - curPx) * 0.14;
-        curPy += (targetPy - curPy) * 0.14;
+  const count = tiles.length;
+  const stepDeg = 360 / count; // 72deg for 5 tiles
+  let targetAngle = 0;
+  let currentAngle = 0;
+  let autoSpin = !reduceMotion;
+  let userPaused = reduceMotion;
+  let hoverPaused = false;
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartAngle = 0;
+  let inView = false;
+  let rafId = 0;
 
-        card.style.setProperty('--rx', `${curRx.toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${curRy.toFixed(2)}deg`);
-        card.style.setProperty('--px', `${curPx.toFixed(1)}px`);
-        card.style.setProperty('--py', `${curPy.toFixed(1)}px`);
+  if (reduceMotion && pauseBtn) {
+    pauseBtn.textContent = 'Resume 3D Orbit';
+    pauseBtn.setAttribute('aria-pressed', 'true');
+  }
 
-        const stillMoving =
-          Math.abs(targetRx - curRx) > 0.04 ||
-          Math.abs(targetRy - curRy) > 0.04 ||
-          Math.abs(targetPx - curPx) > 0.1 ||
-          Math.abs(targetPy - curPy) > 0.1;
+  function getRadius() {
+    return window.innerWidth < 640 ? 235 : 340;
+  }
 
-        if (hovering || stillMoving) {
-          raf = requestAnimationFrame(tick3d);
-        } else {
-          card.style.removeProperty('--rx');
-          card.style.removeProperty('--ry');
-          card.style.removeProperty('--px');
-          card.style.removeProperty('--py');
-        }
+  function layoutTiles() {
+    const r = getRadius();
+    let frontIdx = 0;
+    let bestCos = -2;
+    tiles.forEach((tile, i) => {
+      const worldDeg = i * stepDeg + currentAngle;
+      const rad = (worldDeg * Math.PI) / 180;
+      const c = Math.cos(rad);
+      if (c > bestCos) {
+        bestCos = c;
+        frontIdx = i;
       }
+      const scale = 0.84 + 0.16 * ((c + 1) * 0.5);
+      const opacity = 0.38 + 0.62 * ((c + 1) * 0.5);
+      tile.style.transform = `rotateY(${i * stepDeg}deg) translateZ(${r}px) scale(${scale.toFixed(3)})`;
+      tile.style.opacity = opacity.toFixed(3);
+    });
+    tiles.forEach((t, i) => t.classList.toggle('is-front', i === frontIdx));
+    ring.style.transform = `translateZ(${-r}px) rotateY(${currentAngle.toFixed(2)}deg)`;
+  }
 
-      stage.addEventListener('pointermove', e => {
-        const r = stage.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / Math.max(1, r.width);
-        const ny = (e.clientY - r.top) / Math.max(1, r.height);
-        targetRy = (nx - 0.5) * 14;   // -7deg to +7deg horizontal 3D tilt
-        targetRx = (0.5 - ny) * 12;   // -6deg to +6deg vertical 3D tilt
-        targetPx = (0.5 - nx) * 14;   // inner photo depth parallax
-        targetPy = (0.5 - ny) * 12;
-        card.style.setProperty('--gx', `${(nx * 100).toFixed(1)}%`);
-        card.style.setProperty('--gy', `${(ny * 100).toFixed(1)}%`);
-        card.style.setProperty('--glare-o', '1');
-        hovering = true;
-        if (!raf) raf = requestAnimationFrame(tick3d);
-      }, { passive: true });
+  function tickRing() {
+    rafId = 0;
+    if (!inView || document.hidden) return;
+    if (autoSpin && !userPaused && !hoverPaused && !dragging) {
+      targetAngle -= 0.22;
+    }
+    currentAngle += (targetAngle - currentAngle) * 0.12;
+    layoutTiles();
 
-      stage.addEventListener('pointerleave', () => {
-        hovering = false;
-        targetRx = 0;
-        targetRy = 0;
-        targetPx = 0;
-        targetPy = 0;
-        card.style.setProperty('--glare-o', '0');
-        if (!raf) raf = requestAnimationFrame(tick3d);
-      });
+    const moving = (autoSpin && !userPaused && !hoverPaused) || dragging || Math.abs(targetAngle - currentAngle) > 0.05;
+    if (moving) rafId = requestAnimationFrame(tickRing);
+  }
+
+  function wakeRing() {
+    if (!rafId && inView && !document.hidden) {
+      rafId = requestAnimationFrame(tickRing);
+    }
+  }
+
+  layoutTiles();
+  window.addEventListener('resize', layoutTiles, { passive: true });
+
+  viewport.addEventListener('pointerenter', () => { hoverPaused = true; });
+  viewport.addEventListener('pointerleave', () => {
+    hoverPaused = false;
+    dragging = false;
+    viewport.classList.remove('dragging');
+    wakeRing();
+  });
+
+  viewport.addEventListener('pointerdown', e => {
+    dragging = true;
+    dragStartX = e.clientX;
+    dragStartAngle = targetAngle;
+    viewport.classList.add('dragging');
+    wakeRing();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    targetAngle = dragStartAngle + (e.clientX - dragStartX) * 0.35;
+    wakeRing();
+  }, { passive: true });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('dragging');
+    wakeRing();
+  });
+
+  tiles.forEach((tile, idx) => {
+    tile.addEventListener('click', () => {
+      // Snap clicked tile smoothly to the front
+      const desired = -idx * stepDeg;
+      const diff = ((desired - targetAngle + 540) % 360) - 180;
+      targetAngle += diff;
+      wakeRing();
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      targetAngle += stepDeg;
+      wakeRing();
     });
   }
-}
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      targetAngle -= stepDeg;
+      wakeRing();
+    });
+  }
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      pauseBtn.textContent = userPaused ? 'Resume 3D Orbit' : 'Pause 3D Orbit';
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      if (!userPaused) wakeRing();
+    });
+  }
+
+  new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    if (inView) wakeRing();
+  }, { rootMargin: '15% 0px' }).observe(viewport);
+})();
+
+// 5B. Real Interactive Zoomable 3D Architectural Model of AJP Sports Club (28,140 sq.ft.)
+(function initSportsComplex3DModel() {
+  const stage = $('#sportsModelStage');
+  const canvas = $('#sportsModelCanvas');
+  const pins = $$('.model-pin', $('#sportsModelPins'));
+  const zoneBtns = $$('.zone-pill');
+  const zoomInBtn = $('#modelZoomIn');
+  const zoomOutBtn = $('#modelZoomOut');
+  const resetBtn = $('#modelResetView');
+  const zoomReadout = $('#modelZoomReadout');
+  if (!stage || !canvas || !window.THREE) return;
+
+  const THREE = window.THREE;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch {
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1524);
+  scene.fog = new THREE.FogExp2(0x0b1524, 0.0028);
+
+  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 1, 500);
+
+  // Lighting: warm golden afternoon sunlight + sky hemisphere light
+  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.95));
+  const sun = new THREE.DirectionalLight(0xfff4db, 1.35);
+  sun.position.set(48, 85, 42);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 2048;
+  sun.shadow.mapSize.height = 2048;
+  sun.shadow.camera.near = 10;
+  sun.shadow.camera.far = 220;
+  const d = 75;
+  sun.shadow.camera.left = -d;
+  sun.shadow.camera.right = d;
+  sun.shadow.camera.top = d;
+  sun.shadow.camera.bottom = -d;
+  scene.add(sun);
+
+  // High-resolution procedural master-plan ground texture (running track, lanes, courts, parking, paths)
+  function createMasterGroundTexture() {
+    const c = document.createElement('canvas');
+    c.width = 2048;
+    c.height = 1365;
+    const ctx = c.getContext('2d');
+
+    // Outer forest turf
+    ctx.fillStyle = '#1d4425';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Subtle grass grain
+    ctx.fillStyle = '#24522d';
+    for (let i = 0; i < 2400; i++) {
+      ctx.fillRect((i * 73) % c.width, (i * 131) % c.height, 4, 4);
+    }
+
+    // Southern road
+    ctx.fillStyle = '#2b313d';
+    ctx.fillRect(0, 1215, c.width, 150);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.setLineDash([28, 22]);
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 1288);
+    ctx.lineTo(c.width, 1288);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Helper for rounded rect
+    function rRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Inner campus lawn inside track
+    rRect(110, 95, 1828, 1065, 220);
+    ctx.fillStyle = '#2e6f37';
+    ctx.fill();
+
+    // 200m Perimeter Running Track (terracotta 4-lane loop)
+    ctx.lineWidth = 86;
+    ctx.strokeStyle = '#c8472c';
+    rRect(145, 130, 1758, 995, 195);
+    ctx.stroke();
+
+    // White running track lane dividers (4 lanes)
+    for (let l = -1.5; l <= 1.5; l += 1) {
+      const inset = l * 20;
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+      rRect(145 - inset, 130 - inset, 1758 + inset * 2, 995 + inset * 2, Math.max(80, 195 + inset));
+      ctx.stroke();
+    }
+
+    // Paved pedestrian walkways & central spine
+    ctx.fillStyle = '#cfc9bc';
+    ctx.fillRect(988, 175, 44, 1040); // Central north-south avenue
+    ctx.fillRect(670, 175, 34, 905);  // West divider walk
+    ctx.fillRect(1032, 575, 760, 32); // East pool-volleyball divider walk
+
+    // 10-Car Parking Lot (bottom-left inside loop: 3,000 sq.ft.)
+    ctx.fillStyle = '#6f7480';
+    ctx.fillRect(255, 835, 405, 215);
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 3;
+    for (let s = 0; s <= 10; s++) {
+      const sx = 270 + s * 37.5;
+      ctx.beginPath();
+      ctx.moveTo(sx, 845);
+      ctx.lineTo(sx, 935);
+      ctx.stroke();
+    }
+    // Road entry driveway at bottom-left
+    ctx.fillStyle = '#5c626e';
+    ctx.fillRect(210, 1050, 95, 180);
+
+    // South-East Landscaped Green Lawn (future expansion / open turf)
+    ctx.fillStyle = '#3b8742';
+    ctx.fillRect(1065, 900, 720, 175);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  // Ground plane (140m x 93.3m)
+  const groundMat = new THREE.MeshStandardMaterial({
+    map: createMasterGroundTexture(),
+    roughness: 0.88,
+    metalness: 0.04
+  });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 93.3), groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // 1. LEFT WING: Indoor Badminton Hall (2 Courts) + Gym + Reception (5,200 sq.ft.)
+  const hallGroup = new THREE.Group();
+  hallGroup.position.set(-33, 0, -9);
+  scene.add(hallGroup);
+
+  // Outer blue steel roof Deck with central open cutaway revealing the 2 green badminton courts
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.7 });
+  const roofFrameMat = new THREE.MeshStandardMaterial({ color: 0x38598b, roughness: 0.45, metalness: 0.25 });
+
+  const hallBase = new THREE.Mesh(new THREE.BoxGeometry(27, 5.6, 30), wallMat);
+  hallBase.position.y = 2.8;
+  hallBase.castShadow = true;
+  hallBase.receiveShadow = true;
+  hallGroup.add(hallBase);
+
+  // Blue roof perimeter frames
+  const roofN = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.6, 4.5), roofFrameMat);
+  roofN.position.set(0, 5.8, -12.8);
+  const roofS = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.6, 5.5), roofFrameMat);
+  roofS.position.set(0, 5.8, 12.3);
+  const roofW = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.6, 20.5), roofFrameMat);
+  roofW.position.set(-11.7, 5.8, -0.2);
+  const roofE = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.6, 20.5), roofFrameMat);
+  roofE.position.set(11.7, 5.8, -0.2);
+  hallGroup.add(roofN, roofS, roofW, roofE);
+
+  // 2 Green Indoor Badminton Courts Texture on top of hall interior
+  function createBadmintonCourtsTex() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0e5a40';
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    // Two side-by-side courts
+    [52, 276].forEach(x => {
+      ctx.fillStyle = '#157a56';
+      ctx.fillRect(x, 56, 184, 400);
+      ctx.strokeRect(x, 56, 184, 400);
+      ctx.strokeRect(x + 16, 56, 152, 400);
+      ctx.beginPath();
+      ctx.moveTo(x, 256); ctx.lineTo(x + 184, 256);
+      ctx.moveTo(x + 92, 56); ctx.lineTo(x + 92, 456);
+      ctx.stroke();
+    });
+    return new THREE.CanvasTexture(c);
+  }
+  const courtPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(19.2, 20.2),
+    new THREE.MeshStandardMaterial({ map: createBadmintonCourtsTex(), roughness: 0.5 })
+  );
+  courtPlane.rotation.x = -Math.PI / 2;
+  courtPlane.position.set(0, 5.65, -0.2);
+  hallGroup.add(courtPlane);
+
+  // Translucent skylight glass over courts
+  const skylight = new THREE.Mesh(
+    new THREE.PlaneGeometry(19.2, 20.2),
+    new THREE.MeshStandardMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.18, roughness: 0.15 })
+  );
+  skylight.rotation.x = -Math.PI / 2;
+  skylight.position.set(0, 6.02, -0.2);
+  hallGroup.add(skylight);
+
+  // Reception & Lobby South Portico
+  const lobbyCanopy = new THREE.Mesh(
+    new THREE.BoxGeometry(13, 1.2, 4.2),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
+  );
+  lobbyCanopy.position.set(0, 3.8, 16.2);
+  lobbyCanopy.castShadow = true;
+  const lobbyGlow = new THREE.Mesh(
+    new THREE.BoxGeometry(10.5, 2.8, 0.6),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55 })
+  );
+  lobbyGlow.position.set(0, 1.6, 15.1);
+  hallGroup.add(lobbyCanopy, lobbyGlow);
+
+  // 10 Parked 3D Cars in the 3,000 sq.ft. Parking Zone
+  const carColors = [0xe2e8f0, 0x3b82f6, 0x1e293b, 0x94a3b8, 0xf8fafc, 0x334155, 0xef4444, 0x64748b, 0xcbd5e1, 0x0f172a];
+  for (let i = 0; i < 10; i++) {
+    const car = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(1.75, 0.75, 3.6),
+      new THREE.MeshStandardMaterial({ color: carColors[i % carColors.length], roughness: 0.3, metalness: 0.4 })
+    );
+    body.position.y = 0.55;
+    body.castShadow = true;
+    const cabin = new THREE.Mesh(
+      new THREE.BoxGeometry(1.5, 0.55, 1.9),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15 })
+    );
+    cabin.position.set(0, 1.05, -0.1);
+    car.add(body, cabin);
+    car.position.set(-44.8 + i * 2.55, 0, 17.5);
+    scene.add(car);
+  }
+
+  // 2. CENTER WING: Twin-Lane Cricket Box (2,600 sq.ft.) + Washroom (M/F) + Benches
+  const cricketGroup = new THREE.Group();
+  cricketGroup.position.set(-3.5, 0, -7.5);
+  scene.add(cricketGroup);
+
+  function createCricketTurfTex() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#2d7a36';
+    ctx.fillRect(0, 0, 512, 512);
+    // Striping
+    ctx.fillStyle = '#35883f';
+    for (let y = 0; y < 512; y += 32) ctx.fillRect(0, y, 512, 16);
+    // 2 Clay Cricket Pitches
+    [112, 316].forEach(x => {
+      ctx.fillStyle = '#c2a370';
+      ctx.fillRect(x, 60, 84, 392);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x + 8, 92, 68, 28);
+      ctx.strokeRect(x + 8, 392, 68, 28);
+    });
+    return new THREE.CanvasTexture(c);
+  }
+
+  const cricketFloor = new THREE.Mesh(
+    new THREE.BoxGeometry(20, 0.3, 27),
+    new THREE.MeshStandardMaterial({ map: createCricketTurfTex(), roughness: 0.8 })
+  );
+  cricketFloor.position.y = 0.15;
+  cricketFloor.receiveShadow = true;
+  cricketGroup.add(cricketFloor);
+
+  // 3D Netting Enclosure Cage + Center Lane Net
+  const cageMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, wireframe: true, transparent: true, opacity: 0.28 });
+  const cageBox = new THREE.Mesh(new THREE.BoxGeometry(20, 6.2, 27, 10, 4, 14), cageMat);
+  cageBox.position.y = 3.25;
+  const dividerNet = new THREE.Mesh(new THREE.PlaneGeometry(27, 6.2, 14, 4), cageMat);
+  dividerNet.rotation.y = Math.PI / 2;
+  dividerNet.position.y = 3.25;
+  cricketGroup.add(cageBox, dividerNet);
+
+  // South Washroom (M/F) & Benches Pavilions
+  const pavilionMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
+  const washroomBlock = new THREE.Mesh(new THREE.BoxGeometry(9.4, 2.8, 4.4), pavilionMat);
+  washroomBlock.position.set(-5.2, 1.4, 16.5);
+  washroomBlock.castShadow = true;
+  const benchesBlock = new THREE.Mesh(new THREE.BoxGeometry(9.4, 2.8, 4.4), pavilionMat);
+  benchesBlock.position.set(5.2, 1.4, 16.5);
+  benchesBlock.castShadow = true;
+  cricketGroup.add(washroomBlock, benchesBlock);
+
+  // 3. RIGHT WING (NORTH-EAST): Swimming Pool (1,350 sq.ft.) with Deck & Umbrellas
+  const poolGroup = new THREE.Group();
+  poolGroup.position.set(31, 0, -18.5);
+  scene.add(poolGroup);
+
+  const poolDeck = new THREE.Mesh(
+    new THREE.BoxGeometry(28, 0.35, 14.5),
+    new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.75 })
+  );
+  poolDeck.position.y = 0.18;
+  poolDeck.receiveShadow = true;
+  poolGroup.add(poolDeck);
+
+  function createPoolWaterTex() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 512, 256);
+    grad.addColorStop(0, '#0ea5e9');
+    grad.addColorStop(0.5, '#38bdf8');
+    grad.addColorStop(1, '#0284c7');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 256);
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 3;
+    for (let y = 52; y < 220; y += 52) {
+      ctx.beginPath();
+      ctx.moveTo(16, y);
+      ctx.lineTo(496, y);
+      ctx.stroke();
+    }
+    return new THREE.CanvasTexture(c);
+  }
+  const poolWater = new THREE.Mesh(
+    new THREE.PlaneGeometry(21.5, 9.8),
+    new THREE.MeshStandardMaterial({ map: createPoolWaterTex(), roughness: 0.12, metalness: 0.15 })
+  );
+  poolWater.rotation.x = -Math.PI / 2;
+  poolWater.position.y = 0.38;
+  poolGroup.add(poolWater);
+
+  // Poolside Resort Umbrellas
+  const umbMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 });
+  [-12.2, 12.2].forEach(ux => {
+    [-4.2, 0, 4.2].forEach(uz => {
+      const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.15, 0.6, 12), umbMat);
+      canopy.position.set(ux, 1.6, uz);
+      canopy.castShadow = true;
+      poolGroup.add(canopy);
+    });
+  });
+
+  // 4. RIGHT WING (CENTER-EAST): Volleyball Court (1,800 sq.ft.) with Net
+  const vbGroup = new THREE.Group();
+  vbGroup.position.set(31, 0, 1.5);
+  scene.add(vbGroup);
+
+  function createVolleyballTex() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 320;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#d96b38';
+    ctx.fillRect(0, 0, 512, 320);
+    ctx.fillStyle = '#1d5eb8';
+    ctx.fillRect(44, 36, 424, 248);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(44, 36, 424, 248);
+    ctx.beginPath();
+    ctx.moveTo(256, 36); ctx.lineTo(256, 284);
+    ctx.moveTo(185, 36); ctx.lineTo(185, 284);
+    ctx.moveTo(327, 36); ctx.lineTo(327, 284);
+    ctx.stroke();
+    return new THREE.CanvasTexture(c);
+  }
+  const vbCourt = new THREE.Mesh(
+    new THREE.BoxGeometry(28, 0.3, 15.5),
+    new THREE.MeshStandardMaterial({ map: createVolleyballTex(), roughness: 0.65 })
+  );
+  vbCourt.position.y = 0.15;
+  vbCourt.receiveShadow = true;
+  const vbNet = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, 2.2, 12.6),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 })
+  );
+  vbNet.position.y = 1.4;
+  vbGroup.add(vbCourt, vbNet);
+
+  // 5. MAIN ENTRY GATE ARCH (South Center) & Perimeter Landscaped Trees
+  const gateGroup = new THREE.Group();
+  gateGroup.position.set(0.5, 0, 32.5);
+  const pillarMat = new THREE.MeshStandardMaterial({ color: 0xb48a5a, roughness: 0.6 });
+  const pL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.2, 1.4), pillarMat);
+  pL.position.set(-4.2, 2.1, 0);
+  const pR = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.2, 1.4), pillarMat);
+  pR.position.set(4.2, 2.1, 0);
+  const archBeam = new THREE.Mesh(
+    new THREE.BoxGeometry(10.8, 1.1, 1.8),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
+  );
+  archBeam.position.set(0, 4.5, 0);
+  archBeam.castShadow = true;
+  gateGroup.add(pL, pR, archBeam);
+  scene.add(gateGroup);
+
+  // Lush 3D Trees around the Running Track Perimeter & Walkways
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+  const foliageMat1 = new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.8 });
+  const foliageMat2 = new THREE.MeshStandardMaterial({ color: 0x3f9142, roughness: 0.8 });
+
+  function addTree(tx, tz, s = 1) {
+    const t = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * s, 0.4 * s, 1.8 * s, 7), trunkMat);
+    trunk.position.y = 0.9 * s;
+    const crown = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(1.65 * s, 1),
+      (Math.abs(tx + tz) % 2 > 1) ? foliageMat1 : foliageMat2
+    );
+    crown.position.y = 2.6 * s;
+    crown.castShadow = true;
+    t.add(trunk, crown);
+    t.position.set(tx, 0, tz);
+    scene.add(t);
+  }
+
+  for (let x = -54; x <= 54; x += 7.5) {
+    addTree(x, -41, 1.05);
+    if (Math.abs(x) > 8 && x > -46) addTree(x, 38, 1.0);
+  }
+  for (let z = -34; z <= 32; z += 7.5) {
+    addTree(-64, z, 1.05);
+    addTree(64, z, 1.05);
+  }
+  // Walkway trees along central avenues
+  [-22, -14, -6, 2, 10, 18].forEach(z => {
+    addTree(-17.8, z, 0.78);
+    addTree(10.5, z, 0.78);
+  });
+
+  // Camera Orbit / Zoom State — starts in Top-Down Master Plan View matching uploaded image
+  const presets = {
+    top:        { tx: 0,   tz: -2,  yaw: 0,     pitch: 1.36, dist: 102 },
+    aerial:     { tx: 0,   tz: -2,  yaw: 0.28,  pitch: 0.82, dist: 108 },
+    badminton:  { tx: -33, tz: -6,  yaw: 0.18,  pitch: 0.92, dist: 54 },
+    cricket:    { tx: -3,  tz: -6,  yaw: -0.14, pitch: 0.88, dist: 52 },
+    pool:       { tx: 31,  tz: -18, yaw: -0.22, pitch: 0.90, dist: 44 },
+    volleyball: { tx: 31,  tz: 2,   yaw: -0.20, pitch: 0.88, dist: 46 }
+  };
+
+  const camState = { ...presets.top };
+  const camTarget = { ...presets.top };
+  const MIN_DIST = 34;
+  const MAX_DIST = 145;
+  const BASE_DIST = 102;
+
+  function updateZoomReadout() {
+    if (!zoomReadout) return;
+    const pct = Math.round((BASE_DIST / camTarget.dist) * 100);
+    zoomReadout.textContent = `${pct}%`;
+  }
+
+  function setPreset(name) {
+    const p = presets[name];
+    if (!p) return;
+    Object.assign(camTarget, p);
+    zoneBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
+    updateZoomReadout();
+    wakeModel();
+  }
+
+  zoneBtns.forEach(btn => {
+    btn.addEventListener('click', () => setPreset(btn.dataset.cam));
+  });
+  pins.forEach(pin => {
+    pin.addEventListener('click', e => {
+      e.stopPropagation();
+      setPreset(pin.dataset.cam);
+    });
+  });
+
+  function zoomBy(delta) {
+    camTarget.dist = Math.min(MAX_DIST, Math.max(MIN_DIST, camTarget.dist + delta));
+    updateZoomReadout();
+    wakeModel();
+  }
+
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => zoomBy(-14));
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomBy(14));
+  if (resetBtn) resetBtn.addEventListener('click', () => setPreset('top'));
+
+  // Mouse wheel & pinch zoom on the 3D stage
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomBy(e.deltaY * 0.06);
+  }, { passive: false });
+
+  // Pointer drag to orbit/tilt the 3D model
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('.model-pin')) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    stage.classList.add('dragging');
+    stage.setPointerCapture(e.pointerId);
+    wakeModel();
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    camTarget.yaw -= dx * 0.0075;
+    camTarget.pitch = Math.min(1.48, Math.max(0.38, camTarget.pitch + dy * 0.0065));
+    wakeModel();
+  }, { passive: true });
+  stage.addEventListener('pointerup', () => {
+    dragging = false;
+    stage.classList.remove('dragging');
+  });
+
+  function resizeModel() {
+    const w = stage.clientWidth || 960;
+    const h = stage.clientHeight || 520;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h);
+    camera.updateProjectionMatrix();
+    wakeModel();
+  }
+
+  let inView = false;
+  let rafId = 0;
+  const projVec = new THREE.Vector3();
+
+  function renderModel() {
+    rafId = 0;
+    if (!inView || document.hidden) return;
+
+    camState.tx += (camTarget.tx - camState.tx) * 0.12;
+    camState.tz += (camTarget.tz - camState.tz) * 0.12;
+    camState.yaw += (camTarget.yaw - camState.yaw) * 0.12;
+    camState.pitch += (camTarget.pitch - camState.pitch) * 0.12;
+    camState.dist += (camTarget.dist - camState.dist) * 0.14;
+
+    const rHoriz = camState.dist * Math.cos(camState.pitch);
+    const camY = camState.dist * Math.sin(camState.pitch);
+    const camX = camState.tx + rHoriz * Math.sin(camState.yaw);
+    const camZ = camState.tz + rHoriz * Math.cos(camState.yaw);
+
+    camera.position.set(camX, camY, camZ);
+    camera.lookAt(camState.tx, 0, camState.tz);
+
+    renderer.render(scene, camera);
+
+    // Project 3D zone pins onto 2D screen coordinates
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    pins.forEach(pin => {
+      projVec.set(Number(pin.dataset.x), Number(pin.dataset.y), Number(pin.dataset.z));
+      projVec.project(camera);
+      const sx = (projVec.x * 0.5 + 0.5) * w;
+      const sy = (-projVec.y * 0.5 + 0.5) * h;
+      pin.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      pin.style.opacity = (projVec.z < 1 && sx > 20 && sx < w - 20 && sy > 20 && sy < h - 20) ? '1' : '0';
+    });
+
+    const settling =
+      Math.abs(camTarget.tx - camState.tx) > 0.03 ||
+      Math.abs(camTarget.tz - camState.tz) > 0.03 ||
+      Math.abs(camTarget.yaw - camState.yaw) > 0.002 ||
+      Math.abs(camTarget.pitch - camState.pitch) > 0.002 ||
+      Math.abs(camTarget.dist - camState.dist) > 0.05;
+
+    if (dragging || settling) {
+      rafId = requestAnimationFrame(renderModel);
+    }
+  }
+
+  function wakeModel() {
+    if (!rafId && inView && !document.hidden) {
+      rafId = requestAnimationFrame(renderModel);
+    }
+  }
+
+  new ResizeObserver(resizeModel).observe(stage);
+  new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    if (inView) {
+      resizeModel();
+      wakeModel();
+    }
+  }, { rootMargin: '20% 0px' }).observe(stage);
+})();
 
 // Soothing Left-to-Right Campus & Master Plan Views Slider
 (function initCampusViewsSlider() {
