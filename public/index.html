@@ -10,62 +10,66 @@
 <meta property="og:description" content="CBSE-pattern English-medium education from Nursery to Class XII on a 6-acre campus in Sohna, Gurugram. Admissions open for 2026–27.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/concept-facade.jpg">
-<meta name="theme-color" content="#14213D">
+<meta name="theme-color" content="#060913">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   A.J.P. Senior Secondary School — Design Tokens
-   Grounded in the school crest (deep Oxford navy + crest gold)
-   and sandstone campus architecture.
+   A.J.P. School — Framer-Inspired Architectural System
+   Obsidian-slate surfaces, 1px specular borders, spring motion,
+   and WebGL metaball liquid cursor reveal.
    ========================================================== */
 :root {
-  color-scheme: light dark;
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark light;
+  --font-display: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Light-first archival palette with verified WCAG AA/AAA contrast */
-  --bg: light-dark(#f9f7f2, #0d1321);
-  --surface: light-dark(#ffffff, #141c2f);
-  --surface-alt: light-dark(#f1ede4, #101728);
-  --ink: light-dark(#141b2d, #f3f1eb);
-  --muted: light-dark(#475066, #b6bfd1);
-  --border: light-dark(#ddd7ca, rgba(255, 255, 255, 0.12));
-  --border-strong: light-dark(#bfb7a6, rgba(255, 255, 255, 0.24));
+  /* Dark-first Framer obsidian palette + clean light mode toggle */
+  --bg: light-dark(#f6f7fb, #060913);
+  --bg-elevated: light-dark(#eef0f7, #0b1020);
+  --surface: light-dark(#ffffff, #0f1629);
+  --surface-hover: light-dark(#f8f9fc, #141d35);
+  --surface-hi: light-dark(#e9ecf5, #192440);
 
-  /* Institutional crest brand accents */
-  --brand: light-dark(#14213d, #e6aa38);
-  --brand-ink: light-dark(#ffffff, #101728);
-  --accent: light-dark(#9a4a0c, #e6aa38);
-  --accent-soft: light-dark(#fdf3e7, rgba(230, 170, 56, 0.14));
-  --dark-bg: #101728;
-  --dark-surface: #172138;
-  --dark-ink: #f5f3ee;
-  --dark-muted: #c2cadb;
-  --dark-gold: #ebb244;
-  --error: light-dark(#b42318, #f97066);
-  --error-bg: light-dark(#fef3f2, rgba(249, 112, 102, 0.14));
-  --success: light-dark(#115e38, #4ade80);
+  --ink: light-dark(#0b1020, #f5f7ff);
+  --muted: light-dark(#4a5368, #9aa5be);
+  --sub-tone: light-dark(#68738d, #7e8ba8);
 
-  /* Spacing & container rhythm */
+  --border: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.09));
+  --border-strong: light-dark(rgba(15, 23, 42, 0.2), rgba(255, 255, 255, 0.2));
+  --specular: inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.08));
+
+  /* School crest gold & crisp action contrast */
+  --gold: light-dark(#9a5806, #f0b443);
+  --gold-solid: #f0b443;
+  --gold-soft: light-dark(rgba(154, 88, 6, 0.1), rgba(240, 180, 67, 0.12));
+  --primary-bg: light-dark(#0b1020, #f5f7ff);
+  --primary-ink: light-dark(#ffffff, #060913);
+
+  --error: light-dark(#c81e1e, #ff7b72);
+  --error-bg: light-dark(#fef2f2, rgba(255, 123, 114, 0.12));
+  --success: light-dark(#0f6f43, #56d364);
+
   --wrap-max: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
-  --section-y: clamp(64px, 8vw, 116px);
-  --r-sm: 6px;
-  --r-md: 12px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-y: clamp(72px, 9vw, 128px);
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 16px;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+:root { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
 /* ==========================================================
-   Base & Browser Surface Polish
+   Base & Browser Surfaces
    ========================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scroll-padding-top: 84px;
+  scroll-padding-top: 88px;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
@@ -77,39 +81,37 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 1rem/1.62 var(--font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  caret-color: var(--accent);
+  caret-color: var(--gold-solid);
 }
 ::selection {
-  background: var(--dark-gold);
-  color: #101728;
+  background: var(--gold-solid);
+  color: #060913;
 }
 img, video { display: block; max-width: 100%; }
 a {
   color: inherit;
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
 }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--accent);
+select:focus-visible {
+  outline: 2px solid var(--gold-solid);
   outline-offset: 3px;
 }
-h1, h2, h3, h4 {
+h1, h2, h3 {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 600;
   margin: 0;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 p {
   margin: 0;
-  max-width: 66ch;
+  max-width: 65ch;
   text-wrap: pretty;
 }
 
@@ -117,29 +119,26 @@ p {
   width: 100%;
   max-width: calc(var(--wrap-max) + var(--gutter) * 2);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-/* Accessible skip link */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 200;
-  background: var(--dark-bg);
-  color: var(--dark-ink);
+  z-index: 300;
   padding: 12px 18px;
   border-radius: var(--r-sm);
-  font-weight: 600;
+  background: var(--gold-solid);
+  color: #060913;
+  font-weight: 700;
   text-decoration: none;
-  border: 1px solid var(--dark-gold);
 }
-.skip-link:focus {
-  top: 16px;
-}
+.skip-link:focus { top: 16px; }
 
 /* ==========================================================
-   Buttons (one coherent button system)
+   Buttons (Framer tactile micro-interaction)
    ========================================================== */
 .btn {
   display: inline-flex;
@@ -149,71 +148,74 @@ p {
   min-height: 44px;
   padding: 11px 22px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--brand);
-  background: var(--brand);
-  color: var(--brand-ink);
+  border: 1px solid transparent;
+  background: var(--primary-bg);
+  color: var(--primary-ink);
   font: 600 0.9375rem/1.2 var(--font-body);
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+  transition: transform 160ms var(--ease-spring), background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
 }
-.btn:active { transform: translateY(1px); }
-.btn:disabled { opacity: 0.65; cursor: not-allowed; }
-.btn.secondary {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--border-strong);
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn.gold {
+  background: var(--gold-solid);
+  color: #060913;
 }
-.btn.on-dark {
-  background: var(--dark-gold);
-  border-color: var(--dark-gold);
-  color: #101728;
-}
-.btn.on-dark-outline {
-  background: rgba(16, 23, 40, 0.45);
-  border-color: rgba(255, 255, 255, 0.45);
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
-.btn.full { width: 100%; padding-block: 14px; font-size: 1rem; }
+.btn.secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.btn.full { width: 100%; padding-top: 14px; padding-bottom: 14px; font-size: 1rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.93; }
-  .btn.secondary:hover:not(:disabled) {
-    background: var(--surface-alt);
-    border-color: var(--ink);
+  .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.92; }
+  .btn.ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.42);
     opacity: 1;
   }
-  .btn.on-dark-outline:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: #ffffff;
+  .btn.secondary:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--ink);
     opacity: 1;
   }
 }
 
 /* ==========================================================
-   Header & Navigation
+   Header — Framer Dock Bar with Spring Sliding Pill
    ========================================================== */
 .site-header {
   position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: 100;
-  color: #ffffff;
-  background: linear-gradient(180deg, rgba(16, 23, 40, 0.78) 0%, rgba(16, 23, 40, 0) 100%);
-  border-bottom: 1px solid transparent;
-  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background: rgba(6, 9, 19, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f5f7ff;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
-.site-header.scrolled {
-  background: var(--surface);
-  color: var(--ink);
-  border-bottom-color: var(--border);
+:root[data-theme="light"] .site-header.scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+  color: #0b1020;
 }
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  min-height: 74px;
+  gap: 20px;
+  min-height: 70px;
 }
 .brand {
   display: inline-flex;
@@ -223,56 +225,82 @@ p {
   min-height: 44px;
 }
 .brand-mark {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--r-sm);
   object-fit: contain;
   background: #ffffff;
   padding: 2px;
-  border: 1px solid rgba(20, 33, 61, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   flex: none;
 }
 .brand-name {
   display: block;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .brand-sub {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.2;
-  color: var(--dark-gold);
+  color: var(--gold-solid);
   font-weight: 600;
   white-space: nowrap;
 }
-.site-header.scrolled .brand-sub {
-  color: var(--accent);
+:root[data-theme="light"] .site-header.scrolled .brand-sub {
+  color: var(--gold);
 }
-.nav-links {
+
+.nav-pill-group {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.nav-links a:not(.btn) {
-  font-size: 0.9375rem;
-  font-weight: 600;
+:root[data-theme="light"] .site-header.scrolled .nav-pill-group {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+.nav-glide {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 72px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-spring), width 280ms var(--ease-spring), opacity 180ms ease;
+}
+:root[data-theme="light"] .site-header.scrolled .nav-glide {
+  background: rgba(15, 23, 42, 0.09);
+}
+.nav-pill-group a {
+  position: relative;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
-  padding: 8px 2px;
-  border-bottom: 2px solid transparent;
-  transition: border-color 180ms ease, color 180ms ease;
+  color: inherit;
+  opacity: 0.84;
+  transition: opacity 160ms ease;
 }
-.nav-links a:not(.btn):hover,
-.nav-links a:not(.btn)[aria-current="true"] {
-  border-bottom-color: var(--dark-gold);
+.nav-pill-group a:hover,
+.nav-pill-group a[aria-current="true"] {
+  opacity: 1;
 }
-.site-header.scrolled .nav-links a:not(.btn):hover,
-.site-header.scrolled .nav-links a:not(.btn)[aria-current="true"] {
-  border-bottom-color: var(--accent);
-}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -282,33 +310,27 @@ p {
   width: 44px;
   height: 44px;
   border-radius: var(--r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(16, 23, 40, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
   color: inherit;
   display: inline-grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
-.site-header.scrolled .icon-btn {
-  border-color: var(--border-strong);
-  background: transparent;
+:root[data-theme="light"] .site-header.scrolled .icon-btn {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(15, 23, 42, 0.04);
 }
-.icon-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-.site-header.scrolled .icon-btn:hover {
-  background: var(--surface-alt);
-}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
 .menu-btn { display: none; }
 
-/* Mobile navigation drawer */
 .mobile-nav {
   position: fixed;
   inset: 0;
-  z-index: 95;
-  background: var(--dark-bg);
-  color: var(--dark-ink);
+  z-index: 110;
+  background: #060913;
+  color: #f5f7ff;
   padding: 96px var(--gutter) 36px;
   display: none;
   flex-direction: column;
@@ -316,61 +338,72 @@ p {
   overflow-y: auto;
 }
 .mobile-nav.open { display: flex; }
-.mobile-links {
-  display: grid;
-  gap: 8px;
-}
+.mobile-links { display: grid; gap: 6px; }
 .mobile-links a {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 1.625rem;
+  font-weight: 700;
   text-decoration: none;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
-.mobile-foot {
-  display: grid;
-  gap: 16px;
-  padding-top: 24px;
-}
-.mobile-foot p {
-  font-size: 0.875rem;
-  color: var(--dark-muted);
-}
+.mobile-foot { display: grid; gap: 16px; padding-top: 24px; }
+.mobile-foot p { font-size: 0.875rem; color: #9aa5be; }
 
 /* ==========================================================
-   Hero — Full-bleed campus arrival (one screen, calm, authoritative)
+   Hero — WebGL Metaball Liquid Cursor Reveal
+   Dusk obsidian architectural canvas parts like liquid water under
+   the pointer to reveal the sunlit living campus underneath.
    ========================================================== */
 .hero {
   position: relative;
-  min-height: min(100svh, 880px);
+  min-height: min(100svh, 900px);
   display: flex;
   align-items: flex-end;
-  padding-top: 112px;
-  padding-bottom: clamp(48px, 8vh, 84px);
-  background: var(--dark-bg);
-  color: #ffffff;
+  padding-top: 118px;
+  padding-bottom: clamp(48px, 7vh, 80px);
+  background: #060913;
+  color: #f5f7ff;
   overflow: hidden;
+  isolation: isolate;
 }
-.hero-media {
+.hero-fallback-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  transform: scale(1.12);
+  transform-origin: center top;
+  z-index: 0;
+}
+.hero-liquid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.hero-liquid-canvas.ready {
+  opacity: 1;
 }
 .hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(16, 23, 40, 0.56) 0%, rgba(16, 23, 40, 0.16) 42%, rgba(16, 23, 40, 0.86) 100%),
-    linear-gradient(90deg, rgba(16, 23, 40, 0.74) 0%, rgba(16, 23, 40, 0.25) 60%, rgba(16, 23, 40, 0.08) 100%);
+    linear-gradient(180deg, rgba(6, 9, 19, 0.45) 0%, rgba(6, 9, 19, 0.08) 44%, rgba(6, 9, 19, 0.88) 100%),
+    linear-gradient(90deg, rgba(6, 9, 19, 0.72) 0%, rgba(6, 9, 19, 0.18) 58%, rgba(6, 9, 19, 0.05) 100%);
 }
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -378,19 +411,19 @@ p {
   flex-wrap: wrap;
 }
 .hero-copy {
-  max-width: 680px;
+  max-width: 720px;
 }
 .hero h1 {
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
   color: #ffffff;
 }
 .hero-lead {
   margin-top: 18px;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
-  color: #e6ebf4;
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  line-height: 1.56;
+  color: #d7dfef;
   max-width: 56ch;
 }
 .hero-actions {
@@ -399,47 +432,66 @@ p {
   gap: 12px;
   margin-top: 28px;
 }
+.hero-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.liquid-hint {
+  font-size: 0.8125rem;
+  color: #c7d1e6;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: rgba(6, 9, 19, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
 .media-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 10px 16px;
   border-radius: var(--r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(16, 23, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(6, 9, 19, 0.62);
   color: #ffffff;
   font: 600 0.875rem/1 var(--font-body);
   cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 .media-toggle:hover {
-  background: rgba(16, 23, 40, 0.82);
+  background: rgba(20, 29, 53, 0.86);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
-/* Single authored entrance on load */
-@keyframes heroRise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+@keyframes heroEnter {
+  from { transform: translateY(10px); }
+  to { transform: none; }
 }
 .hero-copy > * {
-  animation: heroRise 650ms var(--ease-out) both;
+  animation: heroEnter 680ms var(--ease-spring) both;
 }
-.hero-copy > :nth-child(2) { animation-delay: 80ms; }
-.hero-copy > :nth-child(3) { animation-delay: 160ms; }
+.hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.hero-copy > :nth-child(3) { animation-delay: 140ms; }
 
 /* ==========================================================
-   Institutional Fact Strip (replaces auto-scrolling marquee)
+   Architectural Metrics Strip
    ========================================================== */
 .fact-bar {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .fact-list {
   list-style: none;
   margin: 0;
-  padding: 22px 0;
+  padding-top: 24px;
+  padding-bottom: 24px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 24px;
@@ -447,22 +499,23 @@ p {
 .fact-list li {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 .fact-list strong {
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--dark-gold);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .fact-list span {
   font-size: 0.875rem;
-  color: var(--dark-muted);
+  color: var(--muted);
 }
 
 /* ==========================================================
-   Section Framework
+   Sections & Framer Two-Tone Headings
    ========================================================== */
 section.band-section {
   padding-top: var(--section-y);
@@ -470,108 +523,214 @@ section.band-section {
   background: var(--bg);
 }
 section.band-section.alt {
-  background: var(--surface-alt);
-  border-block: 1px solid var(--border);
-}
-section.band-section.dark-band {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
   gap: 20px 48px;
   align-items: end;
   margin-bottom: clamp(36px, 5vw, 56px);
 }
+.section-head.single {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+}
 .section-head h2 {
   font-size: clamp(2rem, 3.8vw, 3.125rem);
   line-height: 1.08;
+}
+.section-head h2 .sub-tone {
+  color: var(--sub-tone);
+  font-weight: 600;
 }
 .section-head .lead {
   font-size: 1.0625rem;
   line-height: 1.62;
   color: var(--muted);
 }
-.dark-band .section-head .lead {
-  color: var(--dark-muted);
-}
 
 /* ==========================================================
-   Welcome Film
+   Framer Interactive Stage (#film) — Segmented Spring Tabs
    ========================================================== */
-.film-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: 20px;
+.stage-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(16px, 2.5vw, 24px);
+  box-shadow: var(--specular);
 }
-.video-frame {
+.stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.stage-tabs {
   position: relative;
-  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.stage-tab {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.875rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-spring), color 180ms ease;
+}
+.stage-tab[aria-selected="true"] {
+  background: var(--surface-hi);
+  color: var(--ink);
+}
+.stage-viewport {
+  position: relative;
   border-radius: var(--r-md);
   overflow: hidden;
-  background: #0d1321;
-  border: 1px solid var(--border);
   aspect-ratio: 16 / 9;
+  background: #060913;
+  border: 1px solid var(--border);
 }
-.video-frame.secondary-clip {
-  aspect-ratio: auto;
-  min-height: 300px;
-}
-.video-frame video {
+.stage-pane {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.015);
+  transition: opacity 360ms var(--ease-spring), transform 460ms var(--ease-spring);
+}
+.stage-pane.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.stage-pane video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transform-origin: center;
+}
+.stage-pane img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.video-controls {
-  position: absolute;
-  inset-block-end: 14px;
-  inset-inline-end: 14px;
+.stage-controls {
   display: flex;
+  align-items: center;
   gap: 8px;
+}
+.stage-ctrl-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font: 600 0.8125rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.stage-ctrl-btn:hover {
+  background: var(--surface-hi);
+}
+.stage-ctrl-btn[hidden] {
+  display: none;
+}
+.stage-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+}
+.stage-caption-bar p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.stage-stat {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gold);
 }
 
 /* ==========================================================
-   Academic Wings (clean editorial grid, zero nested clutter)
+   Framer Bento Grid — Pointer-Tracked Specular Cards (#programs)
    ========================================================== */
-.wings-grid {
+.bento-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
 }
-.wing-card {
+.bento-card {
+  grid-column: span 6;
+  position: relative;
+  border-radius: var(--r-lg);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  box-shadow: var(--specular);
   padding: clamp(24px, 3vw, 36px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  transition: transform 200ms var(--ease-out), border-color 200ms ease;
+  overflow: hidden;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+@media (min-width: 960px) {
+  .bento-card.wide { grid-column: span 7; }
+  .bento-card.narrow { grid-column: span 5; }
+}
+/* Subtle Framer radial pointer spotlight inside surface (zero outer glow) */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(240, 180, 67, 0.09), transparent 65%);
+  transition: opacity 260ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .wing-card:hover {
-    transform: translateY(-2px);
+  .bento-card:hover {
     border-color: var(--border-strong);
+    background: var(--surface-hover);
   }
+  .bento-card:hover::before { opacity: 1; }
+}
+.bento-body,
+.bento-foot {
+  position: relative;
+  z-index: 1;
 }
 .wing-meta {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 6px;
+  color: var(--gold);
+  margin-bottom: 8px;
 }
-.wing-card h3 {
-  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-  line-height: 1.15;
-  margin-bottom: 12px;
+.bento-card h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.16;
+  margin-bottom: 10px;
 }
-.wing-card p {
+.bento-card p {
   color: var(--muted);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .wing-points {
   margin: 0;
@@ -582,76 +741,18 @@ section.band-section.dark-band {
   font-size: 0.9375rem;
 }
 .wing-action {
-  align-self: flex-start;
+  display: inline-block;
   font-weight: 600;
   font-size: 0.9375rem;
-  color: var(--accent);
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 4px;
-  padding-block: 10px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 /* ==========================================================
-   Sports Academy (dark band, photographic focus)
-   ========================================================== */
-.sports-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 20px;
-}
-.sport-card {
-  grid-column: span 2;
-  position: relative;
-  min-height: 360px;
-  border-radius: var(--r-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 28px;
-  background: var(--dark-surface);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.sport-card.featured {
-  grid-column: span 3;
-  min-height: 400px;
-}
-.sport-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 500ms var(--ease-out);
-}
-.sport-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 23, 40, 0.08) 0%, rgba(16, 23, 40, 0.42) 48%, rgba(16, 23, 40, 0.9) 100%);
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .sport-card:hover img { transform: scale(1.03); }
-}
-.sport-card h3,
-.sport-card p {
-  position: relative;
-  z-index: 2;
-}
-.sport-card h3 {
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
-  color: #ffffff;
-  margin-bottom: 8px;
-}
-.sport-card p {
-  font-size: 0.9375rem;
-  color: #e2e8f0;
-  max-width: 38ch;
-}
-
-/* ==========================================================
-   Campus Photography Mosaic (clean images, zero caption overlays)
+   Campus Life Photography Bento (#photos)
    ========================================================== */
 .photo-grid {
   display: grid;
@@ -660,10 +761,10 @@ section.band-section.dark-band {
 }
 .photo-tile {
   grid-column: span 4;
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--surface-alt);
+  background: var(--surface);
   aspect-ratio: 4 / 3;
 }
 .photo-tile.span-7 {
@@ -678,24 +779,83 @@ section.band-section.dark-band {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 500ms var(--ease-out);
+  transition: transform 520ms var(--ease-spring);
 }
 @media (hover: hover) and (pointer: fine) {
   .photo-tile:hover img { transform: scale(1.03); }
 }
 
 /* ==========================================================
-   Motto Architectural Band
+   Sports Academy Bento (#sports)
+   ========================================================== */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+.sport-card {
+  grid-column: span 2;
+  position: relative;
+  min-height: 350px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  background: #0b1020;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sport-card.featured {
+  grid-column: span 3;
+  min-height: 390px;
+}
+.sport-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-spring);
+}
+.sport-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 9, 19, 0.06) 0%, rgba(6, 9, 19, 0.44) 48%, rgba(6, 9, 19, 0.92) 100%);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sport-card:hover img { transform: scale(1.03); }
+}
+.sport-card h3,
+.sport-card p {
+  position: relative;
+  z-index: 2;
+}
+.sport-card h3 {
+  font-size: clamp(1.375rem, 2vw, 1.65rem);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.sport-card p {
+  font-size: 0.9375rem;
+  color: #dce3f2;
+  max-width: 38ch;
+}
+
+/* ==========================================================
+   Architectural Motto Band
    ========================================================== */
 .motto-band {
   position: relative;
-  min-height: 460px;
+  min-height: 440px;
   display: grid;
   place-items: center;
   text-align: center;
-  padding: clamp(64px, 10vw, 120px) var(--gutter);
+  padding: clamp(64px, 9vw, 116px) var(--gutter);
   overflow: hidden;
-  background: var(--dark-bg);
+  background: #060913;
 }
 .motto-band img {
   position: absolute;
@@ -703,31 +863,34 @@ section.band-section.dark-band {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.16);
+  transform-origin: center top;
 }
 .motto-band::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(16, 23, 40, 0.62);
+  background: rgba(6, 9, 19, 0.66);
   pointer-events: none;
 }
 .motto-inner {
   position: relative;
   z-index: 2;
-  max-width: 780px;
+  max-width: 820px;
 }
 .motto-inner p {
   font-family: var(--font-display);
   font-size: clamp(2.125rem, 4.8vw, 3.75rem);
-  font-weight: 600;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
   color: #ffffff;
   max-width: none;
   text-wrap: balance;
 }
 
 /* ==========================================================
-   Recognition & Institutional Record (flattened, zero nested cards)
+   Board Recognition & Ledger (#trust — flattened, zero nesting)
    ========================================================== */
 .recognition-grid {
   display: grid;
@@ -741,9 +904,10 @@ section.band-section.dark-band {
 }
 .credential-row {
   display: grid;
-  grid-template-columns: minmax(140px, 180px) 1fr;
+  grid-template-columns: minmax(140px, 185px) 1fr;
   gap: 8px 20px;
-  padding: 16px 0;
+  padding-top: 16px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
 .credential-row dt {
@@ -761,8 +925,10 @@ section.band-section.dark-band {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px 32px;
   margin-top: 24px;
-  padding-block: 24px;
-  border-block: 1px solid var(--border);
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .metric-item strong {
   display: block;
@@ -770,7 +936,8 @@ section.band-section.dark-band {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 700;
   line-height: 1.05;
-  color: var(--brand);
+  letter-spacing: -0.03em;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 .metric-item span {
@@ -783,15 +950,16 @@ section.band-section.dark-band {
   margin-top: 24px;
   padding: 20px 22px;
   border-radius: var(--r-md);
-  background: var(--accent-soft);
+  background: var(--gold-soft);
   border: 1px solid var(--border);
 }
 .disclosure-note h3 {
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--gold);
   margin-bottom: 6px;
+  letter-spacing: 0;
 }
 .disclosure-note p {
   font-size: 0.9375rem;
@@ -799,7 +967,7 @@ section.band-section.dark-band {
 }
 
 /* ==========================================================
-   Facilities Directory (clean 2-column ledger, no fake numbers)
+   Facilities Grid (#facilities)
    ========================================================== */
 .facilities-list {
   list-style: none;
@@ -811,14 +979,16 @@ section.band-section.dark-band {
   border-top: 1px solid var(--border);
 }
 .facilities-list li {
-  padding: 24px 0;
+  padding-top: 24px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--border);
   display: grid;
   gap: 6px;
 }
 .facilities-list h3 {
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   line-height: 1.25;
+  letter-spacing: -0.018em;
 }
 .facilities-list p {
   color: var(--muted);
@@ -826,7 +996,7 @@ section.band-section.dark-band {
 }
 
 /* ==========================================================
-   Admissions Portal & Form
+   Admissions Portal & Form (#admissions)
    ========================================================== */
 .admissions-grid {
   display: grid;
@@ -837,14 +1007,15 @@ section.band-section.dark-band {
 .admission-form {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
+  box-shadow: var(--specular);
   padding: clamp(24px, 3.5vw, 40px);
   display: grid;
   gap: 18px;
   position: relative;
 }
 .admission-form h3 {
-  font-size: 1.75rem;
+  font-size: 1.625rem;
   line-height: 1.2;
 }
 .form-sub {
@@ -876,16 +1047,16 @@ section.band-section.dark-band {
   background: var(--bg);
   color: var(--ink);
   font: 400 1rem/1.4 var(--font-body);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease;
 }
 .field input::placeholder {
   color: var(--muted);
-  opacity: 0.85;
+  opacity: 0.8;
 }
 .field input:focus,
 .field select:focus {
-  border-color: var(--brand);
-  outline: 2px solid var(--brand);
+  border-color: var(--gold-solid);
+  outline: 2px solid var(--gold-solid);
   outline-offset: 1px;
 }
 .field input[aria-invalid="true"],
@@ -910,7 +1081,7 @@ section.band-section.dark-band {
   width: 18px;
   height: 18px;
   margin-top: 3px;
-  accent-color: var(--brand);
+  accent-color: var(--gold-solid);
   flex: none;
 }
 .form-status {
@@ -928,7 +1099,7 @@ section.band-section.dark-band {
   color: var(--error);
 }
 .form-status.success {
-  background: var(--accent-soft);
+  background: var(--gold-soft);
   border-color: var(--success);
   color: var(--ink);
 }
@@ -938,7 +1109,7 @@ section.band-section.dark-band {
   gap: 28px;
 }
 .process-block h3 {
-  font-size: 1.5rem;
+  font-size: 1.4375rem;
   margin-bottom: 16px;
 }
 .process-steps {
@@ -953,7 +1124,8 @@ section.band-section.dark-band {
   display: grid;
   grid-template-columns: 32px 1fr;
   gap: 12px;
-  padding: 16px 0;
+  padding-top: 16px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
   font-size: 0.9375rem;
   color: var(--muted);
@@ -963,47 +1135,51 @@ section.band-section.dark-band {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--gold-solid);
+  color: #060913;
   font-size: 0.8125rem;
   font-weight: 700;
   display: grid;
   place-items: center;
   margin-top: 2px;
 }
-.process-steps strong {
-  color: var(--ink);
-}
+.process-steps strong { color: var(--ink); }
+
 .scholarship-box {
   padding: 22px 24px;
   border-radius: var(--r-md);
-  background: var(--dark-bg);
-  color: var(--dark-ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 .scholarship-box h3 {
-  font-size: 1.25rem;
-  color: var(--dark-gold);
+  font-size: 1.1875rem;
+  color: var(--gold);
   margin-bottom: 8px;
 }
 .scholarship-box p {
   font-size: 0.9375rem;
-  color: var(--dark-muted);
+  color: var(--muted);
 }
 .poster-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
-.poster-pair img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.poster-frame {
+  overflow: hidden;
   border-radius: var(--r-md);
   border: 1px solid var(--border);
 }
+.poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transform-origin: left top;
+}
 
 /* ==========================================================
-   Contact & Location
+   Contact & Location (#contact)
    ========================================================== */
 .contact-grid {
   display: grid;
@@ -1011,16 +1187,13 @@ section.band-section.dark-band {
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
 }
-.contact-info {
-  display: grid;
-  gap: 28px;
-}
+.contact-info { display: grid; gap: 28px; }
 .contact-block + .contact-block {
   padding-top: 24px;
   border-top: 1px solid var(--border);
 }
 .contact-block h3 {
-  font-size: 1.375rem;
+  font-size: 1.3125rem;
   margin-bottom: 10px;
 }
 .contact-block p {
@@ -1036,7 +1209,7 @@ section.band-section.dark-band {
 }
 .contact-links li {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 104px 1fr;
   gap: 12px;
   font-size: 0.9375rem;
 }
@@ -1050,19 +1223,19 @@ section.band-section.dark-band {
 }
 .contact-links a:hover {
   text-decoration: underline;
-  color: var(--accent);
+  color: var(--gold);
 }
 .location-card {
   position: relative;
   min-height: 360px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 32px;
-  background: var(--dark-bg);
+  background: #060913;
   color: #ffffff;
 }
 .location-card img {
@@ -1076,7 +1249,7 @@ section.band-section.dark-band {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 23, 40, 0.16) 0%, rgba(16, 23, 40, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 19, 0.14) 0%, rgba(6, 9, 19, 0.9) 100%);
   pointer-events: none;
 }
 .location-card-body {
@@ -1087,11 +1260,11 @@ section.band-section.dark-band {
   justify-items: start;
 }
 .location-card h3 {
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   color: #ffffff;
 }
 .location-card p {
-  color: #e2e8f0;
+  color: #dce3f2;
   font-size: 0.9375rem;
   margin-bottom: 6px;
 }
@@ -1102,25 +1275,26 @@ section.band-section.dark-band {
 }
 
 /* ==========================================================
-   Footer (solid contrast, no gradient text)
+   Footer
    ========================================================== */
 .site-footer {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
-  padding-block: clamp(56px, 7vw, 96px) clamp(32px, 4vw, 48px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #050811;
+  color: #f5f7ff;
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 .footer-top {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
   gap: 36px;
   padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .footer-about p {
   margin-top: 14px;
   font-size: 0.9375rem;
-  color: var(--dark-muted);
+  color: #b4bfd6;
   max-width: 36ch;
 }
 .footer-col h3 {
@@ -1129,6 +1303,7 @@ section.band-section.dark-band {
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 14px;
+  letter-spacing: 0;
 }
 .footer-col ul {
   list-style: none;
@@ -1139,9 +1314,10 @@ section.band-section.dark-band {
 }
 .footer-col a {
   display: inline-block;
-  padding-block: 3px;
+  padding-top: 3px;
+  padding-bottom: 3px;
   font-size: 0.9375rem;
-  color: var(--dark-muted);
+  color: #b4bfd6;
   text-decoration: none;
 }
 .footer-col a:hover {
@@ -1156,16 +1332,16 @@ section.band-section.dark-band {
   gap: 12px 24px;
   padding-top: 24px;
   font-size: 0.875rem;
-  color: var(--dark-muted);
+  color: #b4bfd6;
 }
 
 /* ==========================================================
-   Toast Notification (full border, zero side-tab bar)
+   Toast Notification (neutral elevation shadow, full border)
    ========================================================== */
 .toast {
   position: fixed;
-  inset-block-end: 24px;
-  inset-inline-end: 24px;
+  bottom: 24px;
+  right: 24px;
   max-width: min(440px, calc(100vw - 32px));
   z-index: 999;
   display: none;
@@ -1173,21 +1349,21 @@ section.band-section.dark-band {
   gap: 12px;
   padding: 14px 18px;
   border-radius: var(--r-md);
-  background: var(--dark-bg);
-  color: var(--dark-ink);
-  border: 1px solid var(--dark-gold);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  background: #0b1020;
+  color: #f5f7ff;
+  border: 1px solid var(--gold-solid);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
   font-size: 0.9375rem;
 }
 .toast.active { display: flex; }
-.toast.error { border-color: #f97066; }
+.toast.error { border-color: #ff7b72; }
 .toast-icon {
   flex: none;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--dark-gold);
-  color: #101728;
+  background: var(--gold-solid);
+  color: #060913;
   display: grid;
   place-items: center;
   font-size: 0.8125rem;
@@ -1195,36 +1371,38 @@ section.band-section.dark-band {
   margin-top: 2px;
 }
 .toast.error .toast-icon {
-  background: #f97066;
-  color: #101728;
+  background: #ff7b72;
+  color: #060913;
 }
 
 /* ==========================================================
-   Responsive Breakpoints
+   Responsive
    ========================================================== */
 @media (max-width: 1024px) {
   .fact-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .section-head,
   .recognition-grid,
   .admissions-grid,
-  .contact-grid,
-  .film-grid {
+  .contact-grid {
     grid-template-columns: 1fr;
   }
-  .video-frame.secondary-clip { aspect-ratio: 16 / 9; }
   .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 820px) {
-  .nav-links,
-  #navCta { display: none; }
+@media (max-width: 1060px) {
+  .nav-pill-group,
+  #navCta,
+  .liquid-hint { display: none; }
   .menu-btn { display: inline-grid; }
-  .wings-grid,
+}
+
+@media (max-width: 860px) {
+  .bento-card { grid-column: span 12; }
   .facilities-list,
-  .form-row {
+  .form-row,
+  .sports-grid {
     grid-template-columns: 1fr;
   }
-  .sports-grid { grid-template-columns: 1fr; }
   .sport-card,
   .sport-card.featured {
     grid-column: span 1;
@@ -1257,6 +1435,7 @@ section.band-section.dark-band {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .hero-liquid-canvas { display: none; }
 }
 </style>
 </head>
@@ -1273,13 +1452,15 @@ section.band-section.dark-band {
       </span>
     </a>
 
-    <nav class="nav-links" aria-label="Primary navigation">
+    <nav class="nav-pill-group" id="navPillGroup" aria-label="Primary navigation">
+      <span class="nav-glide" id="navGlide" aria-hidden="true"></span>
+      <a href="#film">Stage</a>
       <a href="#programs">Academics</a>
       <a href="#photos">Campus</a>
       <a href="#sports">Sports</a>
       <a href="#trust">Recognition</a>
       <a href="#facilities">Facilities</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Visit</a>
     </nav>
 
     <div class="nav-actions">
@@ -1289,7 +1470,7 @@ section.band-section.dark-band {
           <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>
         </svg>
       </button>
-      <a class="btn on-dark" id="navCta" href="#admissions">Apply Now</a>
+      <a class="btn gold" id="navCta" href="#admissions">Apply Now</a>
       <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="3" y1="7" x2="21" y2="7"/>
@@ -1303,38 +1484,45 @@ section.band-section.dark-band {
 
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
   <nav class="mobile-links" aria-label="Mobile navigation">
+    <a href="#film" class="mobile-link">Campus Stage</a>
     <a href="#programs" class="mobile-link">Academics &amp; Streams</a>
-    <a href="#photos" class="mobile-link">Campus Life</a>
+    <a href="#photos" class="mobile-link">Campus Gallery</a>
     <a href="#sports" class="mobile-link">Sports Academy</a>
     <a href="#trust" class="mobile-link">Recognition &amp; CBSE</a>
-    <a href="#facilities" class="mobile-link">Campus Facilities</a>
+    <a href="#facilities" class="mobile-link">Facilities</a>
     <a href="#contact" class="mobile-link">Visit &amp; Contact</a>
   </nav>
   <div class="mobile-foot">
-    <a class="btn on-dark full mobile-link" href="#admissions">Apply for Admission 2026–27</a>
+    <a class="btn gold full mobile-link" href="#admissions">Apply for Admission 2026–27</a>
     <p>A.J.P. Senior Secondary School, Harchandpur, Sohna (Gurugram) · +91 98132 14335</p>
   </div>
 </div>
 
 <main id="main">
-  <!-- Hero -->
+  <!-- Hero with WebGL Metaball Liquid Cursor Reveal -->
   <section class="hero" id="home" aria-label="A.J.P. Senior Secondary School overview">
-    <video class="hero-media" id="heroVideo" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+    <video class="hero-fallback-video" id="heroVideo" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+    <canvas class="hero-liquid-canvas" id="liquidHeroCanvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
+
     <div class="wrap hero-content">
       <div class="hero-copy">
         <h1>A.J.P. Senior Secondary School, Sohna</h1>
         <p class="hero-lead">Recognised English-medium CBSE-pattern education from Nursery to Class XII on a six-acre campus in Gurugram, established in 2000.</p>
         <div class="hero-actions">
-          <a class="btn on-dark" href="#admissions">Apply for 2026–27</a>
-          <a class="btn on-dark-outline" href="#programs">Explore Academics</a>
+          <a class="btn gold" href="#admissions">Apply for 2026–27</a>
+          <a class="btn ghost" href="#programs">Explore Academics</a>
         </div>
       </div>
-      <button class="media-toggle" id="heroPlayToggle" type="button" aria-pressed="false" aria-label="Pause background campus video">Pause video</button>
+
+      <div class="hero-tools">
+        <span class="liquid-hint" aria-hidden="true">Move cursor to reveal campus</span>
+        <button class="media-toggle" id="heroPlayToggle" type="button" aria-pressed="false" aria-label="Pause hero video and liquid motion">Pause motion</button>
+      </div>
     </div>
   </section>
 
-  <!-- Institutional Fact Strip -->
+  <!-- Architectural Fact Strip -->
   <div class="fact-bar" aria-label="Key school facts">
     <div class="wrap">
       <ul class="fact-list">
@@ -1342,99 +1530,130 @@ section.band-section.dark-band {
         <li><strong>Nursery – XII</strong><span>CBSE-pattern curriculum</span></li>
         <li><strong>6 Acres</strong><span>Green campus &amp; turf</span></li>
         <li><strong>100% Pass</strong><span>Consistent board record</span></li>
-        <li><strong>2026–27</strong><span>Admissions open now</span></li>
+        <li><strong>1 : 20 Ratio</strong><span>Personal faculty mentorship</span></li>
       </ul>
     </div>
   </div>
 
-  <!-- Welcome Film -->
+  <!-- Framer-Style Interactive Campus Stage -->
   <section class="band-section" id="film">
     <div class="wrap">
       <div class="section-head">
-        <h2>Inside the campus</h2>
-        <p class="lead">Take a brief walkthrough of A.J.P. School, from the main academic block and entrance courtyard to our learning corridors.</p>
+        <h2>Explore the campus in motion. <span class="sub-tone">Switch views across blocks, corridors, and grounds.</span></h2>
+        <p class="lead">Walk through the main academic block, the entrance lobby, the six-acre sports turf, and Annual Day celebrations.</p>
       </div>
-      <div class="film-grid">
-        <figure class="video-frame">
-          <video id="filmVideo" src="assets/welcome.mp4" poster="assets/welcome-poster.jpg" playsinline loop muted preload="metadata" aria-label="Campus walkthrough film of the A.J.P. School main block"></video>
-          <div class="video-controls">
-            <button class="media-toggle" id="filmPlayBtn" type="button" aria-pressed="false">Pause</button>
-            <button class="media-toggle" id="sndBtn" type="button" aria-pressed="false">Sound off</button>
+
+      <div class="stage-shell">
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Campus stage views">
+            <button class="stage-tab" role="tab" type="button" id="tab-0" aria-selected="true" aria-controls="pane-0" data-stage="0">Main Block Film</button>
+            <button class="stage-tab" role="tab" type="button" id="tab-1" aria-selected="false" aria-controls="pane-1" data-stage="1">Entrance Lobby</button>
+            <button class="stage-tab" role="tab" type="button" id="tab-2" aria-selected="false" aria-controls="pane-2" data-stage="2">Athletic Turf</button>
+            <button class="stage-tab" role="tab" type="button" id="tab-3" aria-selected="false" aria-controls="pane-3" data-stage="3">Welcome Hall</button>
           </div>
-        </figure>
-        <figure class="video-frame secondary-clip">
-          <video id="walkVideo" src="assets/walk.mp4" poster="assets/walk-poster.jpg" muted loop playsinline preload="metadata" aria-label="Walkthrough of the school entrance lobby"></video>
-          <div class="video-controls">
-            <button class="media-toggle" id="walkPlayBtn" type="button" aria-pressed="false">Pause</button>
+          <div class="stage-controls" id="stageControlsBar">
+            <button class="stage-ctrl-btn" id="stagePlayBtn" type="button" aria-pressed="false">Pause clip</button>
+            <button class="stage-ctrl-btn" id="sndBtn" type="button" aria-pressed="false">Sound off</button>
           </div>
-        </figure>
+        </div>
+
+        <div class="stage-viewport">
+          <div class="stage-pane active" id="pane-0" role="tabpanel" aria-labelledby="tab-0">
+            <video id="filmVideo" src="assets/welcome.mp4" poster="assets/welcome-poster.jpg" playsinline loop muted preload="metadata" aria-label="Aerial and facade walkthrough of A.J.P. School"></video>
+          </div>
+
+          <div class="stage-pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1">
+            <video id="walkVideo" src="assets/walk.mp4" poster="assets/walk-poster.jpg" muted loop playsinline preload="metadata" aria-label="Walkthrough of the school entrance lobby and corridors"></video>
+          </div>
+
+          <div class="stage-pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2">
+            <img src="assets/field.jpg" alt="Six-acre athletic ground and turf at A.J.P. School" loading="lazy">
+          </div>
+
+          <div class="stage-pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3">
+            <img src="assets/welcome-hall.jpg" alt="Decorated welcome hall during Annual Day at A.J.P. School" loading="lazy">
+          </div>
+        </div>
+
+        <div class="stage-caption-bar">
+          <p id="stageDesc">Aerial and courtyard perspective of the main academic block in Harchandpur, Sohna.</p>
+          <span class="stage-stat" id="stageMeta">Smart classrooms · Solar-powered block</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Academic Wings -->
+  <!-- Academic Wings Bento -->
   <section class="band-section alt" id="programs">
     <div class="wrap">
       <div class="section-head">
-        <h2>Academics from Nursery to Class XII</h2>
-        <p class="lead">Aligned with the National Education Policy (NEP) and NCERT curriculum, combining strong conceptual foundations with personal mentorship at a 1:20 faculty ratio.</p>
+        <h2>Four wings, one continuous curriculum. <span class="sub-tone">From playful early literacy to senior board mastery.</span></h2>
+        <p class="lead">Aligned with the National Education Policy (NEP) and NCERT guidelines, pairing strong conceptual depth with a 1:20 student-faculty mentorship ratio.</p>
       </div>
 
-      <div class="wings-grid">
-        <article class="wing-card">
-          <div>
+      <div class="bento-grid">
+        <article class="bento-card wide">
+          <div class="bento-body">
             <div class="wing-meta">Ages 3 to 6 · Pre-Nursery, Nursery &amp; KG</div>
             <h3>Foundation Wing</h3>
-            <p>Activity-based early learning focused on reading readiness, bilingual confidence, fine motor skills, and joyful curiosity.</p>
+            <p>Activity-led early childhood learning focused on phonics, bilingual storytelling, sensory play, and fine motor confidence.</p>
             <ul class="wing-points">
-              <li>Montessori sensory learning areas</li>
-              <li>Phonics and guided bilingual storytelling</li>
-              <li>Child-safe indoor activity rooms</li>
+              <li>Montessori sensory discovery rooms</li>
+              <li>Guided English and Hindi storytelling</li>
+              <li>Dedicated safe indoor playhouse</li>
             </ul>
           </div>
-          <a href="#admissions" class="wing-action" data-grade="Kindergarten (KG)">Inquire for Foundation Wing</a>
+          <div class="bento-foot">
+            <a href="#admissions" class="wing-action" data-grade="Kindergarten (KG)">Inquire for Foundation Wing</a>
+          </div>
         </article>
 
-        <article class="wing-card">
-          <div>
+        <article class="bento-card narrow">
+          <div class="bento-body">
             <div class="wing-meta">Classes I to V</div>
             <h3>Primary School</h3>
-            <p>Building clarity in mathematics, English and Hindi expression, environmental awareness, music, and visual arts.</p>
+            <p>Building strong mathematical fluency, language expression, environmental curiosity, music, and visual arts.</p>
             <ul class="wing-points">
               <li>Interactive smart classroom lessons</li>
               <li>Weekly art, music, and morning yoga</li>
               <li>Balanced, low-burden homework policy</li>
             </ul>
           </div>
-          <a href="#admissions" class="wing-action" data-grade="Class 1 to 5">Inquire for Primary School</a>
+          <div class="bento-foot">
+            <a href="#admissions" class="wing-action" data-grade="Class 1 to 5">Inquire for Primary School</a>
+          </div>
         </article>
 
-        <article class="wing-card">
-          <div>
+        <article class="bento-card narrow">
+          <div class="bento-body">
             <div class="wing-meta">Classes VI to VIII</div>
             <h3>Middle Wing</h3>
-            <p>Developing analytical reasoning through laboratory science, structured coding, social studies, and inter-house competitions.</p>
+            <p>Transitioning into analytical reasoning through laboratory experiments, structured coding, and inter-house debate.</p>
             <ul class="wing-points">
-              <li>Dedicated Physics, Chemistry, and Biology labs</li>
-              <li>Computer science, logic, and AI fundamentals</li>
-              <li>Debate, quizzing, and science exhibitions</li>
+              <li>Hands-on Physics, Chemistry, and Biology labs</li>
+              <li>Computer programming and logical problem solving</li>
+              <li>Science exhibitions and quiz leagues</li>
             </ul>
           </div>
-          <a href="#admissions" class="wing-action" data-grade="Class 6 to 8">Inquire for Middle Wing</a>
+          <div class="bento-foot">
+            <a href="#admissions" class="wing-action" data-grade="Class 6 to 8">Inquire for Middle Wing</a>
+          </div>
         </article>
 
-        <article class="wing-card">
-          <div>
+        <article class="bento-card wide">
+          <div class="bento-body">
             <div class="wing-meta">Classes IX to XII · CBSE Pattern</div>
             <h3>Senior Secondary</h3>
-            <p>Focused preparation for Board examinations alongside foundation guidance for JEE, NEET, CUET, NDA, and CLAT.</p>
+            <p>Rigorous board examination preparation integrated with competitive foundation guidance for JEE, NEET, CUET, NDA, and CLAT.</p>
             <ul class="wing-points">
               <li><strong>Science:</strong> Non-Medical (PCM) and Medical (PCB)</li>
               <li><strong>Commerce:</strong> Accountancy, Business Studies, Economics, Maths/IP</li>
               <li><strong>Humanities:</strong> Political Science, History, Geography, Sociology</li>
             </ul>
           </div>
-          <a href="#admissions" class="wing-action" data-grade="Class 11 Science (Non-Med)">Inquire for Senior Secondary</a>
+          <div class="bento-foot">
+            <a href="#admissions" class="wing-action" data-grade="Class 11 Science (Non-Med)">Inquire for Senior Secondary</a>
+          </div>
         </article>
       </div>
     </div>
@@ -1444,8 +1663,8 @@ section.band-section.dark-band {
   <section class="band-section" id="photos">
     <div class="wrap">
       <div class="section-head">
-        <h2>Campus life across the year</h2>
-        <p class="lead">Daily assemblies, annual celebrations, laboratory work, and open green spaces where students grow together.</p>
+        <h2>Life across the campus. <span class="sub-tone">Assemblies, festivals, laboratories, and open green spaces.</span></h2>
+        <p class="lead">Every corner of A.J.P. School is built to stay welcoming, sunlit, and active throughout the academic calendar.</p>
       </div>
 
       <div class="photo-grid">
@@ -1469,11 +1688,11 @@ section.band-section.dark-band {
   </section>
 
   <!-- Sports Academy -->
-  <section class="band-section dark-band" id="sports">
+  <section class="band-section alt" id="sports">
     <div class="wrap">
       <div class="section-head">
-        <h2>Sports academy and six-acre grounds</h2>
-        <p class="lead">Structured physical training is part of every student's week. A.J.P. athletes regularly compete at district, Haryana state, and national meets.</p>
+        <h2>Six acres built for regional sport. <span class="sub-tone">Daily coaching from grassroots fitness to state meets.</span></h2>
+        <p class="lead">Physical grit and teamwork sit beside academics. A.J.P. athletes regularly represent Gurugram in district, Haryana state, and national tournaments.</p>
       </div>
 
       <div class="sports-grid">
@@ -1484,21 +1703,21 @@ section.band-section.dark-band {
         </article>
 
         <article class="sport-card featured">
-          <img src="https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
           <h3>Kabaddi Arena</h3>
-          <p>Padded indoor mats and traditional soil courts carrying forward Haryana's sporting tradition and state medalists.</p>
+          <p>Padded indoor mats and traditional soil courts carrying forward Haryana's sporting pride and state medalists.</p>
         </article>
 
         <article class="sport-card">
           <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" alt="Athletics running track" loading="lazy">
           <h3>Track and Field</h3>
-          <p>200m running tracks, long-jump pits, and shot-put rings building endurance and speed.</p>
+          <p>200m running tracks, long-jump pits, and shot-put rings developing raw stamina and speed.</p>
         </article>
 
         <article class="sport-card">
           <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Volleyball court match" loading="lazy">
           <h3>Volleyball and Badminton</h3>
-          <p>Floodlit outdoor volleyball courts and indoor synthetic badminton courts for year-round practice.</p>
+          <p>Floodlit outdoor volleyball courts and indoor synthetic badminton courts for all-weather training.</p>
         </article>
 
         <article class="sport-card">
@@ -1519,11 +1738,11 @@ section.band-section.dark-band {
   </section>
 
   <!-- Recognition & Institutional Record -->
-  <section class="band-section alt" id="trust">
+  <section class="band-section" id="trust">
     <div class="wrap">
       <div class="recognition-grid">
         <div>
-          <h2 style="font-size:clamp(2rem,3.6vw,3rem);line-height:1.1">Board recognition and credentials</h2>
+          <h2 style="font-size:clamp(2rem,3.6vw,3rem);line-height:1.08">Board recognition and credentials.</h2>
           <p style="margin-top:16px;color:var(--muted)">A.J.P. Senior Secondary School is a permanently recognised institution in Sohna, compliant with Directorate of School Education, Haryana and CBSE academic standards.</p>
 
           <dl class="credential-list">
@@ -1551,7 +1770,7 @@ section.band-section.dark-band {
         </div>
 
         <div>
-          <h3 style="font-size:clamp(1.5rem,2.4vw,2rem)">By the numbers</h3>
+          <h3 style="font-size:clamp(1.5rem,2.4vw,2rem)">Twenty-six years in numbers</h3>
           <p style="margin-top:10px;color:var(--muted)">Consistent outcomes delivered year after year by experienced subject faculty.</p>
 
           <div class="metrics-ledger">
@@ -1583,11 +1802,11 @@ section.band-section.dark-band {
   </section>
 
   <!-- Facilities -->
-  <section class="band-section" id="facilities">
+  <section class="band-section alt" id="facilities">
     <div class="wrap">
       <div class="section-head">
-        <h2>Campus facilities and safety</h2>
-        <p class="lead">Practical learning spaces, safe daily transport, and round-the-clock campus supervision designed around student well-being.</p>
+        <h2>Campus facilities and safety. <span class="sub-tone">Engineered for daily comfort and supervision.</span></h2>
+        <p class="lead">Practical laboratories, GPS-monitored transport, and round-the-clock security across the campus.</p>
       </div>
 
       <ul class="facilities-list">
@@ -1600,7 +1819,7 @@ section.band-section.dark-band {
           <p>Separate Physics, Chemistry, Biology, and experiential robotics apparatus for practical coursework.</p>
         </li>
         <li>
-          <h3>Computer and AI Lab</h3>
+          <h3>Computer Lab</h3>
           <p>Modern desktop workstations with high-speed fiber internet and supervised curriculum access.</p>
         </li>
         <li>
@@ -1628,17 +1847,17 @@ section.band-section.dark-band {
   </section>
 
   <!-- Admissions -->
-  <section class="band-section alt" id="admissions">
+  <section class="band-section" id="admissions">
     <div class="wrap">
       <div class="section-head">
-        <h2>Admissions for 2026–27</h2>
-        <p class="lead">Register your inquiry online to receive the prospectus, fee structure, and a scheduled campus visit with our admissions office.</p>
+        <h2>Admissions for 2026–27. <span class="sub-tone">Register online for the prospectus and campus tour.</span></h2>
+        <p class="lead">Seats are allotted on developmental readiness and merit. Submit your inquiry below and our admissions desk will reach out within 24 hours.</p>
       </div>
 
       <div class="admissions-grid">
         <form class="admission-form" id="admissionForm" novalidate>
           <h3>Admission inquiry form</h3>
-          <p class="form-sub">Our admissions coordinator calls back within 24 working hours.</p>
+          <p class="form-sub">Direct callback from our admissions coordinator within 24 working hours.</p>
 
           <!-- Honeypot field for silent spam protection -->
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
@@ -1702,7 +1921,7 @@ section.band-section.dark-band {
 
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
-          <button type="submit" id="admissionSubmitBtn" class="btn full">Submit Admission Inquiry</button>
+          <button type="submit" id="admissionSubmitBtn" class="btn gold full">Submit Admission Inquiry</button>
         </form>
 
         <div class="process-panel">
@@ -1722,8 +1941,8 @@ section.band-section.dark-band {
           </div>
 
           <div class="poster-pair">
-            <img src="assets/poster-admission.jpg" alt="A.J.P. School Admissions Open poster" loading="lazy">
-            <img src="assets/poster-dreams.jpg" alt="A.J.P. School Admissions 2026–27 girl education poster" loading="lazy">
+            <div class="poster-frame"><img src="assets/poster-admission.jpg" alt="A.J.P. School Admissions Open poster" loading="lazy"></div>
+            <div class="poster-frame"><img src="assets/poster-dreams.jpg" alt="A.J.P. School Admissions 2026–27 girl education poster" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -1731,10 +1950,10 @@ section.band-section.dark-band {
   </section>
 
   <!-- Contact & Location -->
-  <section class="band-section" id="contact">
+  <section class="band-section alt" id="contact">
     <div class="wrap">
       <div class="section-head">
-        <h2>Visit the campus</h2>
+        <h2>Visit the campus. <span class="sub-tone">Connected to Sohna, Tauru, and Gurugram sectors.</span></h2>
         <p class="lead">Located on the Sohna corridor with direct access from the Gurgaon–Sohna Elevated Highway and Delhi–Mumbai Expressway.</p>
       </div>
 
@@ -1775,7 +1994,7 @@ section.band-section.dark-band {
             <div class="location-card-body">
               <h3>A.J.P. School, Sohna</h3>
               <p>Harchandpur, Sohna–Gurugram Highway, District Gurugram, Haryana</p>
-              <a class="btn on-dark" target="_blank" rel="noopener" href="https://maps.google.com/?q=AJP+School+Sohna+Gurugram">Open in Google Maps</a>
+              <a class="btn gold" target="_blank" rel="noopener" href="https://maps.google.com/?q=AJP+School+Sohna+Gurugram">Open in Google Maps</a>
             </div>
           </div>
           <p class="transport-note">Dedicated school buses connect Sohna City, Tauru, Bhondsi, Alwar Road, Damdama Lake Road, and Gurugram Sectors 48, 68, 70, and 71.</p>
@@ -1814,7 +2033,7 @@ section.band-section.dark-band {
       <div class="footer-col">
         <h3>Campus</h3>
         <ul>
-          <li><a href="#film">Campus Film</a></li>
+          <li><a href="#film">Interactive Stage</a></li>
           <li><a href="#photos">Campus Photography</a></li>
           <li><a href="#sports">Sports Academy</a></li>
           <li><a href="#facilities">Laboratories &amp; Safety</a></li>
@@ -1850,16 +2069,39 @@ section.band-section.dark-band {
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-/* ---- Sticky header state & active nav section ---- */
+/* ==========================================================
+   1. Framer Dock Bar — Spring Sliding Nav Pill
+   ========================================================== */
 const navbar = $('#navbar');
-const navCta = $('#navCta');
-const navLinks = $$('.nav-links a');
-const onScroll = () => {
-  const scrolled = window.scrollY > 40;
-  navbar.classList.toggle('scrolled', scrolled);
-  navCta.classList.toggle('on-dark', !scrolled);
-};
+const navGroup = $('#navPillGroup');
+const navGlide = $('#navGlide');
+const navLinks = $$('.nav-pill-group a');
+let activeNavLink = null;
+
+function moveNavGlide(target) {
+  if (!navGlide || !target) {
+    if (navGlide) navGlide.style.opacity = '0';
+    return;
+  }
+  navGlide.style.width = `${target.offsetWidth}px`;
+  navGlide.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+  navGlide.style.opacity = '1';
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('mouseenter', () => moveNavGlide(link));
+  link.addEventListener('focus', () => moveNavGlide(link));
+});
+if (navGroup) {
+  navGroup.addEventListener('mouseleave', () => moveNavGlide(activeNavLink));
+  navGroup.addEventListener('focusout', e => {
+    if (!navGroup.contains(e.relatedTarget)) moveNavGlide(activeNavLink);
+  });
+}
+
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 36);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
@@ -1867,15 +2109,19 @@ const sectionObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     const id = '#' + entry.target.id;
+    activeNavLink = navLinks.find(l => l.getAttribute('href') === id) || null;
     navLinks.forEach(link => {
-      if (link.getAttribute('href') === id) link.setAttribute('aria-current', 'true');
+      if (link === activeNavLink) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    moveNavGlide(activeNavLink);
   });
 }, { rootMargin: '-40% 0px -50% 0px' });
 $$('section[id]').forEach(s => sectionObserver.observe(s));
 
-/* ---- Mobile drawer ---- */
+/* ==========================================================
+   2. Mobile Drawer & Theme Switcher
+   ========================================================== */
 const menuToggle = $('#menuToggle');
 const mobileNav = $('#mobileNav');
 function setDrawer(open) {
@@ -1894,74 +2140,449 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ---- Theme toggle ---- */
-const themeToggle = $('#themeToggle');
-function toggleTheme() {
+$('#themeToggle').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
-  const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
-  const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+  const next = cur === 'light' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem('ajp-theme', next); } catch {}
-}
-themeToggle.addEventListener('click', toggleTheme);
+});
 try {
   const saved = localStorage.getItem('ajp-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
 } catch {}
 
-/* ---- Video playback controls & reduced motion respect ---- */
-function wireVideoToggle(video, button, playLabel, pauseLabel) {
-  if (!video || !button) return;
-  let userPaused = reduceMotion;
-  if (reduceMotion) {
-    video.removeAttribute('autoplay');
-    video.pause();
-    button.textContent = playLabel;
-    button.setAttribute('aria-pressed', 'true');
-  }
-  button.addEventListener('click', () => {
-    if (video.paused) {
-      userPaused = false;
-      video.play().catch(() => {});
-      button.textContent = pauseLabel;
-      button.setAttribute('aria-pressed', 'false');
-    } else {
-      userPaused = true;
-      video.pause();
-      button.textContent = playLabel;
-      button.setAttribute('aria-pressed', 'true');
-    }
-  });
-  return () => userPaused;
+/* ==========================================================
+   3. WebGL Metaball Liquid Cursor Reveal (Hero)
+   Outside liquid lens: sleek obsidian architectural dusk grade.
+   Inside viscous metaball cursor trail: vibrant sunlit campus
+   with meniscus refraction, chromatic dispersion & wet sheen.
+   ========================================================== */
+const heroSection = $('#home');
+const heroVideo = $('#heroVideo');
+const heroCanvas = $('#liquidHeroCanvas');
+const heroPlayBtn = $('#heroPlayToggle');
+let heroPaused = reduceMotion;
+
+if (reduceMotion && heroVideo) {
+  heroVideo.removeAttribute('autoplay');
+  heroVideo.pause();
+  heroPlayBtn.textContent = 'Play motion';
+  heroPlayBtn.setAttribute('aria-pressed', 'true');
 }
 
-const heroVideo = $('#heroVideo');
+(function initLiquidHero() {
+  if (reduceMotion || !finePointer || !heroCanvas || !heroSection) {
+    if (heroCanvas) heroCanvas.style.display = 'none';
+    return;
+  }
+
+  const gl = heroCanvas.getContext('webgl', {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    powerPreference: 'high-performance'
+  });
+  if (!gl) {
+    heroCanvas.style.display = 'none';
+    return;
+  }
+
+  const vsSource = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos * 0.5 + 0.5;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  const fsSource = `
+    precision mediump float;
+    varying vec2 v_uv;
+    uniform sampler2D u_tex;
+    uniform vec2 u_cover;
+    uniform float u_aspect;
+    uniform float u_time;
+    uniform vec3 u_blobs[8];
+
+    void main() {
+      vec2 coverUv = (v_uv - 0.5) * u_cover + 0.5;
+
+      // Viscous metaball scalar field + analytical gradient for liquid glass refraction
+      float field = 0.0;
+      vec2 grad = vec2(0.0);
+      for (int i = 0; i < 8; i++) {
+        vec3 b = u_blobs[i];
+        vec2 diff = (v_uv - b.xy) * vec2(u_aspect, 1.0);
+        float wave = 1.0 + 0.045 * sin(u_time * 2.1 + float(i) * 1.5 + (diff.x + diff.y) * 12.0);
+        float d2 = dot(diff, diff) + 0.00075;
+        float w = (b.z * b.z * wave) / d2;
+        field += w;
+        grad += (-2.0 * w / d2) * diff;
+      }
+
+      float mask = smoothstep(0.96, 1.18, field);
+      float edgeBand = smoothstep(0.84, 1.04, field) - smoothstep(1.04, 1.28, field);
+      float specularLine = pow(clamp(edgeBand * 1.35, 0.0, 1.0), 2.4);
+      vec2 dir = length(grad) > 0.0001 ? normalize(grad) : vec2(0.0);
+
+      // Outside lens: sleek Framer obsidian-slate architectural dusk
+      vec3 rawBase = texture2D(u_tex, coverUv).rgb;
+      float luma = dot(rawBase, vec3(0.299, 0.587, 0.114));
+      vec3 blueprint = mix(vec3(0.035, 0.055, 0.115), vec3(0.56, 0.65, 0.82), pow(luma, 1.02));
+      vec3 duskBase = mix(blueprint, rawBase * 0.68, 0.18);
+
+      // Inside liquid lens: crystal-clear sunlit full-color campus + subtle water-meniscus bend
+      vec2 refractOffset = dir * edgeBand * 0.013;
+      vec2 revUv = clamp(coverUv + refractOffset, 0.002, 0.998);
+      vec3 sunlit;
+      sunlit.r = texture2D(u_tex, clamp(revUv + dir * 0.0014, 0.002, 0.998)).r;
+      sunlit.g = texture2D(u_tex, revUv).g;
+      sunlit.b = texture2D(u_tex, clamp(revUv - dir * 0.0014, 0.002, 0.998)).b;
+      sunlit = pow(clamp(sunlit * 1.12, 0.0, 1.0), vec3(0.93));
+
+      // Delicate silver-gold glass meniscus along the liquid boundary
+      vec3 meniscus = vec3(0.95, 0.89, 0.74) * (specularLine * 0.22);
+      vec3 finalCol = mix(duskBase, sunlit, mask) + meniscus;
+
+      gl_FragColor = vec4(finalCol, 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
+    return s;
+  }
+
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+    gl.bindAttribLocation(prog, 0, 'a_pos');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+  } catch {
+    heroCanvas.style.display = 'none';
+    return;
+  }
+
+  gl.useProgram(prog);
+  const quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+  function createTex() {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([12, 18, 36, 255]));
+    return t;
+  }
+
+  const mainTex = createTex();
+  let texReady = false;
+  let posterUploaded = false;
+  let mediaAspect = 16 / 9;
+
+  const posterImg = new Image();
+  posterImg.decoding = 'async';
+  posterImg.src = 'assets/hero-poster.jpg';
+
+  function markReady() {
+    if (!texReady) {
+      texReady = true;
+      heroCanvas.classList.add('ready');
+    }
+  }
+
+  function tryUploadStatic() {
+    try {
+      if (!posterUploaded && posterImg.complete && posterImg.naturalWidth > 0) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, mainTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, posterImg);
+        mediaAspect = posterImg.naturalWidth / posterImg.naturalHeight;
+        posterUploaded = true;
+        markReady();
+      }
+    } catch {
+      heroCanvas.style.display = 'none';
+    }
+  }
+  posterImg.addEventListener('load', tryUploadStatic, { once: true });
+  tryUploadStatic();
+
+  const uTex = gl.getUniformLocation(prog, 'u_tex');
+  const uCover = gl.getUniformLocation(prog, 'u_cover');
+  const uAspect = gl.getUniformLocation(prog, 'u_aspect');
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uBlobs = Array.from({ length: 8 }, (_, i) => gl.getUniformLocation(prog, `u_blobs[${i}]`));
+
+  function resize() {
+    const w = heroSection.clientWidth || window.innerWidth;
+    const h = heroSection.clientHeight || window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    heroCanvas.width = Math.max(2, Math.round(w * dpr));
+    heroCanvas.height = Math.max(2, Math.round(h * dpr));
+    gl.viewport(0, 0, heroCanvas.width, heroCanvas.height);
+  }
+  resize();
+  new ResizeObserver(resize).observe(heroSection);
+
+  // 8 viscous spring-coupled droplets (resting cleanly on right wing away from headline)
+  const blobs = Array.from({ length: 8 }, (_, i) => ({
+    x: 0.70 - i * 0.016,
+    y: 0.56 + (i % 2 === 0 ? 0.01 : -0.01),
+    vx: 0,
+    vy: 0,
+    r: 0.095 - i * 0.0085
+  }));
+  const pointer = { x: 0.70, y: 0.56, active: false, lastMove: 0 };
+
+  heroSection.addEventListener('pointermove', e => {
+    const rect = heroSection.getBoundingClientRect();
+    pointer.x = (e.clientX - rect.left) / Math.max(1, rect.width);
+    pointer.y = 1.0 - (e.clientY - rect.top) / Math.max(1, rect.height);
+    pointer.active = true;
+    pointer.lastMove = performance.now();
+  }, { passive: true });
+
+  heroSection.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  });
+
+  let inView = true;
+  let rafId = 0;
+
+  function render(now) {
+    rafId = 0;
+    if (!inView || heroPaused || document.hidden) return;
+
+    const t = now * 0.001;
+    tryUploadStatic();
+
+    // Stream live video frames into mainTex when playing
+    if (heroVideo && heroVideo.readyState >= 2 && heroVideo.videoWidth > 0) {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, mainTex);
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, heroVideo);
+        mediaAspect = heroVideo.videoWidth / heroVideo.videoHeight;
+        markReady();
+      } catch {}
+    }
+
+    if (!texReady) {
+      rafId = requestAnimationFrame(render);
+      return;
+    }
+
+    // Gentle autonomous ambient glide over right campus wing when pointer is idle
+    const idle = !pointer.active || (now - pointer.lastMove > 2600);
+    const targetX = idle ? 0.68 + 0.10 * Math.cos(t * 0.55) : pointer.x;
+    const targetY = idle ? 0.56 + 0.08 * Math.sin(t * 0.8) : pointer.y;
+
+    for (let i = 0; i < blobs.length; i++) {
+      const b = blobs[i];
+      const leaderX = i === 0 ? targetX : blobs[i - 1].x;
+      const leaderY = i === 0 ? targetY : blobs[i - 1].y;
+      const stiffness = i === 0 ? 0.24 : Math.max(0.085, 0.22 - i * 0.018);
+      const damping = 0.72;
+      b.vx = (b.vx + (leaderX - b.x) * stiffness) * damping;
+      b.vy = (b.vy + (leaderY - b.y) * stiffness) * damping;
+      b.x += b.vx;
+      b.y += b.vy;
+    }
+
+    const cw = heroCanvas.width;
+    const ch = heroCanvas.height;
+    const canvasAspect = cw / Math.max(1, ch);
+    const coverX = (mediaAspect > canvasAspect ? canvasAspect / mediaAspect : 1.0) * 0.86;
+    const coverY = (mediaAspect > canvasAspect ? 1.0 : mediaAspect / canvasAspect) * 0.86;
+
+    gl.useProgram(prog);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, mainTex);
+    gl.uniform1i(uTex, 0);
+
+    gl.uniform2f(uCover, coverX, coverY);
+    gl.uniform1f(uAspect, canvasAspect);
+    gl.uniform1f(uTime, t);
+
+    const speedBoost = Math.min(0.045, Math.hypot(blobs[0].vx, blobs[0].vy) * 1.4);
+    for (let i = 0; i < 8; i++) {
+      const b = blobs[i];
+      const rad = i === 0 ? b.r + speedBoost : b.r;
+      gl.uniform3f(uBlobs[i], b.x, b.y, rad);
+    }
+
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    rafId = requestAnimationFrame(render);
+  }
+
+  function startLoop() {
+    if (!rafId && inView && !heroPaused && !document.hidden) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
+
+  new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    if (inView) startLoop();
+  }, { rootMargin: '15% 0px' }).observe(heroSection);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) startLoop();
+  });
+
+  heroPlayBtn.addEventListener('click', () => {
+    heroPaused = !heroPaused;
+    if (heroPaused) {
+      heroVideo.pause();
+      heroPlayBtn.textContent = 'Play motion';
+      heroPlayBtn.setAttribute('aria-pressed', 'true');
+    } else {
+      heroVideo.play().catch(() => {});
+      heroPlayBtn.textContent = 'Pause motion';
+      heroPlayBtn.setAttribute('aria-pressed', 'false');
+      startLoop();
+    }
+  });
+
+  startLoop();
+})();
+
+/* ==========================================================
+   4. Framer Interactive Stage Tabs (#film) & Video Controls
+   ========================================================== */
+const stageTabs = $$('.stage-tab');
+const stagePanes = $$('.stage-pane');
+const stageDesc = $('#stageDesc');
+const stageMeta = $('#stageMeta');
 const filmVideo = $('#filmVideo');
 const walkVideo = $('#walkVideo');
 
-wireVideoToggle(heroVideo, $('#heroPlayToggle'), 'Play video', 'Pause video');
-const isFilmPaused = wireVideoToggle(filmVideo, $('#filmPlayBtn'), 'Play', 'Pause');
-const isWalkPaused = wireVideoToggle(walkVideo, $('#walkPlayBtn'), 'Play', 'Pause');
+const stageCopy = [
+  {
+    desc: 'Aerial and courtyard perspective of the main academic block in Harchandpur, Sohna.',
+    meta: 'Smart classrooms · Solar-powered block'
+  },
+  {
+    desc: 'Inside the ground-floor reception lobby and student learning corridors.',
+    meta: 'CCTV monitored · Purified RO stations'
+  },
+  {
+    desc: 'Six-acre open athletic arena hosting cricket, athletics, volleyball, and kabaddi.',
+    meta: 'District & state tournament ground'
+  },
+  {
+    desc: 'Annual Day celebrations and cultural assemblies inside the main welcome hall.',
+    meta: 'Co-curricular & house events'
+  }
+];
 
-const videoObserver = new IntersectionObserver(entries => {
-  entries.forEach(({ isIntersecting, target }) => {
-    if (reduceMotion) return;
-    if (target === filmVideo && isFilmPaused && isFilmPaused()) return;
-    if (target === walkVideo && isWalkPaused && isWalkPaused()) return;
-    if (isIntersecting) target.play().catch(() => {});
-    else target.pause();
-  });
-}, { threshold: 0.35 });
-[filmVideo, walkVideo].forEach(v => v && videoObserver.observe(v));
+let activeStage = 0;
+let filmUserPaused = reduceMotion;
+let walkUserPaused = reduceMotion;
 
+const stagePlayBtn = $('#stagePlayBtn');
 const sndBtn = $('#sndBtn');
+
+function updateStageControlsUI() {
+  const isVideoTab = activeStage === 0 || activeStage === 1;
+  stagePlayBtn.hidden = !isVideoTab;
+  sndBtn.hidden = activeStage !== 0;
+  if (isVideoTab) {
+    const vid = activeStage === 0 ? filmVideo : walkVideo;
+    const paused = activeStage === 0 ? filmUserPaused : walkUserPaused;
+    stagePlayBtn.textContent = (vid.paused || paused) ? 'Play clip' : 'Pause clip';
+    stagePlayBtn.setAttribute('aria-pressed', String(vid.paused || paused));
+  }
+}
+
+function syncStageVideos() {
+  if (!reduceMotion) {
+    if (activeStage === 0 && !filmUserPaused) filmVideo.play().catch(() => {});
+    else filmVideo.pause();
+
+    if (activeStage === 1 && !walkUserPaused) walkVideo.play().catch(() => {});
+    else walkVideo.pause();
+  }
+  updateStageControlsUI();
+}
+
+stageTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => {
+    activeStage = idx;
+    stageTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+    stagePanes.forEach((p, i) => p.classList.toggle('active', i === idx));
+    if (stageCopy[idx]) {
+      stageDesc.textContent = stageCopy[idx].desc;
+      stageMeta.textContent = stageCopy[idx].meta;
+    }
+    syncStageVideos();
+  });
+});
+
+stagePlayBtn.addEventListener('click', () => {
+  const vid = activeStage === 0 ? filmVideo : walkVideo;
+  if (vid.paused) {
+    if (activeStage === 0) filmUserPaused = false;
+    else walkUserPaused = false;
+    vid.play().catch(() => {});
+  } else {
+    if (activeStage === 0) filmUserPaused = true;
+    else walkUserPaused = true;
+    vid.pause();
+  }
+  updateStageControlsUI();
+});
+
 sndBtn.addEventListener('click', () => {
   filmVideo.muted = !filmVideo.muted;
   sndBtn.textContent = filmVideo.muted ? 'Sound off' : 'Sound on';
   sndBtn.setAttribute('aria-pressed', String(!filmVideo.muted));
 });
 
-/* ---- Pre-select grade when clicking a wing inquiry link ---- */
+updateStageControlsUI();
+
+new IntersectionObserver(entries => {
+  const visible = entries[entries.length - 1].isIntersecting;
+  if (visible) syncStageVideos();
+  else {
+    filmVideo.pause();
+    walkVideo.pause();
+  }
+}, { threshold: 0.3 }).observe($('#film'));
+
+/* ==========================================================
+   5. Framer Bento Card Radial Pointer Tracking
+   ========================================================== */
+if (finePointer) {
+  $$('.bento-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  });
+}
+
+/* ==========================================================
+   6. Wing Grade Preselection & Live Admissions API
+   ========================================================== */
 $$('.wing-action[data-grade]').forEach(link => {
   link.addEventListener('click', () => {
     const select = $('#gradeApply');
@@ -1969,7 +2590,6 @@ $$('.wing-action[data-grade]').forEach(link => {
   });
 });
 
-/* ---- Admission form (connected to /api/admissions) ---- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const form = $('#admissionForm');
 const formStatus = $('#formStatus');
@@ -2030,7 +2650,6 @@ form.addEventListener('submit', async e => {
     website: $('#websiteField').value
   };
 
-  // Client-side pre-check so errors show right under each field immediately
   let firstInvalid = null;
   if (payload.studentName.length < 2) {
     setFieldError('studentName', "Enter the student's full name (at least 2 characters).");
