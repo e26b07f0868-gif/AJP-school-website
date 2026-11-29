@@ -1224,11 +1224,11 @@ section.band-section.alt {
 .model-3d-stage {
   position: relative;
   width: 100%;
-  height: clamp(420px, 60vh, 600px);
+  height: clamp(500px, 68vh, 680px);
   padding: 18px;
   border-radius: var(--r-md);
   overflow: hidden;
-  background: #08111e;
+  background: radial-gradient(circle at 50% 35%, #102038 0%, #070e1a 100%);
   border: 1px solid var(--border);
   cursor: grab;
   touch-action: none;
@@ -1236,9 +1236,13 @@ section.band-section.alt {
 .model-3d-stage.dragging {
   cursor: grabbing;
 }
+.model-3d-stage.hovering-object {
+  cursor: pointer;
+}
 .model-3d-canvas {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -1246,6 +1250,7 @@ section.band-section.alt {
 .model-pins-layer {
   position: absolute;
   inset: 0;
+  z-index: 5;
   pointer-events: none;
   overflow: hidden;
 }
@@ -1254,9 +1259,9 @@ section.band-section.alt {
   left: 0;
   top: 0;
   transform: translate(-50%, -50%);
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 6px;
-  background: rgba(6, 9, 19, 0.82);
+  background: rgba(6, 10, 20, 0.86);
   border: 1px solid rgba(240, 180, 67, 0.48);
   color: #ffffff;
   font-size: 0.75rem;
@@ -1264,17 +1269,127 @@ section.band-section.alt {
   white-space: nowrap;
   pointer-events: auto;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: border-color 160ms ease, background-color 160ms ease;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
-.model-pin:hover {
-  background: rgba(20, 29, 53, 0.95);
+.model-pin:hover,
+.model-pin.is-active {
+  background: rgba(20, 31, 56, 0.96);
   border-color: var(--gold-solid);
+  box-shadow: 0 0 0 2px rgba(240, 180, 67, 0.25), 0 8px 20px rgba(0, 0, 0, 0.55);
 }
 .model-pin strong {
   color: var(--gold-solid);
   margin-left: 4px;
+}
+
+/* Spline Golden Overlay Architecture (pointer-events-none container, pointer-events-auto controls) */
+.spline-hud-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+.spline-hud-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.spline-compass-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(7, 13, 25, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.compass-dial {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 180, 67, 0.55);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--gold-solid);
+  background: rgba(240, 180, 67, 0.1);
+  transition: transform 120ms linear;
+}
+.spline-telemetry-readout {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.spline-inspector-band {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+.spline-inspector-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-solid);
+  margin-bottom: 6px;
+}
+.spline-inspector-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+.spline-inspector-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.spline-metric-chip {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.spline-metric-chip strong {
+  color: #ffffff;
+  margin-left: 4px;
+}
+.spline-inspector-desc {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .spline-inspector-band {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .model-pins-layer {
+    display: none;
+  }
 }
 .model-3d-footer {
   display: flex;
@@ -2296,12 +2411,12 @@ section.band-section.alt {
       <div class="model-3d-shell" id="sportsModelShell">
         <div class="model-3d-header">
           <div>
-            <h3>Interactive 3D Model — AJP Sports Club (28,140 sq.ft.). <span class="sub-tone">Blender 3D Viewport with EEVEE PBR, Clay Maquette, and Wireframe modes.</span></h3>
+            <h3>Interactive 3D Ground Master Plan — AJP Sports Club (28,140 sq.ft.). <span class="sub-tone">Spline × Blender 3D engineering viewport with raycast object inspection, roof cutaway, and live telemetry.</span></h3>
           </div>
           <div class="blender-badge-wrap">
             <span class="blender-chip">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
-              <span>Blender 3D</span>
+              <span>Spline × Blender 3D</span>
             </span>
             <a href="assets/ajp-sports-club.blend" download="ajp-sports-club.blend" class="blender-dl-btn" title="Download Blender 3D Source File (.blend)">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2318,41 +2433,76 @@ section.band-section.alt {
             <button class="zone-pill" type="button" data-cam="top" aria-pressed="true"><kbd>7</kbd> Top Master View</button>
             <button class="zone-pill" type="button" data-cam="aerial" aria-pressed="false"><kbd>0</kbd> 3D Aerial Angle</button>
             <button class="zone-pill" type="button" data-cam="front" aria-pressed="false"><kbd>1</kbd> Front Gate</button>
-            <button class="zone-pill" type="button" data-cam="badminton" aria-pressed="false">Badminton &amp; Gym (5,200 sq.ft.)</button>
-            <button class="zone-pill" type="button" data-cam="cricket" aria-pressed="false">Cricket Box (2,600 sq.ft.)</button>
-            <button class="zone-pill" type="button" data-cam="pool" aria-pressed="false">Swimming Pool (1,350 sq.ft.)</button>
-            <button class="zone-pill" type="button" data-cam="volleyball" aria-pressed="false">Volleyball (1,800 sq.ft.)</button>
+            <button class="zone-pill" type="button" data-cam="badminton" aria-pressed="false">Badminton &amp; Gym</button>
+            <button class="zone-pill" type="button" data-cam="cricket" aria-pressed="false">Cricket Box</button>
+            <button class="zone-pill" type="button" data-cam="pool" aria-pressed="false">Swimming Pool</button>
+            <button class="zone-pill" type="button" data-cam="volleyball" aria-pressed="false">Volleyball</button>
+            <button class="zone-pill" type="button" data-cam="parking" aria-pressed="false">Parking &amp; Entry</button>
+            <button class="zone-pill" type="button" data-cam="expansion" aria-pressed="false">Future Expansion</button>
           </div>
 
-          <div class="model-shading-pills" role="group" aria-label="Blender shading render modes">
-            <button class="shading-pill active" type="button" data-shade="pbr" title="Blender PBR Realistic Shading (Key: P)">PBR Render</button>
+          <div class="model-shading-pills" role="group" aria-label="Blender and Spline engineering modes">
+            <button class="shading-pill active" type="button" data-shade="pbr" title="PBR Realistic Shading (Key: P)">PBR</button>
             <button class="shading-pill" type="button" data-shade="clay" title="Architectural Clay Maquette (Key: C)">Clay</button>
-            <button class="shading-pill" type="button" data-shade="wire" title="CAD Wireframe Topology (Key: W)">Wireframe</button>
-            <button class="shading-pill" type="button" id="modelLightToggle" title="Toggle Stadium Evening Floodlights (Key: L)">💡 Floodlights</button>
+            <button class="shading-pill" type="button" data-shade="wire" title="CAD Wireframe Topology (Key: W)">Wire</button>
+            <button class="shading-pill" type="button" id="modelCutawayToggle" title="Toggle Roof &amp; Net Cutaway X-Ray (Key: X)">Cutaway Roof</button>
+            <button class="shading-pill" type="button" id="modelLightToggle" title="Toggle Evening Stadium Floodlights (Key: L)">💡 Floodlights</button>
+            <button class="shading-pill" type="button" id="modelTourToggle" title="Guided 360° Engineering Fly-Through Tour (Key: T)">▶ 3D Tour</button>
           </div>
 
           <div class="model-zoom-controls">
-            <button class="slide-nav-btn" id="modelZoomOut" type="button" aria-label="Zoom out 3D model">− Zoom Out</button>
+            <button class="slide-nav-btn" id="modelZoomOut" type="button" aria-label="Zoom out 3D model">− Zoom</button>
             <span class="zoom-readout" id="modelZoomReadout">100%</span>
-            <button class="slide-nav-btn" id="modelZoomIn" type="button" aria-label="Zoom in 3D model">+ Zoom In</button>
+            <button class="slide-nav-btn" id="modelZoomIn" type="button" aria-label="Zoom in 3D model">+ Zoom</button>
             <button class="slide-nav-btn" id="modelResetView" type="button">Reset</button>
           </div>
         </div>
 
         <div class="model-3d-stage" id="sportsModelStage" aria-label="Interactive 3D architectural model of AJP Sports Club">
+          <!-- Layer 0: WebGL 3D Canvas -->
           <canvas class="model-3d-canvas" id="sportsModelCanvas"></canvas>
+
+          <!-- Layer 5: 3D Projected Spatial Zone Pins -->
           <div class="model-pins-layer" id="sportsModelPins">
-            <button class="model-pin" type="button" data-cam="badminton" data-x="-33" data-y="6" data-z="-7">Indoor Badminton + Gym <strong>5,200 sq.ft.</strong></button>
-            <button class="model-pin" type="button" data-cam="cricket" data-x="-3" data-y="7" data-z="-5">Cricket Box (2 Lanes) <strong>2,600 sq.ft.</strong></button>
-            <button class="model-pin" type="button" data-cam="pool" data-x="31" data-y="3" data-z="-18">Swimming Pool <strong>1,350 sq.ft.</strong></button>
-            <button class="model-pin" type="button" data-cam="volleyball" data-x="31" data-y="4" data-z="2">Volleyball Court <strong>1,800 sq.ft.</strong></button>
-            <button class="model-pin" type="button" data-cam="top" data-x="0" data-y="2" data-z="-37">200m Running Track <strong>8,000 sq.ft.</strong></button>
-            <button class="model-pin" type="button" data-cam="aerial" data-x="-33" data-y="2" data-z="23">Parking (10 Cars) <strong>3,000 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="badminton" data-x="-33.5" data-y="6.8" data-z="-8.5">Indoor Badminton + Gym <strong>5,200 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="cricket" data-x="-4.2" data-y="7.0" data-z="-8.0">Cricket Box (2 Lanes) <strong>2,600 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="pool" data-x="30.5" data-y="3.2" data-z="-18.5">Swimming Pool <strong>1,350 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="volleyball" data-x="30.5" data-y="3.8" data-z="1.5">Volleyball Court <strong>1,800 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="top" data-x="0" data-y="2.2" data-z="-35.5">200m Running Track <strong>8,000 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="parking" data-x="-33.5" data-y="2.4" data-z="19.5">Parking (10 Cars) <strong>3,000 sq.ft.</strong></button>
+            <button class="model-pin" type="button" data-cam="front" data-x="-0.5" data-y="5.2" data-z="31.8">Main Pedestrian Gate <strong>Entry Plaza</strong></button>
+            <button class="model-pin" type="button" data-cam="expansion" data-x="30.5" data-y="2.2" data-z="19.5">Future Expansion Lawn <strong>Reserve Zone</strong></button>
+          </div>
+
+          <!-- Layer 10: Spline Golden Overlay HUD (pointer-events: none wrapper, auto on children) -->
+          <div class="spline-hud-overlay">
+            <div class="spline-hud-top">
+              <div class="spline-compass-badge" title="Click to align camera North (Top View)" id="splineCompassBtn" style="cursor:pointer">
+                <span class="compass-dial" id="splineCompassDial">N▲</span>
+                <span>Master Plan <strong>28,140 sq.ft.</strong> · <span class="spline-telemetry-readout" id="splineCamReadout">Pitch 78° · Yaw 0°</span></span>
+              </div>
+            </div>
           </div>
         </div>
 
+        <div class="spline-inspector-band" id="splineInspectorCard" aria-live="polite">
+          <div>
+            <div class="spline-inspector-kicker">
+              <span id="inspectorZoneCode">MASTER PLAN OVERVIEW · 6 ZONES</span>
+              <span>· EST. ₹1.40 – 2.20 CRORE</span>
+            </div>
+            <strong class="spline-inspector-title" id="inspectorTitle">AJP Sports Club — 28,140 Sq.Ft. Engineered Campus</strong>
+            <div class="spline-inspector-metrics">
+              <span class="spline-metric-chip">Area:<strong id="inspectorArea">28,140 sq.ft.</strong></span>
+              <span class="spline-metric-chip">· Footprint:<strong id="inspectorDims">140m × 93m</strong></span>
+              <span class="spline-metric-chip">· Allocation:<strong id="inspectorCost">₹1.40–2.20 Cr</strong></span>
+            </div>
+          </div>
+          <p class="spline-inspector-desc" id="inspectorDesc">Hover or click any 3D structure on the ground to inspect structural framing, court dimensions, and civil engineering layout. Zero vehicle crossing across the 200m perimeter track.</p>
+        </div>
+
         <div class="model-3d-footer">
-          <p>Blender Viewport Controls: Drag to orbit/tilt · Scroll or <strong>+ / −</strong> to zoom · Shortcuts: <strong>7</strong> Top View · <strong>1</strong> Front · <strong>0</strong> Aerial · <strong>P</strong> PBR · <strong>C</strong> Clay · <strong>W</strong> Wireframe · <strong>L</strong> Floodlights</p>
+          <p>Spline × Blender Controls: Left-drag to orbit · Right-drag (or Shift+drag) to pan · Scroll to zoom · Click any 3D building to inspect · Keys: <strong>7</strong> Top · <strong>1</strong> Front · <strong>0</strong> Aerial · <strong>X</strong> Cutaway · <strong>L</strong> Floodlights · <strong>T</strong> Tour</p>
           <span class="stage-stat">Fit Body · Sharp Mind · Strong Future</span>
         </div>
       </div>
@@ -3354,7 +3504,7 @@ if (finePointer) {
   }, { rootMargin: '15% 0px' }).observe(viewport);
 })();
 
-// 5B. Real Interactive Zoomable 3D Architectural Model of AJP Sports Club (28,140 sq.ft.)
+// 5B. Elite Spline × Blender Interactive 3D Ground Master Plan (AJP Sports Club · 28,140 sq.ft.)
 (function initSportsComplex3DModel() {
   const stage = $('#sportsModelStage');
   const canvas = $('#sportsModelCanvas');
@@ -3364,6 +3514,17 @@ if (finePointer) {
   const zoomOutBtn = $('#modelZoomOut');
   const resetBtn = $('#modelResetView');
   const zoomReadout = $('#modelZoomReadout');
+  const cutawayBtn = $('#modelCutawayToggle');
+  const tourBtn = $('#modelTourToggle');
+  const compassBtn = $('#splineCompassBtn');
+  const compassDial = $('#splineCompassDial');
+  const camReadout = $('#splineCamReadout');
+  const inspectorCode = $('#inspectorZoneCode');
+  const inspectorTitle = $('#inspectorTitle');
+  const inspectorArea = $('#inspectorArea');
+  const inspectorDims = $('#inspectorDims');
+  const inspectorCost = $('#inspectorCost');
+  const inspectorDesc = $('#inspectorDesc');
   if (!stage || !canvas || !window.THREE) return;
 
   const THREE = window.THREE;
@@ -3376,59 +3537,179 @@ if (finePointer) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if ('toneMapping' in renderer && THREE.ACESFilmicToneMapping) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+  }
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1524);
-  scene.fog = new THREE.FogExp2(0x0b1524, 0.0028);
+  scene.background = new THREE.Color(0x091322);
+  scene.fog = new THREE.FogExp2(0x091322, 0.0022);
 
-  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 1, 500);
+  const camera = new THREE.PerspectiveCamera(40, 16 / 9, 1, 520);
 
-  // Lighting: warm golden afternoon sunlight + sky hemisphere light
-  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.95));
-  const sun = new THREE.DirectionalLight(0xfff4db, 1.35);
-  sun.position.set(48, 85, 42);
+  // Architectural Studio & Sun Lighting
+  const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 0.92);
+  scene.add(hemiLight);
+
+  const sun = new THREE.DirectionalLight(0xfff5e0, 1.45);
+  sun.position.set(54, 92, 46);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 2048;
   sun.shadow.mapSize.height = 2048;
   sun.shadow.camera.near = 10;
-  sun.shadow.camera.far = 220;
-  const d = 75;
+  sun.shadow.camera.far = 240;
+  const d = 78;
   sun.shadow.camera.left = -d;
   sun.shadow.camera.right = d;
   sun.shadow.camera.top = d;
   sun.shadow.camera.bottom = -d;
+  sun.shadow.bias = -0.0004;
   scene.add(sun);
 
-  // High-resolution procedural master-plan ground texture (running track, lanes, courts, parking, paths)
+  const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.38);
+  rimLight.position.set(-60, 45, -50);
+  scene.add(rimLight);
+
+  // Engineering Telemetry Metadata for Bi-Directional Spline Inspection
+  const ZONE_TELEMETRY = {
+    top: {
+      code: 'MASTER PLAN OVERVIEW · 6 ENGINEERED ZONES',
+      title: 'AJP Sports Club — 28,140 Sq.Ft. Integrated Ground',
+      area: '28,140 sq.ft.',
+      dims: '140m × 93.3m',
+      cost: '₹1.40–2.20 Cr',
+      desc: 'Full-perimeter 200m 4-lane running track with separated left-side vehicular entry and central pedestrian gate—zero vehicle crossing across the track.'
+    },
+    aerial: {
+      code: 'ISOMETRIC STRUCTURAL PERSPECTIVE · 3D BIM',
+      title: '3D Architectural & Civil Engineering Elevation',
+      area: '28,140 sq.ft.',
+      dims: '6 Core Facilities',
+      cost: '₹1.40–2.20 Cr',
+      desc: 'Long-span steel portal badminton arena, tensioned twin-lane cricket cage, mosaic pool deck, FIVB volleyball court, and 4 high-mast stadium floodlights.'
+    },
+    front: {
+      code: 'MAIN PEDESTRIAN PORTAL · SOUTH ELEVATION',
+      title: 'Grand Entrance Arch & Central Landscaped Avenue',
+      area: 'Pedestrian Only',
+      dims: '11.6m Portal Span',
+      cost: 'Included in Civil',
+      desc: 'Travertine sandstone piers supporting a cantilevered charcoal-steel fascia beam ("AJP SPORTS CLUB"), security plaza, and safe track crossing.'
+    },
+    badminton: {
+      code: 'ZONE 01 · LONG-SPAN STEEL PORTAL ARENA',
+      title: 'Indoor Badminton Hall (2 Courts) + Medium Gym + Lobby',
+      area: '5,200 sq.ft.',
+      dims: '26.5m × 29.5m',
+      cost: '₹40–55 Lakhs',
+      desc: '2 BWF synthetic green courts over maple subfloor, exposed steel space-frame roof trusses, medium fitness gym, M/F washrooms, changing rooms, sitting lounge & glazed reception.'
+    },
+    cricket: {
+      code: 'ZONE 02 · TENSIONED STEEL TRUSS ENCLOSURE',
+      title: 'Twin-Lane Cricket Practice Box + Washroom & Dugout',
+      area: '2,600 sq.ft.',
+      dims: '20.5m × 27.5m',
+      cost: '₹18–25 Lakhs',
+      desc: '2 full-length practice lanes with clay pitches, crease markings, 3D wooden stumps, tubular steel portal frame netting, and dedicated M/F washroom & spectator benches in front.'
+    },
+    pool: {
+      code: 'ZONE 03 · AQUATIC TRAINING & RECOVERY DECK',
+      title: 'Medium Swimming Pool & Resort Lounger Deck',
+      area: '1,350 sq.ft.',
+      dims: '21.5m × 9.8m Basin',
+      cost: '₹25–35 Lakhs',
+      desc: 'Azure glass-mosaic basin with 5 racing lanes, floating wave-quelling buoy lines, stainless starting blocks, travertine non-slip deck, changing cabanas & 6 resort parasols.'
+    },
+    volleyball: {
+      code: 'ZONE 04 · SYNTHETIC COURT (INDOOR EXTENSION)',
+      title: 'FIVB Regulation Volleyball Court',
+      area: '1,800 sq.ft.',
+      dims: '28.5m × 15.6m Zone',
+      cost: '₹12–18 Lakhs',
+      desc: 'High-grip royal blue polyurethane play surface with terracotta free-zone apron, 3m attack lines, padded tension posts, sideline antennas & structural extension framing.'
+    },
+    parking: {
+      code: 'ZONE 05 · VEHICULAR ACCESS & 10-BAY PARKING',
+      title: 'Separated 10-Car Parking & Security Gatehouse',
+      area: '3,000 sq.ft.',
+      dims: '10 Marked Bays',
+      cost: '₹6–9 Lakhs',
+      desc: 'Dedicated left-side road entry with guard booth and boom barrier allowing cars to park directly in front of the Reception Lobby without crossing the running track.'
+    },
+    expansion: {
+      code: 'ZONE 06 · BOTANICAL LAWN & FUTURE RESERVE',
+      title: 'Future Expansion Space & Landscaped Green',
+      area: 'Reserve Lawn',
+      dims: '28.0m × 14.5m',
+      cost: 'Phase-2 Ready',
+      desc: 'Manicured multi-tone turf buffer with shaded seating and hydration points, pre-graded to accommodate future multi-sport courts or indoor arena expansion.'
+    }
+  };
+
+  function updateInspectorHUD(zoneKey) {
+    const info = ZONE_TELEMETRY[zoneKey] || ZONE_TELEMETRY.top;
+    if (inspectorCode) inspectorCode.textContent = info.code;
+    if (inspectorTitle) inspectorTitle.textContent = info.title;
+    if (inspectorArea) inspectorArea.textContent = info.area;
+    if (inspectorDims) inspectorDims.textContent = info.dims;
+    if (inspectorCost) inspectorCost.textContent = info.cost;
+    if (inspectorDesc) inspectorDesc.textContent = info.desc;
+    pins.forEach(p => p.classList.toggle('is-active', p.dataset.cam === zoneKey));
+  }
+
+  // 0. ARCHITECTURAL PRESENTATION MAQUETTE PLINTH & COMPASS ROSE
+  const plinthGroup = new THREE.Group();
+  scene.add(plinthGroup);
+
+  const plinthBase = new THREE.Mesh(
+    new THREE.BoxGeometry(146, 2.2, 98),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65, metalness: 0.25 })
+  );
+  plinthBase.position.y = -1.2;
+  plinthBase.receiveShadow = true;
+
+  const plinthTrim = new THREE.Mesh(
+    new THREE.BoxGeometry(142.4, 0.5, 94.8),
+    new THREE.MeshStandardMaterial({ color: 0xb48a5a, roughness: 0.4, metalness: 0.55 })
+  );
+  plinthTrim.position.y = -0.22;
+  plinthGroup.add(plinthBase, plinthTrim);
+
+  // 3D North Compass Rose at North-East Corner of Plinth (matching Master Plan "N" arrow)
+  const compass3D = new THREE.Group();
+  compass3D.position.set(61, 0.25, -40);
+  const compRing = new THREE.Mesh(
+    new THREE.RingGeometry(2.2, 2.7, 24),
+    new THREE.MeshBasicMaterial({ color: 0xf0b443, side: THREE.DoubleSide })
+  );
+  compRing.rotation.x = -Math.PI / 2;
+  const compNeedle = new THREE.Mesh(
+    new THREE.ConeGeometry(1.3, 3.8, 4),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf0b443, emissiveIntensity: 0.35 })
+  );
+  compNeedle.rotation.x = -Math.PI / 2;
+  compNeedle.position.set(0, 0.2, -0.5);
+  compass3D.add(compRing, compNeedle);
+  scene.add(compass3D);
+
+  // High-Resolution Master-Plan Civil Ground Texture (Track, Lanes, Curbs, Paths, Parking, Road)
   function createMasterGroundTexture() {
     const c = document.createElement('canvas');
     c.width = 2048;
     c.height = 1365;
     const ctx = c.getContext('2d');
 
-    // Outer forest turf
-    ctx.fillStyle = '#1d4425';
+    // Outer forest turf base
+    ctx.fillStyle = '#183c20';
     ctx.fillRect(0, 0, c.width, c.height);
 
-    // Subtle grass grain
-    ctx.fillStyle = '#24522d';
-    for (let i = 0; i < 2400; i++) {
-      ctx.fillRect((i * 73) % c.width, (i * 131) % c.height, 4, 4);
+    // Fine botanical turf grain
+    ctx.fillStyle = '#214d2b';
+    for (let i = 0; i < 3600; i++) {
+      ctx.fillRect((i * 73) % c.width, (i * 131) % c.height, 3, 3);
     }
 
-    // Southern road
-    ctx.fillStyle = '#2b313d';
-    ctx.fillRect(0, 1215, c.width, 150);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.setLineDash([28, 22]);
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(0, 1288);
-    ctx.lineTo(c.width, 1288);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Helper for rounded rect
     function rRect(x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -3439,234 +3720,529 @@ if (finePointer) {
       ctx.closePath();
     }
 
-    // Inner campus lawn inside track
+    // Inner campus manicured lawn inside track
     rRect(110, 95, 1828, 1065, 220);
-    ctx.fillStyle = '#2e6f37';
+    ctx.fillStyle = '#276331';
     ctx.fill();
 
-    // 200m Perimeter Running Track (terracotta 4-lane loop)
-    ctx.lineWidth = 86;
-    ctx.strokeStyle = '#c8472c';
+    // Subtle lawn mowing stripes inside campus
+    ctx.save();
+    rRect(110, 95, 1828, 1065, 220);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+    for (let sx = 110; sx < 1940; sx += 56) {
+      ctx.fillRect(sx, 95, 28, 1065);
+    }
+    ctx.restore();
+
+    // Outer & Inner Concrete Drainage Curbs for 200m Running Track
+    ctx.lineWidth = 98;
+    ctx.strokeStyle = '#d6d1c4';
     rRect(145, 130, 1758, 995, 195);
     ctx.stroke();
 
-    // White running track lane dividers (4 lanes)
-    for (let l = -1.5; l <= 1.5; l += 1) {
-      const inset = l * 20;
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+    // 200m Perimeter Running Track (EPDM terracotta 4-lane loop · 8,000 sq.ft.)
+    ctx.lineWidth = 86;
+    ctx.strokeStyle = '#c84428';
+    rRect(145, 130, 1758, 995, 195);
+    ctx.stroke();
+
+    // 5 Crisp White Lane Boundaries (defining 4 competition lanes)
+    for (let l = -2; l <= 2; l += 1) {
+      const inset = l * 20.5;
+      ctx.lineWidth = (Math.abs(l) === 2) ? 3.5 : 2.2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.86)';
       rRect(145 - inset, 130 - inset, 1758 + inset * 2, 995 + inset * 2, Math.max(80, 195 + inset));
       ctx.stroke();
     }
 
-    // Paved pedestrian walkways & central spine
-    ctx.fillStyle = '#cfc9bc';
-    ctx.fillRect(988, 175, 44, 1040); // Central north-south avenue
-    ctx.fillRect(670, 175, 34, 905);  // West divider walk
-    ctx.fillRect(1032, 575, 760, 32); // East pool-volleyball divider walk
+    // Track Start/Finish Staggered Lines & Lane Numbers (North & South Straightaways)
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(980, 87, 6, 86);
+    ctx.font = 'bold 17px sans-serif';
+    ['1', '2', '3', '4'].forEach((num, idx) => {
+      ctx.fillText(num, 955, 165 - idx * 20);
+      ctx.fillText(num, 1055, 1098 + idx * 20);
+    });
 
-    // 10-Car Parking Lot (bottom-left inside loop: 3,000 sq.ft.)
-    ctx.fillStyle = '#6f7480';
+    // Travertine Paved Pedestrian Walkways & Central Spine
+    ctx.fillStyle = '#d8d2c5';
+    ctx.fillRect(986, 173, 48, 1042); // Central north-south avenue
+    ctx.fillRect(668, 173, 36, 905);  // West badminton-cricket avenue
+    ctx.fillRect(1034, 575, 758, 34); // East pool-volleyball avenue
+
+    // Pedestrian Safe Zebra Crossing across South Running Track at Main Entry
+    ctx.fillStyle = '#ffffff';
+    for (let zx = 990; zx < 1032; zx += 8) {
+      ctx.fillRect(zx, 1084, 5, 82);
+    }
+
+    // Paved Stone Courtyard in front of Badminton Reception & Cricket Pavilions
+    ctx.fillStyle = '#cbc4b5';
+    ctx.fillRect(255, 765, 405, 70);
+    ctx.fillRect(710, 880, 272, 185);
+
+    // 10-Car Parking Lot (Bottom-Left inside loop: 3,000 sq.ft.)
+    ctx.fillStyle = '#363c48';
     ctx.fillRect(255, 835, 405, 215);
-    ctx.strokeStyle = '#e2e8f0';
+    ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = 3;
+    ctx.strokeRect(255, 835, 405, 215);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.font = 'bold 13px sans-serif';
     for (let s = 0; s <= 10; s++) {
       const sx = 270 + s * 37.5;
       ctx.beginPath();
-      ctx.moveTo(sx, 845);
-      ctx.lineTo(sx, 935);
+      ctx.moveTo(sx, 842);
+      ctx.lineTo(sx, 945);
       ctx.stroke();
+      if (s < 10) {
+        ctx.fillText(String(s + 1).padStart(2, '0'), sx + 11, 965);
+        // Yellow wheel stop
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(sx + 7, 848, 23, 5);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      }
     }
-    // Road entry driveway at bottom-left
-    ctx.fillStyle = '#5c626e';
-    ctx.fillRect(210, 1050, 95, 180);
 
-    // South-East Landscaped Green Lawn (future expansion / open turf)
-    ctx.fillStyle = '#3b8742';
-    ctx.fillRect(1065, 900, 720, 175);
+    // Dedicated Left-Side Vehicular Road Entry Driveway (No track crossing)
+    ctx.fillStyle = '#363c48';
+    ctx.fillRect(212, 1045, 92, 175);
+    ctx.strokeStyle = '#fbbf24';
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(258, 1055);
+    ctx.lineTo(258, 1210);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // South-East Landscaped Botanical Lawn (Future Expansion Space)
+    ctx.fillStyle = '#317939';
+    ctx.fillRect(1062, 875, 726, 195);
+    ctx.fillStyle = '#3b8c44';
+    for (let lx = 1062; lx < 1788; lx += 48) {
+      ctx.fillRect(lx, 875, 24, 195);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.setLineDash([14, 10]);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(1080, 890, 690, 165);
+    ctx.setLineDash([]);
+
+    // Southern Public Main Road
+    ctx.fillStyle = '#1f242d';
+    ctx.fillRect(0, 1215, c.width, 150);
+    // Concrete road curb
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(0, 1212, c.width, 6);
+    // Dashed highway lane markings
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.setLineDash([32, 24]);
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 1290);
+    ctx.lineTo(c.width, 1290);
+    ctx.stroke();
+    ctx.setLineDash([]);
 
     const tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
     return tex;
   }
 
-  // Ground plane (140m x 93.3m)
+  // Ground Plane (140m x 93.3m)
   const groundMat = new THREE.MeshStandardMaterial({
     map: createMasterGroundTexture(),
-    roughness: 0.88,
+    roughness: 0.86,
     metalness: 0.04
   });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 93.3), groundMat);
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
+  ground.userData.zone = 'top';
   scene.add(ground);
 
-  // 1. LEFT WING: Indoor Badminton Hall (2 Courts) + Gym + Reception (5,200 sq.ft.)
+  // Interactive Zone Selection Highlight Ring on Ground (Spline Hover/Click Feedback)
+  const highlightRingMat = new THREE.MeshBasicMaterial({
+    color: 0xf0b443,
+    transparent: true,
+    opacity: 0.0,
+    side: THREE.DoubleSide
+  });
+  const highlightRing = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), highlightRingMat);
+  highlightRing.rotation.x = -Math.PI / 2;
+  highlightRing.position.y = 0.08;
+  scene.add(highlightRing);
+
+  // Cutaway / X-Ray Roof Targets
+  const cutawayObjects = [];
+  let cutawayActive = false;
+
+  // Registry of Interactive Facility Groups for Spline Raycasting & Runtime API
+  const interactiveGroups = {};
+  function tagZoneGroup(group, zoneKey, bounds) {
+    group.name = zoneKey;
+    group.userData = { zone: zoneKey, bounds, baseY: group.position.y };
+    interactiveGroups[zoneKey] = group;
+  }
+
+  // ============================================================================
+  // 1. LEFT WING: INDOOR BADMINTON HALL (2 COURTS) + GYM + RECEPTION (5,200 sq.ft.)
+  // ============================================================================
   const hallGroup = new THREE.Group();
-  hallGroup.position.set(-33, 0, -9);
+  hallGroup.position.set(-33.5, 0, -8.5);
   scene.add(hallGroup);
+  tagZoneGroup(hallGroup, 'badminton', { x: -33.5, z: -8.5, w: 28.5, d: 33 });
 
-  // Outer blue steel roof Deck with central open cutaway revealing the 2 green badminton courts
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.7 });
-  const roofFrameMat = new THREE.MeshStandardMaterial({ color: 0x38598b, roughness: 0.45, metalness: 0.25 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2dcd0, roughness: 0.65 });
+  const roofFrameMat = new THREE.MeshStandardMaterial({ color: 0x2c4c7e, roughness: 0.38, metalness: 0.35 });
+  const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.65 });
+  const warmGlowMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.85, roughness: 0.2 });
 
-  const hallBase = new THREE.Mesh(new THREE.BoxGeometry(27, 5.6, 30), wallMat);
-  hallBase.position.y = 2.8;
-  hallBase.castShadow = true;
-  hallBase.receiveShadow = true;
-  hallGroup.add(hallBase);
-
-  // Blue roof perimeter frames
-  const roofN = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.6, 4.5), roofFrameMat);
-  roofN.position.set(0, 5.8, -12.8);
-  const roofS = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.6, 5.5), roofFrameMat);
-  roofS.position.set(0, 5.8, 12.3);
-  const roofW = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.6, 20.5), roofFrameMat);
-  roofW.position.set(-11.7, 5.8, -0.2);
-  const roofE = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.6, 20.5), roofFrameMat);
-  roofE.position.set(11.7, 5.8, -0.2);
-  hallGroup.add(roofN, roofS, roofW, roofE);
-
-  // 2 Green Indoor Badminton Courts Texture on top of hall interior
-  function createBadmintonCourtsTex() {
+  // Maple Hardwood Subfloor + 2 Regulation BWF Badminton Courts + Medium Gym Floor Texture
+  function createBadmintonInteriorTex() {
     const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 512;
+    c.width = 1024;
+    c.height = 1024;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#0e5a40';
-    ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 4;
-    // Two side-by-side courts
-    [52, 276].forEach(x => {
-      ctx.fillStyle = '#157a56';
-      ctx.fillRect(x, 56, 184, 400);
-      ctx.strokeRect(x, 56, 184, 400);
-      ctx.strokeRect(x + 16, 56, 152, 400);
+
+    // Maple hardwood arena perimeter floor
+    ctx.fillStyle = '#b68656';
+    ctx.fillRect(0, 0, 1024, 1024);
+    ctx.fillStyle = '#aa7a4c';
+    for (let y = 0; y < 1024; y += 16) {
+      ctx.fillRect(0, y, 1024, 7);
+    }
+
+    // North-South Gym & Washroom/Changing Zone Flooring (dark charcoal rubber gym mat at top & bottom)
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(40, 36, 944, 150);
+    ctx.fillRect(40, 845, 944, 145);
+
+    // 2 BWF Pro Emerald Green Badminton Courts Side-by-Side
+    [110, 554].forEach(x => {
+      // Outer safety mat
+      ctx.fillStyle = '#0a4f38';
+      ctx.fillRect(x - 16, 204, 392, 620);
+      // Playing court
+      ctx.fillStyle = '#127854';
+      ctx.fillRect(x, 224, 360, 580);
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 5;
+      // Outer doubles boundary
+      ctx.strokeRect(x, 224, 360, 580);
+      // Singles sidelines
+      ctx.strokeRect(x + 28, 224, 304, 580);
+      // Long service lines for doubles
+      ctx.strokeRect(x, 256, 360, 516);
+      // Short service lines
       ctx.beginPath();
-      ctx.moveTo(x, 256); ctx.lineTo(x + 184, 256);
-      ctx.moveTo(x + 92, 56); ctx.lineTo(x + 92, 456);
+      ctx.moveTo(x, 428); ctx.lineTo(x + 360, 428);
+      ctx.moveTo(x, 600); ctx.lineTo(x + 360, 600);
+      // Center line divided between short & long service lines
+      ctx.moveTo(x + 180, 224); ctx.lineTo(x + 180, 428);
+      ctx.moveTo(x + 180, 600); ctx.lineTo(x + 180, 804);
       ctx.stroke();
     });
     return new THREE.CanvasTexture(c);
   }
-  const courtPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(19.2, 20.2),
-    new THREE.MeshStandardMaterial({ map: createBadmintonCourtsTex(), roughness: 0.5 })
-  );
-  courtPlane.rotation.x = -Math.PI / 2;
-  courtPlane.position.set(0, 5.65, -0.2);
-  hallGroup.add(courtPlane);
 
-  // Translucent skylight glass over courts
+  // Interior Arena Floor (at ground level y = 0.25 so cutaway reveals full 3D interior!)
+  const hallFloor = new THREE.Mesh(
+    new THREE.BoxGeometry(26.4, 0.35, 29.4),
+    new THREE.MeshStandardMaterial({ map: createBadmintonInteriorTex(), roughness: 0.45 })
+  );
+  hallFloor.position.y = 0.2;
+  hallFloor.receiveShadow = true;
+  hallGroup.add(hallFloor);
+
+  // 4 Architectural Perimeter Walls enclosing the Hall (with Clerestory Glazing Band)
+  const wNorth = new THREE.Mesh(new THREE.BoxGeometry(26.8, 5.6, 0.7), wallMat);
+  wNorth.position.set(0, 2.8, -14.5);
+  wNorth.castShadow = true;
+  const wWest = new THREE.Mesh(new THREE.BoxGeometry(0.7, 5.6, 29.6), wallMat);
+  wWest.position.set(-13.1, 2.8, 0);
+  wWest.castShadow = true;
+  const wEast = new THREE.Mesh(new THREE.BoxGeometry(0.7, 5.6, 29.6), wallMat);
+  wEast.position.set(13.1, 2.8, 0);
+  wEast.castShadow = true;
+  const wSouthL = new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.6, 0.7), wallMat);
+  wSouthL.position.set(-9.1, 2.8, 14.5);
+  wSouthL.castShadow = true;
+  const wSouthR = new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.6, 0.7), wallMat);
+  wSouthR.position.set(9.1, 2.8, 14.5);
+  wSouthR.castShadow = true;
+  hallGroup.add(wNorth, wWest, wEast, wSouthL, wSouthR);
+
+  // 3D Badminton Nets & Posts on both Indoor Courts + Elevated Court Projection
+  const netMeshMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.78, roughness: 0.4 });
+  [-4.9, 4.9].forEach(cx => {
+    const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.6, 8), darkSteelMat);
+    postL.position.set(cx - 3.9, 1.1, 0.1);
+    const postR = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.6, 8), darkSteelMat);
+    postR.position.set(cx + 3.9, 1.1, 0.1);
+    const bNet = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.78, 0.06), netMeshMat);
+    bNet.position.set(cx, 1.25, 0.1);
+    hallGroup.add(postL, postR, bNet);
+  });
+
+  // 3D Medium Gym Equipment (North Interior Bay: Treadmills, Weight Bench, Dumbbell Rack)
+  for (let gi = -8; gi <= 0; gi += 2.6) {
+    const treadBase = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.25, 2.1), darkSteelMat);
+    treadBase.position.set(gi, 0.5, -11.8);
+    const treadConsole = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.1, 0.2), darkSteelMat);
+    treadConsole.position.set(gi, 1.1, -12.7);
+    hallGroup.add(treadBase, treadConsole);
+  }
+  // Washroom & Changing Room Interior Partitions (North-East & South-West bays)
+  const partitionWall = new THREE.Mesh(new THREE.BoxGeometry(9.5, 3.2, 0.35), wallMat);
+  partitionWall.position.set(7.5, 1.8, -10.5);
+  hallGroup.add(partitionWall);
+
+  // Roof Assembly Group (Cutaway Target: Standing-seam blue steel frame + 7 Space-Frame Trusses + Skylight)
+  const hallRoofGroup = new THREE.Group();
+  hallRoofGroup.position.y = 5.75;
+  hallGroup.add(hallRoofGroup);
+  cutawayObjects.push({ obj: hallRoofGroup, baseY: 5.75, liftY: 16.5 });
+
+  const roofN = new THREE.Mesh(new THREE.BoxGeometry(27.8, 0.65, 4.8), roofFrameMat);
+  roofN.position.set(0, 0, -12.6);
+  roofN.castShadow = true;
+  const roofS = new THREE.Mesh(new THREE.BoxGeometry(27.8, 0.65, 5.2), roofFrameMat);
+  roofS.position.set(0, 0, 12.4);
+  roofS.castShadow = true;
+  const roofW = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.65, 20.2), roofFrameMat);
+  roofW.position.set(-11.7, 0, -0.1);
+  roofW.castShadow = true;
+  const roofE = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.65, 20.2), roofFrameMat);
+  roofE.position.set(11.7, 0, -0.1);
+  roofE.castShadow = true;
+  hallRoofGroup.add(roofN, roofS, roofW, roofE);
+
+  // 7 Structural Steel Space-Frame Trusses spanning the skylight opening
+  for (let tz = -9; tz <= 9; tz += 3) {
+    const truss = new THREE.Mesh(new THREE.BoxGeometry(19.2, 0.28, 0.24), darkSteelMat);
+    truss.position.set(0, 0.12, tz);
+    truss.castShadow = true;
+    hallRoofGroup.add(truss);
+  }
+
+  // Translucent Skylight Glass over the 2 Badminton Courts
   const skylight = new THREE.Mesh(
     new THREE.PlaneGeometry(19.2, 20.2),
-    new THREE.MeshStandardMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.18, roughness: 0.15 })
+    new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.16, roughness: 0.1 })
   );
   skylight.rotation.x = -Math.PI / 2;
-  skylight.position.set(0, 6.02, -0.2);
-  hallGroup.add(skylight);
+  skylight.position.set(0, 0.32, -0.1);
+  hallRoofGroup.add(skylight);
 
-  // Reception & Lobby South Portico
-  const lobbyCanopy = new THREE.Mesh(
-    new THREE.BoxGeometry(13, 1.2, 4.2),
-    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
-  );
-  lobbyCanopy.position.set(0, 3.8, 16.2);
+  // Reception & Lobby South Glazed Portico
+  const lobbyCanopy = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.75, 4.4), darkSteelMat);
+  lobbyCanopy.position.set(0, 4.1, 16.4);
   lobbyCanopy.castShadow = true;
-  const lobbyGlow = new THREE.Mesh(
-    new THREE.BoxGeometry(10.5, 2.8, 0.6),
-    new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55 })
+  const lobbySoffit = new THREE.Mesh(
+    new THREE.BoxGeometry(13.6, 0.15, 4.0),
+    new THREE.MeshStandardMaterial({ color: 0xb47b44, roughness: 0.5 })
   );
-  lobbyGlow.position.set(0, 1.6, 15.1);
-  hallGroup.add(lobbyCanopy, lobbyGlow);
+  lobbySoffit.position.set(0, 3.68, 16.4);
+  const lobbyGlass = new THREE.Mesh(new THREE.BoxGeometry(11.0, 3.4, 0.5), warmGlowMat);
+  lobbyGlass.position.set(0, 1.8, 14.6);
+  // Gold Reception Fascia Sign Bar
+  const lobbyFascia = new THREE.Mesh(
+    new THREE.BoxGeometry(7.5, 0.42, 0.18),
+    new THREE.MeshStandardMaterial({ color: 0xf0b443, metalness: 0.8, roughness: 0.2 })
+  );
+  lobbyFascia.position.set(0, 4.15, 18.62);
+  hallGroup.add(lobbyCanopy, lobbySoffit, lobbyGlass, lobbyFascia);
 
-  // 10 Parked 3D Cars in the 3,000 sq.ft. Parking Zone
-  const carColors = [0xe2e8f0, 0x3b82f6, 0x1e293b, 0x94a3b8, 0xf8fafc, 0x334155, 0xef4444, 0x64748b, 0xcbd5e1, 0x0f172a];
+  // ============================================================================
+  // 2. 10-CAR PARKING ZONE (3,000 sq.ft.) & LEFT-SIDE ROAD ENTRY GATEHOUSE
+  // ============================================================================
+  const parkingGroup = new THREE.Group();
+  scene.add(parkingGroup);
+  tagZoneGroup(parkingGroup, 'parking', { x: -33.5, z: 19.5, w: 29, d: 16 });
+
+  const carColors = [0xf8fafc, 0x2563eb, 0x1e293b, 0xdc2626, 0x94a3b8, 0x059669, 0xe2e8f0, 0x334155, 0xd97706, 0x0f172a];
+  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.7 });
+  const headlightMats = [];
+
   for (let i = 0; i < 10; i++) {
     const car = new THREE.Group();
     const body = new THREE.Mesh(
-      new THREE.BoxGeometry(1.75, 0.75, 3.6),
-      new THREE.MeshStandardMaterial({ color: carColors[i % carColors.length], roughness: 0.3, metalness: 0.4 })
+      new THREE.BoxGeometry(1.76, 0.72, 3.75),
+      new THREE.MeshStandardMaterial({ color: carColors[i % carColors.length], roughness: 0.22, metalness: 0.55 })
     );
-    body.position.y = 0.55;
+    body.position.y = 0.56;
     body.castShadow = true;
+
     const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(1.5, 0.55, 1.9),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15 })
+      new THREE.BoxGeometry(1.48, 0.54, 1.95),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.3 })
     );
-    cabin.position.set(0, 1.05, -0.1);
-    car.add(body, cabin);
-    car.position.set(-44.8 + i * 2.55, 0, 17.5);
-    scene.add(car);
+    cabin.position.set(0, 1.08, -0.12);
+
+    // 4 Sculpted Wheels
+    [[-0.88, -1.15], [0.88, -1.15], [-0.88, 1.15], [0.88, 1.15]].forEach(([wx, wz]) => {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12), wheelMat);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(wx, 0.32, wz);
+      car.add(wheel);
+    });
+
+    // Headlights (glow in evening floodlight mode)
+    const hlMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff7ed, emissiveIntensity: 0.1 });
+    headlightMats.push(hlMat);
+    const hlL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.08), hlMat);
+    hlL.position.set(-0.58, 0.62, -1.88);
+    const hlR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.08), hlMat);
+    hlR.position.set(0.58, 0.62, -1.88);
+
+    car.add(body, cabin, hlL, hlR);
+    car.position.set(-44.8 + i * 2.52, 0, 17.6);
+    parkingGroup.add(car);
   }
 
-  // 2. CENTER WING: Twin-Lane Cricket Box (2,600 sq.ft.) + Washroom (M/F) + Benches
+  // Left-Side Vehicular Road Entry Security Cabin & Boom Barrier
+  const guardBooth = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.7, 2.8), roofFrameMat);
+  guardBooth.position.set(-41.2, 1.35, 28.2);
+  guardBooth.castShadow = true;
+  const guardGlass = new THREE.Mesh(new THREE.BoxGeometry(2.48, 1.1, 2.4), warmGlowMat);
+  guardGlass.position.set(-41.2, 1.65, 28.2);
+  const boomPole = new THREE.Mesh(
+    new THREE.BoxGeometry(4.8, 0.14, 0.14),
+    new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 })
+  );
+  boomPole.position.set(-44.8, 1.15, 28.2);
+  boomPole.rotation.z = 0.22;
+  parkingGroup.add(guardBooth, guardGlass, boomPole);
+
+  // ============================================================================
+  // 3. CENTER WING: TWIN-LANE CRICKET BOX (2,600 sq.ft.) + WASHROOM + BENCHES
+  // ============================================================================
   const cricketGroup = new THREE.Group();
-  cricketGroup.position.set(-3.5, 0, -7.5);
+  cricketGroup.position.set(-4.2, 0, -8.0);
   scene.add(cricketGroup);
+  tagZoneGroup(cricketGroup, 'cricket', { x: -4.2, z: -6.0, w: 22, d: 36 });
 
   function createCricketTurfTex() {
     const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 512;
+    c.width = 1024;
+    c.height = 1024;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#2d7a36';
-    ctx.fillRect(0, 0, 512, 512);
-    // Striping
-    ctx.fillStyle = '#35883f';
-    for (let y = 0; y < 512; y += 32) ctx.fillRect(0, y, 512, 16);
-    // 2 Clay Cricket Pitches
-    [112, 316].forEach(x => {
-      ctx.fillStyle = '#c2a370';
-      ctx.fillRect(x, 60, 84, 392);
+    ctx.fillStyle = '#266d30';
+    ctx.fillRect(0, 0, 1024, 1024);
+    ctx.fillStyle = '#2e7e39';
+    for (let y = 0; y < 1024; y += 48) ctx.fillRect(0, y, 1024, 24);
+
+    // 2 Regulation Clay Cricket Practice Pitches with Crease Markings
+    [210, 634].forEach(x => {
+      ctx.fillStyle = '#c8a974';
+      ctx.fillRect(x, 100, 180, 824);
+      // Pitch wear texture
+      ctx.fillStyle = '#bca06c';
+      ctx.fillRect(x + 35, 180, 110, 660);
+
       ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(x + 8, 92, 68, 28);
-      ctx.strokeRect(x + 8, 392, 68, 28);
+      ctx.lineWidth = 5;
+      // North bowling & popping creases
+      ctx.strokeRect(x + 16, 156, 148, 56);
+      // South bowling & popping creases
+      ctx.strokeRect(x + 16, 812, 148, 56);
     });
     return new THREE.CanvasTexture(c);
   }
 
   const cricketFloor = new THREE.Mesh(
-    new THREE.BoxGeometry(20, 0.3, 27),
-    new THREE.MeshStandardMaterial({ map: createCricketTurfTex(), roughness: 0.8 })
+    new THREE.BoxGeometry(20.4, 0.3, 27.4),
+    new THREE.MeshStandardMaterial({ map: createCricketTurfTex(), roughness: 0.78 })
   );
-  cricketFloor.position.y = 0.15;
+  cricketFloor.position.y = 0.16;
   cricketFloor.receiveShadow = true;
   cricketGroup.add(cricketFloor);
 
-  // 3D Netting Enclosure Cage + Center Lane Net
-  const cageMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, wireframe: true, transparent: true, opacity: 0.28 });
-  const cageBox = new THREE.Mesh(new THREE.BoxGeometry(20, 6.2, 27, 10, 4, 14), cageMat);
+  // 3D Wooden Cricket Stumps at North & South Creases of both Practice Lanes
+  const stumpMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.4 });
+  [-4.3, 4.3].forEach(lx => {
+    [-10.2, 10.2].forEach(lz => {
+      [-0.22, 0, 0.22].forEach(sx => {
+        const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.78, 6), stumpMat);
+        stump.position.set(lx + sx, 0.68, lz);
+        cricketGroup.add(stump);
+      });
+    });
+  });
+
+  // Structural Steel Portal Columns & Overhead Truss Ribs for Cricket Cage
+  const cricketCageGroup = new THREE.Group();
+  cricketGroup.add(cricketCageGroup);
+  cutawayObjects.push({ obj: cricketCageGroup, baseY: 0, liftY: 14.0 });
+
+  for (let rz = -13.2; rz <= 13.5; rz += 4.4) {
+    [-10.1, 0, 10.1].forEach(rx => {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 6.3, 8), darkSteelMat);
+      col.position.set(rx, 3.25, rz);
+      cricketCageGroup.add(col);
+    });
+    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(20.4, 0.16, 0.16), darkSteelMat);
+    topBeam.position.set(0, 6.35, rz);
+    cricketCageGroup.add(topBeam);
+  }
+
+  // Tensioned High-Visibility Green Safety Netting + Center Lane Divider Net
+  const cageMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, wireframe: true, transparent: true, opacity: 0.3 });
+  const cageBox = new THREE.Mesh(new THREE.BoxGeometry(20.2, 6.2, 27.2, 12, 5, 16), cageMat);
   cageBox.position.y = 3.25;
-  const dividerNet = new THREE.Mesh(new THREE.PlaneGeometry(27, 6.2, 14, 4), cageMat);
+  const dividerNet = new THREE.Mesh(new THREE.PlaneGeometry(27.2, 6.2, 16, 5), cageMat);
   dividerNet.rotation.y = Math.PI / 2;
   dividerNet.position.y = 3.25;
-  cricketGroup.add(cageBox, dividerNet);
+  cricketCageGroup.add(cageBox, dividerNet);
 
-  // South Washroom (M/F) & Benches Pavilions
-  const pavilionMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
-  const washroomBlock = new THREE.Mesh(new THREE.BoxGeometry(9.4, 2.8, 4.4), pavilionMat);
-  washroomBlock.position.set(-5.2, 1.4, 16.5);
+  // South Washroom (M/F) & Spectator Benches Pavilions
+  const pavilionMat = new THREE.MeshStandardMaterial({ color: 0x293548, roughness: 0.55 });
+  const washroomBlock = new THREE.Mesh(new THREE.BoxGeometry(9.6, 3.0, 4.6), pavilionMat);
+  washroomBlock.position.set(-5.3, 1.5, 16.8);
   washroomBlock.castShadow = true;
-  const benchesBlock = new THREE.Mesh(new THREE.BoxGeometry(9.4, 2.8, 4.4), pavilionMat);
-  benchesBlock.position.set(5.2, 1.4, 16.5);
-  benchesBlock.castShadow = true;
-  cricketGroup.add(washroomBlock, benchesBlock);
+  const washroomSign = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.38, 0.15), warmGlowMat);
+  washroomSign.position.set(-5.3, 2.5, 19.15);
 
-  // 3. RIGHT WING (NORTH-EAST): Swimming Pool (1,350 sq.ft.) with Deck & Umbrellas
+  const benchesBlock = new THREE.Mesh(new THREE.BoxGeometry(9.6, 3.0, 4.6), pavilionMat);
+  benchesBlock.position.set(5.3, 1.5, 16.8);
+  benchesBlock.castShadow = true;
+  // Tiered spectator benches under dugout canopy
+  for (let bi = 0; bi < 2; bi++) {
+    const bench = new THREE.Mesh(
+      new THREE.BoxGeometry(7.8, 0.45, 0.75),
+      new THREE.MeshStandardMaterial({ color: 0xb47b44, roughness: 0.6 })
+    );
+    bench.position.set(5.3, 0.5 + bi * 0.4, 17.2 - bi * 1.1);
+    cricketGroup.add(bench);
+  }
+  cricketGroup.add(washroomBlock, washroomSign, benchesBlock);
+
+  // ============================================================================
+  // 4. RIGHT WING (NORTH-EAST): SWIMMING POOL (1,350 sq.ft.) + RESORT DECK
+  // ============================================================================
   const poolGroup = new THREE.Group();
-  poolGroup.position.set(31, 0, -18.5);
+  poolGroup.position.set(30.5, 0, -18.5);
   scene.add(poolGroup);
+  tagZoneGroup(poolGroup, 'pool', { x: 30.5, z: -18.5, w: 30, d: 16.5 });
 
   const poolDeck = new THREE.Mesh(
-    new THREE.BoxGeometry(28, 0.35, 14.5),
-    new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.75 })
+    new THREE.BoxGeometry(28.6, 0.36, 15.0),
+    new THREE.MeshStandardMaterial({ color: 0xdad4c8, roughness: 0.72 })
   );
   poolDeck.position.y = 0.18;
   poolDeck.receiveShadow = true;
   poolGroup.add(poolDeck);
+
+  // White Travertine Pool Coping Rim
+  const poolCoping = new THREE.Mesh(
+    new THREE.BoxGeometry(22.2, 0.42, 10.4),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 })
+  );
+  poolCoping.position.y = 0.21;
+  poolGroup.add(poolCoping);
 
   function createPoolWaterTex() {
     const c = document.createElement('canvas');
@@ -3674,145 +4250,289 @@ if (finePointer) {
     c.height = 256;
     const ctx = c.getContext('2d');
     const grad = ctx.createLinearGradient(0, 0, 512, 256);
-    grad.addColorStop(0, '#0ea5e9');
+    grad.addColorStop(0, '#0284c7');
     grad.addColorStop(0.5, '#38bdf8');
-    grad.addColorStop(1, '#0284c7');
+    grad.addColorStop(1, '#0369a1');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 256);
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-    ctx.lineWidth = 3;
-    for (let y = 52; y < 220; y += 52) {
-      ctx.beginPath();
-      ctx.moveTo(16, y);
-      ctx.lineTo(496, y);
-      ctx.stroke();
+
+    // Subtle tile mosaic grid & caustic highlights
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < 512; x += 16) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke();
     }
-    return new THREE.CanvasTexture(c);
+    for (let y = 0; y < 256; y += 16) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+    }
+
+    // 4 Floating Racing Lane Ropes (Red/White/Blue buoys)
+    for (let y = 51; y < 220; y += 51) {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(12, y);
+      ctx.lineTo(500, y);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444';
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(12, y);
+      ctx.lineTo(500, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
   }
+
   const poolWater = new THREE.Mesh(
-    new THREE.PlaneGeometry(21.5, 9.8),
-    new THREE.MeshStandardMaterial({ map: createPoolWaterTex(), roughness: 0.12, metalness: 0.15 })
+    new THREE.PlaneGeometry(21.4, 9.6),
+    new THREE.MeshStandardMaterial({ map: createPoolWaterTex(), roughness: 0.08, metalness: 0.18 })
   );
   poolWater.rotation.x = -Math.PI / 2;
-  poolWater.position.y = 0.38;
+  poolWater.position.y = 0.44;
   poolGroup.add(poolWater);
 
-  // Poolside Resort Umbrellas
-  const umbMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 });
-  [-12.2, 12.2].forEach(ux => {
-    [-4.2, 0, 4.2].forEach(uz => {
-      const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.15, 0.6, 12), umbMat);
-      canopy.position.set(ux, 1.6, uz);
+  // 5 Stainless Steel Starting Dive Blocks at West End of Pool
+  for (let sb = -3.6; sb <= 3.6; sb += 1.8) {
+    const block = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.45, 0.55), darkSteelMat);
+    block.position.set(-10.9, 0.6, sb);
+    poolGroup.add(block);
+  }
+
+  // 6 Poolside Resort Parasols & 6 Reclined Sun Loungers
+  const umbMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.55 });
+  const loungerMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+  [-12.5, 12.5].forEach(ux => {
+    [-4.3, 0, 4.3].forEach(uz => {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.8, 8), darkSteelMat);
+      pole.position.set(ux, 1.0, uz);
+      const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.65, 14), umbMat);
+      canopy.position.set(ux, 1.95, uz);
       canopy.castShadow = true;
-      poolGroup.add(canopy);
+      const lounger = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.22, 1.85), loungerMat);
+      lounger.position.set(ux, 0.45, uz + 1.05);
+      lounger.castShadow = true;
+      poolGroup.add(pole, canopy, lounger);
     });
   });
 
-  // 4. RIGHT WING (CENTER-EAST): Volleyball Court (1,800 sq.ft.) with Net
+  // ============================================================================
+  // 5. RIGHT WING (CENTER-EAST): VOLLEYBALL COURT (1,800 sq.ft.)
+  // ============================================================================
   const vbGroup = new THREE.Group();
-  vbGroup.position.set(31, 0, 1.5);
+  vbGroup.position.set(30.5, 0, 1.5);
   scene.add(vbGroup);
+  tagZoneGroup(vbGroup, 'volleyball', { x: 30.5, z: 1.5, w: 30, d: 17 });
 
   function createVolleyballTex() {
     const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 320;
+    c.width = 1024;
+    c.height = 640;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#d96b38';
-    ctx.fillRect(0, 0, 512, 320);
-    ctx.fillStyle = '#1d5eb8';
-    ctx.fillRect(44, 36, 424, 248);
+    // Terracotta free zone apron
+    ctx.fillStyle = '#d96936';
+    ctx.fillRect(0, 0, 1024, 640);
+    // Royal blue FIVB playing court
+    ctx.fillStyle = '#1858b4';
+    ctx.fillRect(96, 76, 832, 488);
+
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(44, 36, 424, 248);
+    ctx.lineWidth = 7;
+    ctx.strokeRect(96, 76, 832, 488);
     ctx.beginPath();
-    ctx.moveTo(256, 36); ctx.lineTo(256, 284);
-    ctx.moveTo(185, 36); ctx.lineTo(185, 284);
-    ctx.moveTo(327, 36); ctx.lineTo(327, 284);
+    // Center line
+    ctx.moveTo(512, 76); ctx.lineTo(512, 564);
+    // 3m Attack lines
+    ctx.moveTo(372, 76); ctx.lineTo(372, 564);
+    ctx.moveTo(652, 76); ctx.lineTo(652, 564);
     ctx.stroke();
     return new THREE.CanvasTexture(c);
   }
+
   const vbCourt = new THREE.Mesh(
-    new THREE.BoxGeometry(28, 0.3, 15.5),
-    new THREE.MeshStandardMaterial({ map: createVolleyballTex(), roughness: 0.65 })
+    new THREE.BoxGeometry(28.5, 0.32, 15.6),
+    new THREE.MeshStandardMaterial({ map: createVolleyballTex(), roughness: 0.58 })
   );
-  vbCourt.position.y = 0.15;
+  vbCourt.position.y = 0.16;
   vbCourt.receiveShadow = true;
-  const vbNet = new THREE.Mesh(
-    new THREE.BoxGeometry(0.12, 2.2, 12.6),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 })
-  );
-  vbNet.position.y = 1.4;
-  vbGroup.add(vbCourt, vbNet);
 
-  // 5. MAIN ENTRY GATE ARCH (South Center) & Perimeter Landscaped Trees
+  // Tensioned Volleyball Net, Padded Posts & Referee Stand
+  const vbPostN = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.6, 10), darkSteelMat);
+  vbPostN.position.set(0, 1.45, -6.2);
+  const vbPostS = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.6, 10), darkSteelMat);
+  vbPostS.position.set(0, 1.45, 6.2);
+  const vbNet = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, 12.4), netMeshMat);
+  vbNet.position.y = 1.95;
+  const vbTopTape = new THREE.Mesh(
+    new THREE.BoxGeometry(0.14, 0.12, 12.4),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 })
+  );
+  vbTopTape.position.y = 2.5;
+  vbGroup.add(vbCourt, vbPostN, vbPostS, vbNet, vbTopTape);
+
+  // ============================================================================
+  // 6. SOUTH-EAST EXPANSION LAWN & HOLOGRAM BLUEPRINT + MAIN PEDESTRIAN GATE
+  // ============================================================================
+  const expansionGroup = new THREE.Group();
+  expansionGroup.position.set(30.5, 0, 19.5);
+  scene.add(expansionGroup);
+  tagZoneGroup(expansionGroup, 'expansion', { x: 30.5, z: 19.5, w: 29, d: 15 });
+
+  // Interactive Future Expansion Architectural Hologram Wireframe
+  const holoMat = new THREE.MeshBasicMaterial({
+    color: 0x38bdf8,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.18
+  });
+  const holoBox = new THREE.Mesh(new THREE.BoxGeometry(24, 4.5, 11, 6, 2, 3), holoMat);
+  holoBox.position.y = 2.35;
+  const holoBase = new THREE.Mesh(
+    new THREE.PlaneGeometry(26.5, 13.0),
+    new THREE.MeshBasicMaterial({ color: 0x16a34a, transparent: true, opacity: 0.05 })
+  );
+  holoBase.rotation.x = -Math.PI / 2;
+  holoBase.position.y = 0.2;
+  expansionGroup.add(holoBox, holoBase);
+
+  // Main Pedestrian Entry Gate Portal (South Center)
   const gateGroup = new THREE.Group();
-  gateGroup.position.set(0.5, 0, 32.5);
-  const pillarMat = new THREE.MeshStandardMaterial({ color: 0xb48a5a, roughness: 0.6 });
-  const pL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.2, 1.4), pillarMat);
-  pL.position.set(-4.2, 2.1, 0);
-  const pR = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.2, 1.4), pillarMat);
-  pR.position.set(4.2, 2.1, 0);
-  const archBeam = new THREE.Mesh(
-    new THREE.BoxGeometry(10.8, 1.1, 1.8),
-    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
-  );
-  archBeam.position.set(0, 4.5, 0);
-  archBeam.castShadow = true;
-  gateGroup.add(pL, pR, archBeam);
+  gateGroup.position.set(-0.5, 0, 31.8);
   scene.add(gateGroup);
+  tagZoneGroup(gateGroup, 'front', { x: -0.5, z: 31.8, w: 14, d: 8 });
 
-  // Lush 3D Trees around the Running Track Perimeter & Walkways
+  const pillarMat = new THREE.MeshStandardMaterial({ color: 0xc29666, roughness: 0.55 });
+  const pL = new THREE.Mesh(new THREE.BoxGeometry(1.5, 4.4, 1.5), pillarMat);
+  pL.position.set(-4.4, 2.2, 0);
+  pL.castShadow = true;
+  const pR = new THREE.Mesh(new THREE.BoxGeometry(1.5, 4.4, 1.5), pillarMat);
+  pR.position.set(4.4, 2.2, 0);
+  pR.castShadow = true;
+  const archBeam = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.15, 2.0), darkSteelMat);
+  archBeam.position.set(0, 4.75, 0);
+  archBeam.castShadow = true;
+  const gateCrest = new THREE.Mesh(
+    new THREE.BoxGeometry(6.8, 0.52, 0.18),
+    new THREE.MeshStandardMaterial({ color: 0xf0b443, emissive: 0xd97706, emissiveIntensity: 0.45, metalness: 0.8, roughness: 0.2 })
+  );
+  gateCrest.position.set(0, 4.75, 1.05);
+  gateGroup.add(pL, pR, archBeam, gateCrest);
+
+  // ============================================================================
+  // 7. PERIMETER LANDSCAPING, GARDEN BOLLARD LAMPS & ANIMATED TRACK ATHLETES
+  // ============================================================================
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
-  const foliageMat1 = new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.8 });
-  const foliageMat2 = new THREE.MeshStandardMaterial({ color: 0x3f9142, roughness: 0.8 });
+  const foliageMat1 = new THREE.MeshStandardMaterial({ color: 0x29702d, roughness: 0.78 });
+  const foliageMat2 = new THREE.MeshStandardMaterial({ color: 0x3b8c40, roughness: 0.78 });
 
   function addTree(tx, tz, s = 1) {
     const t = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * s, 0.4 * s, 1.8 * s, 7), trunkMat);
-    trunk.position.y = 0.9 * s;
-    const crown = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(1.65 * s, 1),
-      (Math.abs(tx + tz) % 2 > 1) ? foliageMat1 : foliageMat2
-    );
-    crown.position.y = 2.6 * s;
-    crown.castShadow = true;
-    t.add(trunk, crown);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.26 * s, 0.38 * s, 1.9 * s, 7), trunkMat);
+    trunk.position.y = 0.95 * s;
+    const matL = (Math.abs(tx + tz) % 2 > 1) ? foliageMat1 : foliageMat2;
+    const crown1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6 * s, 1), matL);
+    crown1.position.y = 2.6 * s;
+    crown1.castShadow = true;
+    const crown2 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15 * s, 1), matL);
+    crown2.position.set(0.45 * s, 3.4 * s, 0.25 * s);
+    crown2.castShadow = true;
+    t.add(trunk, crown1, crown2);
     t.position.set(tx, 0, tz);
     scene.add(t);
   }
 
   for (let x = -54; x <= 54; x += 7.5) {
-    addTree(x, -41, 1.05);
-    if (Math.abs(x) > 8 && x > -46) addTree(x, 38, 1.0);
+    addTree(x, -41, 1.06);
+    if (Math.abs(x) > 8 && x > -40) addTree(x, 38, 0.98);
   }
   for (let z = -34; z <= 32; z += 7.5) {
-    addTree(-64, z, 1.05);
-    addTree(64, z, 1.05);
+    addTree(-64, z, 1.06);
+    addTree(64, z, 1.06);
   }
-  // Walkway trees along central avenues
   [-22, -14, -6, 2, 10, 18].forEach(z => {
     addTree(-17.8, z, 0.78);
     addTree(10.5, z, 0.78);
   });
 
-  // 6. BLENDER VIEWPORT MODES & STADIUM FLOODLIGHTS
+  // Warm Architectural Garden Bollard Lamps along Central Avenues
+  const bollardGlowMat = new THREE.MeshStandardMaterial({
+    color: 0xfef08a,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.45
+  });
+  [-24, -12, 0, 12, 24].forEach(bz => {
+    [-2.4, 1.6].forEach(bx => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.1, 8), darkSteelMat);
+      post.position.set(bx, 0.55, bz);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.25, 8), bollardGlowMat);
+      cap.position.set(bx, 1.18, bz);
+      scene.add(post, cap);
+    });
+  });
+
+  // 3 Animated Track Athletes Pacing Around the 200m Perimeter Running Track Loop
+  const runners = [];
+  const runnerColors = [0xf59e0b, 0x38bdf8, 0x4ade80];
+  for (let ri = 0; ri < 3; ri++) {
+    const rGroup = new THREE.Group();
+    const torso = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.18, 0.9, 8),
+      new THREE.MeshStandardMaterial({ color: runnerColors[ri], roughness: 0.4 })
+    );
+    torso.position.y = 0.75;
+    torso.castShadow = true;
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.2, 8, 8),
+      new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
+    );
+    head.position.y = 1.4;
+    rGroup.add(torso, head);
+    scene.add(rGroup);
+    runners.push({ mesh: rGroup, phase: ri * 0.33, laneOffset: (ri - 1) * 1.1, speed: 0.028 + ri * 0.004 });
+  }
+
+  // Computes position & tangent on the 200m rounded-rectangle track loop for phase t in [0, 1)
+  function updateTrackRunners(timeSec) {
+    runners.forEach(r => {
+      const t = ((timeSec * r.speed) + r.phase) % 1;
+      const rx = 56.5 + r.laneOffset;
+      const rz = 32.0 + r.laneOffset;
+      const ang = t * Math.PI * 2;
+      // Smooth superellipse stadium track curve
+      const cosA = Math.cos(ang);
+      const sinA = Math.sin(ang);
+      const pow = 0.62;
+      const x = Math.sign(cosA) * Math.pow(Math.abs(cosA), pow) * rx;
+      const z = -2.0 + Math.sign(sinA) * Math.pow(Math.abs(sinA), pow) * rz;
+      r.mesh.position.set(x, 0.1 + Math.abs(Math.sin(timeSec * 9 + r.phase * 10)) * 0.14, z);
+    });
+  }
+  updateTrackRunners(0);
+
+  // ============================================================================
+  // 8. BLENDER SHADING MODES, CUTAWAY X-RAY, FLOODLIGHTS & GUIDED 3D TOUR
+  // ============================================================================
   const shadeBtns = $$('.shading-pill[data-shade]');
   const lightBtn = $('#modelLightToggle');
   let currentShade = 'pbr';
   let floodlightsOn = false;
+  let tourActive = false;
 
-  // Cache original PBR materials of all meshes for instant Blender shader switching
   const meshOriginalMats = new Map();
   scene.traverse(obj => {
-    if (obj.isMesh && obj.material) {
+    if (obj.isMesh && obj.material && obj !== highlightRing) {
       meshOriginalMats.set(obj, obj.material);
     }
   });
 
   const clayMat = new THREE.MeshStandardMaterial({
-    color: 0xd6d1c7,
-    roughness: 0.92,
+    color: 0xd8d3c8,
+    roughness: 0.9,
     metalness: 0.02
   });
   const wireMat = new THREE.MeshBasicMaterial({
@@ -3824,7 +4544,7 @@ if (finePointer) {
     currentShade = mode;
     shadeBtns.forEach(b => b.classList.toggle('active', b.dataset.shade === mode));
     scene.traverse(obj => {
-      if (!obj.isMesh) return;
+      if (!obj.isMesh || obj === highlightRing) return;
       if (mode === 'pbr') {
         const orig = meshOriginalMats.get(obj);
         if (orig) obj.material = orig;
@@ -3841,33 +4561,40 @@ if (finePointer) {
     btn.addEventListener('click', () => setShading(btn.dataset.shade));
   });
 
-  // 4 Stadium Floodlight Towers (outside 200m track loop)
+  // Interactive Roof Cutaway / X-Ray Toggle (Peels back Badminton Hall roof & Cricket Cage top)
+  function toggleCutaway(forceState) {
+    cutawayActive = typeof forceState === 'boolean' ? forceState : !cutawayActive;
+    if (cutawayBtn) {
+      cutawayBtn.classList.toggle('active', cutawayActive);
+      cutawayBtn.setAttribute('aria-pressed', String(cutawayActive));
+    }
+    wakeModel();
+  }
+  if (cutawayBtn) cutawayBtn.addEventListener('click', () => toggleCutaway());
+
+  // 4 High-Mast Stadium Floodlight Towers
   const floodlightGroup = new THREE.Group();
   scene.add(floodlightGroup);
-
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 });
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.35 });
   const spotLights = [];
-  const floodTowerPositions = [
+  [
     { x: -58, z: -38, tx: -18, tz: -10 },
     { x:  58, z: -38, tx:  18, tz: -10 },
     { x: -58, z:  26, tx: -18, tz:  10 },
     { x:  58, z:  26, tx:  18, tz:  10 }
-  ];
-
-  floodTowerPositions.forEach(pos => {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.55, 18, 7), poleMat);
-    pole.position.set(pos.x, 9, pos.z);
+  ].forEach(pos => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.55, 19, 8), poleMat);
+    pole.position.set(pos.x, 9.5, pos.z);
     pole.castShadow = true;
-
-    const crossArm = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 0.8), poleMat);
-    crossArm.position.set(pos.x, 18, pos.z);
+    const crossArm = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.55, 0.9), poleMat);
+    crossArm.position.set(pos.x, 19, pos.z);
 
     const spot = new THREE.SpotLight(0xfff7e6, 0);
-    spot.position.set(pos.x, 18, pos.z);
+    spot.position.set(pos.x, 19, pos.z);
     spot.target.position.set(pos.tx, 0, pos.tz);
-    spot.angle = Math.PI / 3.2;
+    spot.angle = Math.PI / 3.1;
     spot.penumbra = 0.65;
-    spot.distance = 190;
+    spot.distance = 200;
     spot.castShadow = true;
     spot.shadow.mapSize.width = 1024;
     spot.shadow.mapSize.height = 1024;
@@ -3883,39 +4610,71 @@ if (finePointer) {
       lightBtn.classList.toggle('flood-active', floodlightsOn);
       lightBtn.setAttribute('aria-pressed', String(floodlightsOn));
     }
-    spotLights.forEach(s => {
-      s.intensity = floodlightsOn ? 2.6 : 0;
-    });
+    spotLights.forEach(s => { s.intensity = floodlightsOn ? 2.8 : 0; });
+    headlightMats.forEach(m => { m.emissiveIntensity = floodlightsOn ? 1.8 : 0.1; });
+    bollardGlowMat.emissiveIntensity = floodlightsOn ? 2.2 : 0.45;
+    warmGlowMat.emissiveIntensity = floodlightsOn ? 1.8 : 0.85;
+
     if (floodlightsOn) {
       scene.background.setHex(0x030712);
       scene.fog.color.setHex(0x030712);
-      sun.intensity = 0.12;
+      sun.intensity = 0.14;
+      hemiLight.intensity = 0.35;
     } else {
-      scene.background.setHex(0x0b1524);
-      scene.fog.color.setHex(0x0b1524);
-      sun.intensity = 1.35;
+      scene.background.setHex(0x091322);
+      scene.fog.color.setHex(0x091322);
+      sun.intensity = 1.45;
+      hemiLight.intensity = 0.92;
     }
     wakeModel();
   }
-
   if (lightBtn) lightBtn.addEventListener('click', () => toggleFloodlights());
 
-  // Camera Orbit / Zoom State — starts in Top-Down Master Plan View matching uploaded image
+  // Guided 360° Engineering Fly-Through Tour
+  const tourSequence = ['aerial', 'badminton', 'cricket', 'pool', 'volleyball', 'parking', 'front', 'expansion', 'top'];
+  let tourIndex = 0;
+  let tourTimer = 0;
+
+  function toggleTour(forceState) {
+    tourActive = typeof forceState === 'boolean' ? forceState : !tourActive;
+    if (tourBtn) {
+      tourBtn.classList.toggle('active', tourActive);
+      tourBtn.textContent = tourActive ? '⏸ Pause Tour' : '▶ 3D Tour';
+    }
+    clearInterval(tourTimer);
+    if (tourActive) {
+      setPreset(tourSequence[tourIndex]);
+      tourTimer = setInterval(() => {
+        if (!tourActive) return;
+        tourIndex = (tourIndex + 1) % tourSequence.length;
+        setPreset(tourSequence[tourIndex], true);
+      }, 4200);
+    }
+    wakeModel();
+  }
+  if (tourBtn) tourBtn.addEventListener('click', () => toggleTour());
+
+  // ============================================================================
+  // 9. CAMERA PRESETS, ORBIT / PAN / ZOOM & SPLINE 3D RAYCAST OBJECT PICKING
+  // ============================================================================
   const presets = {
-    top:        { tx: 0,   tz: -2,  yaw: 0,     pitch: 1.36, dist: 102 },
-    aerial:     { tx: 0,   tz: -2,  yaw: 0.28,  pitch: 0.82, dist: 108 },
-    front:      { tx: 0,   tz: 12,  yaw: 0,     pitch: 0.45, dist: 72 },
-    badminton:  { tx: -33, tz: -6,  yaw: 0.18,  pitch: 0.92, dist: 54 },
-    cricket:    { tx: -3,  tz: -6,  yaw: -0.14, pitch: 0.88, dist: 52 },
-    pool:       { tx: 31,  tz: -18, yaw: -0.22, pitch: 0.90, dist: 44 },
-    volleyball: { tx: 31,  tz: 2,   yaw: -0.20, pitch: 0.88, dist: 46 }
+    top:        { tx: 0,     tz: -2,    yaw: 0,     pitch: 1.37, dist: 102 },
+    aerial:     { tx: 0,     tz: -1,    yaw: 0.28,  pitch: 0.78, dist: 108 },
+    front:      { tx: -0.5,  tz: 16,    yaw: 0,     pitch: 0.44, dist: 66 },
+    badminton:  { tx: -33.5, tz: -6.5,  yaw: 0.22,  pitch: 0.86, dist: 52 },
+    cricket:    { tx: -4.2,  tz: -5.5,  yaw: -0.16, pitch: 0.84, dist: 50 },
+    pool:       { tx: 30.5,  tz: -18.5, yaw: -0.24, pitch: 0.84, dist: 42 },
+    volleyball: { tx: 30.5,  tz: 1.5,   yaw: -0.22, pitch: 0.84, dist: 44 },
+    parking:    { tx: -33.5, tz: 19.5,  yaw: 0.26,  pitch: 0.78, dist: 46 },
+    expansion:  { tx: 30.5,  tz: 18.5,  yaw: -0.26, pitch: 0.78, dist: 46 }
   };
 
   const camState = { ...presets.top };
   const camTarget = { ...presets.top };
-  const MIN_DIST = 34;
-  const MAX_DIST = 145;
+  const MIN_DIST = 28;
+  const MAX_DIST = 148;
   const BASE_DIST = 102;
+  let activeZone = 'top';
 
   function updateZoomReadout() {
     if (!zoomReadout) return;
@@ -3923,11 +4682,27 @@ if (finePointer) {
     zoomReadout.textContent = `${pct}%`;
   }
 
-  function setPreset(name) {
+  function highlightZoneOnGround(zoneKey) {
+    const grp = interactiveGroups[zoneKey];
+    if (grp && grp.userData.bounds) {
+      const b = grp.userData.bounds;
+      highlightRing.scale.set(b.w, b.d, 1);
+      highlightRing.position.set(b.x, 0.09, b.z);
+      highlightRingMat.opacity = 0.24;
+    } else {
+      highlightRingMat.opacity = 0.0;
+    }
+  }
+
+  function setPreset(name, fromTour = false) {
+    if (!fromTour && tourActive) toggleTour(false);
     const p = presets[name];
     if (!p) return;
+    activeZone = name;
     Object.assign(camTarget, p);
     zoneBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
+    updateInspectorHUD(name);
+    highlightZoneOnGround(name);
     updateZoomReadout();
     wakeModel();
   }
@@ -3941,6 +4716,7 @@ if (finePointer) {
       setPreset(pin.dataset.cam);
     });
   });
+  if (compassBtn) compassBtn.addEventListener('click', () => setPreset('top'));
 
   function zoomBy(delta) {
     camTarget.dist = Math.min(MAX_DIST, Math.max(MIN_DIST, camTarget.dist + delta));
@@ -3952,9 +4728,8 @@ if (finePointer) {
   if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomBy(14));
   if (resetBtn) resetBtn.addEventListener('click', () => setPreset('top'));
 
-  // Keyboard Shortcuts (Blender Numpad 7 / 1 / 0, Shading P / C / W, Floodlights L)
+  // Keyboard Shortcuts (7 Top, 1 Front, 0 Aerial, P/C/W Shading, X Cutaway, L Lights, T Tour)
   window.addEventListener('keydown', e => {
-    // Ignore when typing in form inputs
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
     const key = e.key.toLowerCase();
     if (key === '7') setPreset('top');
@@ -3963,47 +4738,127 @@ if (finePointer) {
     else if (key === 'p') setShading('pbr');
     else if (key === 'c') setShading('clay');
     else if (key === 'w') setShading('wire');
+    else if (key === 'x') toggleCutaway();
     else if (key === 'l') toggleFloodlights();
+    else if (key === 't') toggleTour();
     else if (key === '+' || key === '=') zoomBy(-14);
     else if (key === '-' || key === '_') zoomBy(14);
   });
 
-  // Mouse wheel & pinch zoom on the 3D stage
+  // Mouse wheel & pinch zoom
   stage.addEventListener('wheel', e => {
     e.preventDefault();
     zoomBy(e.deltaY * 0.06);
   }, { passive: false });
+  stage.addEventListener('contextmenu', e => e.preventDefault());
 
-  // Pointer drag to orbit/tilt the 3D model
+  // Spline Raycaster & Orbit/Pan Pointer System
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2();
+  const splineListeners = { mouseHover: [], mouseDown: [] };
+  let hoveredZone = null;
   let dragging = false;
-  let lastX = 0, lastY = 0;
+  let dragMode = 'orbit'; // 'orbit' or 'pan'
+  let downX = 0, downY = 0, lastX = 0, lastY = 0;
+
+  function resolveZoneFromObject(obj) {
+    let cur = obj;
+    while (cur) {
+      if (cur.userData && cur.userData.zone && cur.userData.zone !== 'top') {
+        return cur.userData.zone;
+      }
+      cur = cur.parent;
+    }
+    return null;
+  }
+
   stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('.model-pin')) return;
+    if (e.target.closest('.model-pin') || e.target.closest('.spline-inspector-card') || e.target.closest('.spline-compass-badge')) return;
+    if (tourActive) toggleTour(false);
     dragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+    downX = lastX = e.clientX;
+    downY = lastY = e.clientY;
     stage.classList.add('dragging');
     stage.setPointerCapture(e.pointerId);
     wakeModel();
   });
+
   stage.addEventListener('pointermove', e => {
-    if (!dragging) return;
+    const rect = canvas.getBoundingClientRect();
+    pointerNDC.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    pointerNDC.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
+
+    if (!dragging) {
+      // Spline 3D Raycast Hover Inspection
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(Object.values(interactiveGroups), true);
+      const hitZone = hits.length > 0 ? resolveZoneFromObject(hits[0].object) : null;
+      if (hitZone !== hoveredZone) {
+        hoveredZone = hitZone;
+        stage.classList.toggle('hovering-object', Boolean(hoveredZone));
+        if (hoveredZone) {
+          highlightZoneOnGround(hoveredZone);
+          updateInspectorHUD(hoveredZone);
+          splineListeners.mouseHover.forEach(fn => fn({ target: interactiveGroups[hoveredZone], name: 'mouseHover' }));
+        } else {
+          highlightZoneOnGround(activeZone);
+          updateInspectorHUD(activeZone);
+        }
+        wakeModel();
+      }
+      return;
+    }
+
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    camTarget.yaw -= dx * 0.0075;
-    camTarget.pitch = Math.min(1.48, Math.max(0.38, camTarget.pitch + dy * 0.0065));
+
+    if (dragMode === 'pan') {
+      const panScale = camState.dist * 0.0012;
+      const cosY = Math.cos(camState.yaw);
+      const sinY = Math.sin(camState.yaw);
+      camTarget.tx = Math.max(-55, Math.min(55, camTarget.tx - (dx * cosY - dy * sinY) * panScale));
+      camTarget.tz = Math.max(-38, Math.min(38, camTarget.tz - (dx * sinY + dy * cosY) * panScale));
+    } else {
+      camTarget.yaw -= dx * 0.0075;
+      camTarget.pitch = Math.min(1.48, Math.max(0.32, camTarget.pitch + dy * 0.0065));
+    }
     wakeModel();
   }, { passive: true });
-  stage.addEventListener('pointerup', () => {
+
+  stage.addEventListener('pointerup', e => {
+    if (!dragging) return;
     dragging = false;
     stage.classList.remove('dragging');
+    const movedDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+    if (movedDist < 5 && hoveredZone) {
+      setPreset(hoveredZone);
+      splineListeners.mouseDown.forEach(fn => fn({ target: interactiveGroups[hoveredZone], name: 'mouseDown' }));
+    }
   });
+
+  // Expose Spline Runtime Compatible Object Graph on window.ajpSplineScene
+  window.ajpSplineScene = {
+    findObjectByName: name => interactiveGroups[name] || scene.getObjectByName(name),
+    getAllObjects: () => Object.values(interactiveGroups),
+    emitEvent: (eventName, targetName) => {
+      if (eventName === 'mouseDown' && presets[targetName]) setPreset(targetName);
+      if (eventName === 'mouseHover' && ZONE_TELEMETRY[targetName]) {
+        highlightZoneOnGround(targetName);
+        updateInspectorHUD(targetName);
+      }
+    },
+    emitEventReverse: () => setPreset('top'),
+    addEventListener: (ev, cb) => {
+      if (splineListeners[ev]) splineListeners[ev].push(cb);
+    }
+  };
 
   function resizeModel() {
     const w = stage.clientWidth || 960;
-    const h = stage.clientHeight || 520;
+    const h = stage.clientHeight || 540;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
@@ -4018,11 +4873,18 @@ if (finePointer) {
     rafId = 0;
     if (!inView || document.hidden) return;
 
-    camState.tx += (camTarget.tx - camState.tx) * 0.12;
-    camState.tz += (camTarget.tz - camState.tz) * 0.12;
-    camState.yaw += (camTarget.yaw - camState.yaw) * 0.12;
-    camState.pitch += (camTarget.pitch - camState.pitch) * 0.12;
-    camState.dist += (camTarget.dist - camState.dist) * 0.14;
+    const nowSec = performance.now() * 0.001;
+
+    // Smooth spring-damped camera interpolation
+    camState.tx += (camTarget.tx - camState.tx) * 0.11;
+    camState.tz += (camTarget.tz - camState.tz) * 0.11;
+    camState.yaw += (camTarget.yaw - camState.yaw) * 0.11;
+    camState.pitch += (camTarget.pitch - camState.pitch) * 0.11;
+    camState.dist += (camTarget.dist - camState.dist) * 0.13;
+
+    if (tourActive) {
+      camTarget.yaw += 0.0018;
+    }
 
     const rHoriz = camState.dist * Math.cos(camState.pitch);
     const camY = camState.dist * Math.sin(camState.pitch);
@@ -4032,10 +4894,47 @@ if (finePointer) {
     camera.position.set(camX, camY, camZ);
     camera.lookAt(camState.tx, 0, camState.tz);
 
-    // Subtle swimming pool water animation
+    // Update Spline Compass Dial & Telemetry Readout
+    if (compassDial) {
+      compassDial.style.transform = `rotate(${(camState.yaw * 180 / Math.PI).toFixed(1)}deg)`;
+    }
+    if (camReadout) {
+      const pitchDeg = Math.round((camState.pitch * 180) / Math.PI);
+      const yawDeg = Math.round(((camState.yaw * 180) / Math.PI) % 360);
+      camReadout.textContent = `Pitch ${pitchDeg}° · Yaw ${yawDeg}°`;
+    }
+
+    // Smooth Roof & Net Cutaway Animation
+    let cutawayMoving = false;
+    cutawayObjects.forEach(item => {
+      const targetY = cutawayActive ? item.liftY : item.baseY;
+      if (Math.abs(item.obj.position.y - targetY) > 0.04) {
+        item.obj.position.y += (targetY - item.obj.position.y) * 0.14;
+        cutawayMoving = true;
+      }
+      item.obj.visible = item.obj.position.y < (item.liftY - 1.2);
+    });
+
+    // Subtle Hover Micro-Elevation on 3D Facility Groups
+    Object.entries(interactiveGroups).forEach(([key, grp]) => {
+      const targetLift = (hoveredZone === key) ? 0.35 : 0;
+      grp.position.y += (targetLift - grp.position.y) * 0.18;
+    });
+
+    // Future Expansion Hologram Pulse
+    if (holoMat) {
+      holoMat.opacity = (activeZone === 'expansion' || hoveredZone === 'expansion')
+        ? 0.32 + Math.sin(nowSec * 3.5) * 0.12
+        : 0.12;
+    }
+
+    // Swimming Pool Caustic Water Ripple & Track Runners
     if (poolWater && poolWater.material && poolWater.material.map && currentShade === 'pbr') {
-      const wt = performance.now() * 0.00018;
+      const wt = nowSec * 0.14;
       poolWater.material.map.offset.set(wt % 1, (wt * 0.6) % 1);
+    }
+    if (!reduceMotion) {
+      updateTrackRunners(nowSec);
     }
 
     renderer.render(scene, camera);
@@ -4053,14 +4952,15 @@ if (finePointer) {
     });
 
     const settling =
+      cutawayMoving ||
+      tourActive ||
       Math.abs(camTarget.tx - camState.tx) > 0.03 ||
       Math.abs(camTarget.tz - camState.tz) > 0.03 ||
       Math.abs(camTarget.yaw - camState.yaw) > 0.002 ||
       Math.abs(camTarget.pitch - camState.pitch) > 0.002 ||
       Math.abs(camTarget.dist - camState.dist) > 0.05;
 
-    // Keep animating smoothly if settling or if active in view for water ripples
-    if (dragging || settling || (inView && currentShade === 'pbr')) {
+    if (dragging || settling || (inView && currentShade === 'pbr' && !reduceMotion)) {
       rafId = requestAnimationFrame(renderModel);
     }
   }
