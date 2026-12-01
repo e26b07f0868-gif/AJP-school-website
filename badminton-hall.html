@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AJP Badminton Hall · Virtual Tour</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root{--navy:#0b1f3a;--gold:#f5b700;--paper:#fbfaf6}
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--paper)}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #c.drag{cursor:grabbing}
+  .ui{position:fixed;z-index:3}
+  button,.btn{background:rgba(11,31,58,.92);color:var(--paper);border:1px solid rgba(245,183,0,.85);padding:10px 15px;border-radius:999px;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px)}
+  button:hover,button.on,.btn:hover{background:var(--gold);color:var(--navy)}
+  #top{top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  #top>*{pointer-events:auto}
+  #views{bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+  #help{bottom:76px;right:16px;width:250px;background:rgba(11,31,58,.94);padding:14px 16px;border-radius:6px;font-size:13px;line-height:1.8;display:none}
+  #help b{color:var(--gold)}
+  #start{position:fixed;inset:0;z-index:8;background:linear-gradient(rgba(11,31,58,.55),rgba(11,31,58,.8));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  #start h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(28px,5vw,48px);margin:0 0 10px}
+  #start p{max-width:560px;line-height:1.6;margin:0 0 26px;opacity:.9}
+  #start button{padding:16px 30px;font-size:16px;background:var(--gold);color:var(--navy);border:none}
+  #loading{position:fixed;inset:0;z-index:9;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:18px;transition:opacity .6s}
+  #loading.gone{opacity:0;pointer-events:none}
+  #joy{display:none;position:fixed;left:18px;bottom:86px;width:132px;height:132px;border-radius:50%;background:rgba(11,31,58,.45);border:2px solid rgba(245,183,0,.6);z-index:4;touch-action:none}
+  #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(245,183,0,.85)}
+  @media (hover:none){#joy{display:block}}
+  @media (max-width:640px){#help{right:10px;left:10px;width:auto;bottom:170px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interior virtual tour of the AJP badminton hall"></canvas>
+<div id="loading">Preparing the badminton hall…</div>
+
+<div id="start">
+  <h1>AJP Badminton Hall</h1>
+  <p>Walk through the indoor hall: two courts with nets, the wall benches, the windows and the ceiling services. Use W A S D to walk and drag to look around.</p>
+  <button id="enter" type="button">Enter the virtual tour</button>
+</div>
+
+<div class="ui" id="top">
+  <a class="btn" href="index.html">← Back to website</a>
+  <div style="display:flex;gap:8px">
+    <button id="cine" type="button">Cinematic</button>
+    <button id="fs" type="button">Full screen</button>
+    <button id="helpBtn" type="button">Controls</button>
+  </div>
+</div>
+
+<div class="ui" id="views">
+  <button type="button" data-view="entrance" class="on">Entrance</button>
+  <button type="button" data-view="court">Courts</button>
+  <button type="button" data-view="net">Net</button>
+  <button type="button" data-view="benches">Benches</button>
+  <button type="button" data-view="windows">Windows</button>
+</div>
+
+<div class="ui" id="help"><b>W A S D</b> or arrows walk<br><b>Drag</b> to look around<br><b>Shift</b> hold to walk faster<br><b>Buttons</b> jump to a viewpoint<br><b>Touch</b>: joystick walks, drag looks</div>
+<div id="joy"><div id="knob"></div></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= renderer and scene ================= */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight, false);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .8;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f14);
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, .05, 120);
+camera.rotation.order = 'YXZ';
+
+/* ================= room dimensions (metres) ================= */
+/* 18 m wide (x), 26 m long (z), 7 m high. Walls at x = ±9 and z = ±13. */
+const RX = 9, RZ = 13, RH = 7;
+
+/* ================= textures ================= */
+function tex(w, h, draw, o) {
+  o = o || {};
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(o.rx || 1, o.ry || 1);
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  if (o.srgb !== false) t.encoding = THREE.sRGBEncoding;
+  return t;
+}
+function oakMap() {
+  return tex(1024, 1024, (g, w, h) => {
+    const ph = 128;
+    for (let r = 0; r * ph < h; r++) {
+      const j = (Math.random() - .5) * 22;
+      g.fillStyle = `rgb(${118 + j},${84 + j * .8},${52 + j * .6})`;
+      g.fillRect(0, r * ph, w, ph);
+      for (let k = 0; k < 28; k++) {
+        const y = r * ph + Math.random() * ph;
+        g.strokeStyle = `rgba(120,78,38,${.07 + Math.random() * .12})`; g.lineWidth = 1 + Math.random() * 2;
+        g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + (Math.random() - .5) * 10, w * .6, y + (Math.random() - .5) * 10, w, y + (Math.random() - .5) * 8); g.stroke();
+      }
+      g.fillStyle = 'rgba(70,46,24,.6)'; g.fillRect(0, r * ph, w, 2);
+      let x = Math.random() * 300;
+      while (x < w) { g.fillRect(x, r * ph, 2, ph); x += 300 + Math.random() * 500; }
+    }
+  }, { rx: 4.5, ry: 6.5 });
+}
+function courtMap() {
+  /* 12.2 m × 13.4 m: two courts side by side, lines in metres */
+  const W = 1024, H = 1124;
+  const X = x => (x + 6.1) / 12.2 * W, Z = z => (z + 6.7) / 13.4 * H;
+  return tex(W, H, (g) => {
+    g.fillStyle = '#1b5a47'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < W; i += 40) { g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(i, 0, 20, H); }
+    g.strokeStyle = '#d9e0da'; g.lineWidth = 5; g.lineCap = 'butt';
+    const line = (x1, z1, x2, z2) => { g.beginPath(); g.moveTo(X(x1), Z(z1)); g.lineTo(X(x2), Z(z2)); g.stroke(); };
+    [[-6.1, 0], [0, 6.1]].forEach(([x0, x1]) => {
+      g.strokeRect(X(x0) + 2, Z(-6.7) + 2, X(x1) - X(x0) - 4, Z(6.7) - Z(-6.7) - 4);      // doubles boundary
+      g.strokeRect(X(x0 + .46) + 1, Z(-6.7) + 2, X(x1 - .46) - X(x0 + .46) - 2, Z(6.7) - Z(-6.7) - 4); // singles sidelines
+      line(x0, 0, x1, 0);                                                                  // net line
+      line(x0 + .46, 1.98, x1 - .46, 1.98); line(x0 + .46, -1.98, x1 - .46, -1.98);       // short service lines
+      line(x0, 5.94, x1, 5.94); line(x0, -5.94, x1, -5.94);                                // long service lines
+      const cx = (x0 + x1) / 2;
+      line(cx, 1.98, cx, 5.94); line(cx, -1.98, cx, -5.94);                                // centre service lines
+    });
+  });
+}
+function wallMap() {
+  return tex(512, 512, (g, w, h) => {
+    g.fillStyle = '#1f3e6b'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const v = (Math.random() - .5) * 14; g.fillStyle = `rgba(${v + 128},${v + 128},${v + 150},.25)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  }, { rx: 3, ry: 2 });
+}
+function ceilingMap() {
+  return tex(512, 512, (g, w, h) => {
+    g.fillStyle = '#3a3f47'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 6000; i++) { const v = 60 + Math.random() * 30; g.fillStyle = `rgba(${v},${v},${v + 4},.3)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  }, { rx: 4, ry: 4 });
+}
+function ribbedBump() {
+  return tex(256, 256, (g, w, h) => {
+    g.fillStyle = '#707070'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 32) { g.fillStyle = '#b0b0b0'; g.fillRect(x + 4, 0, 10, h); }
+  }, { srgb: false, rx: 3, ry: 3 });
+}
+function skyMap() {
+  return tex(512, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#3d5d7d'); gr.addColorStop(.6, '#5d7a94'); gr.addColorStop(1, '#7f95a8');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h * .5, 60 + Math.random() * 90, 14 + Math.random() * 14, 0, 0, Math.PI * 2); g.fill(); }
+  });
+}
+function netMap() {
+  return tex(128, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 3;
+    for (let i = 0; i <= w; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
+  }, { rx: 16, ry: 6 });
+}
+function signMap() {
+  return tex(1024, 180, (g, w, h) => {
+    g.fillStyle = '#0b1f3a'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f5b700'; g.lineWidth = 8; g.strokeRect(10, 10, w - 20, h - 20);
+    g.fillStyle = '#f5b700'; g.font = '700 86px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('AJP BADMINTON HALL', w / 2, h / 2 + 4);
+  });
+}
+
+/* ================= materials ================= */
+const M = {
+  oak: new THREE.MeshStandardMaterial({ map: oakMap(), roughness: .42, metalness: 0, envMapIntensity: .8 }),
+  court: new THREE.MeshStandardMaterial({ map: courtMap(), roughness: .34, metalness: 0, envMapIntensity: .45 }),
+  wall: new THREE.MeshStandardMaterial({ map: wallMap(), roughness: .9, envMapIntensity: .3 }),
+  ceiling: new THREE.MeshStandardMaterial({ map: ceilingMap(), bumpMap: ribbedBump(), bumpScale: 1.4, roughness: .62, metalness: .35, envMapIntensity: .35 }),
+  steel: new THREE.MeshStandardMaterial({ color: 0x8d969f, metalness: .85, roughness: .32 }),
+  darkSteel: new THREE.MeshStandardMaterial({ color: 0x2a2f36, metalness: .6, roughness: .45 }),
+  duct: new THREE.MeshStandardMaterial({ color: 0xa9b0b8, metalness: .7, roughness: .4 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: .5 }),
+  cushion: new THREE.MeshStandardMaterial({ color: 0x3f6ea8, roughness: .85 }),
+  glass: new THREE.MeshStandardMaterial({ map: skyMap(), emissive: 0xffffff, emissiveMap: skyMap(), emissiveIntensity: .12, roughness: .1, metalness: 0 }),
+  net: new THREE.MeshStandardMaterial({ map: netMap(), transparent: true, alphaTest: .3, side: THREE.DoubleSide, roughness: .7 }),
+  sign: new THREE.MeshStandardMaterial({ map: signMap(), roughness: .5 }),
+  tube: new THREE.MeshStandardMaterial({ color: 0xd8d2c4, emissive: 0xfff1d6, emissiveIntensity: .55 }),
+  red: new THREE.MeshStandardMaterial({ color: 0xb7161c, roughness: .4 }),
+  plant: new THREE.MeshStandardMaterial({ color: 0x3f7d34, roughness: .9 }),
+  pot: new THREE.MeshStandardMaterial({ color: 0x6b5a48, roughness: .8 }),
+  bin: new THREE.MeshStandardMaterial({ color: 0x23272d, roughness: .5, metalness: .3 })
+};
+
+/* ================= helpers ================= */
+function add(mesh, cast, recv) {
+  mesh.castShadow = !!cast; mesh.receiveShadow = recv !== false;
+  scene.add(mesh); return mesh;
+}
+function plane(w, h, m, x, y, z, ry, cast) {
+  const me = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+  me.position.set(x, y, z); me.rotation.y = ry || 0;
+  return add(me, cast, true);
+}
+function floorPlane(w, d, m, x, y, z) {
+  const me = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m);
+  me.rotation.x = -Math.PI / 2; me.position.set(x, y, z);
+  return add(me, false, true);
+}
+function ceilingPlane(w, d, m, x, y, z) {
+  const me = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m);
+  me.rotation.x = Math.PI / 2; me.position.set(x, y, z);
+  return add(me, false, true);
+}
+function box(w, h, d, m, x, y, z, cast) {
+  const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  me.position.set(x, y + h / 2, z);
+  return add(me, cast !== false, true);
+}
+function cyl(r, h, m, x, y, z, seg, rx) {
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 16), m);
+  me.position.set(x, y, z);
+  if (rx) me.rotation.x = rx;
+  return add(me, true, true);
+}
+
+/* obstacles for collision: axis-aligned boxes on the floor */
+const OBS = [];
+function obstacle(x0, x1, z0, z1) { OBS.push({ x0, x1, z0, z1 }); }
+
+/* ================= environment light for reflections ================= */
+(function buildEnvironment() {
+  const es = new THREE.Scene();
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 40, 20), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }));
+  const pos = sky.geometry.attributes.position, cols = [];
+  const top = new THREE.Color(0x242b33), low = new THREE.Color(0x3c434c), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) { const y = pos.getY(i) / 60; c.copy(low).lerp(top, Math.max(0, Math.min(1, y))); cols.push(c.r, c.g, c.b); }
+  sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  es.add(sky);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(es, .04).texture;
+  pmrem.dispose();
+})();
+
+/* ================= room shell ================= */
+floorPlane(RX * 2, RZ * 2, M.oak, 0, 0, 0);
+ceilingPlane(RX * 2, RZ * 2, M.ceiling, 0, RH, 0);
+plane(RX * 2, RH, M.wall, 0, RH / 2, -RZ, 0);                 // far wall (z = -13)
+plane(RX * 2, RH, M.wall, 0, RH / 2, RZ, Math.PI);             // near wall (z = +13)
+plane(RZ * 2, RH, M.wall, -RX, RH / 2, 0, Math.PI / 2);        // left wall (x = -9)
+plane(RZ * 2, RH, M.wall, RX, RH / 2, 0, -Math.PI / 2);        // right wall (x = +9)
+/* skirting along the walls */
+box(RX * 2, .12, .03, M.darkSteel, 0, 0, -RZ + .02, false);
+box(RX * 2, .12, .03, M.darkSteel, 0, 0, RZ - .02, false);
+box(.03, .12, RZ * 2, M.darkSteel, -RX + .02, 0, 0, false);
+box(.03, .12, RZ * 2, M.darkSteel, RX - .02, 0, 0, false);
+
+/* ================= windows: far wall (3) and left wall (2) ================= */
+function windowAt(w, h, x, y, z, ry) {
+  plane(w, h, M.glass, x, y, z, ry);                 // glass with a bright sky behind it
+  const group = new THREE.Group();                   // white frame and mullion in the wall's own plane
+  const mk = (bw, bh, px, py) => { const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, .06), M.white); b.position.set(px, py, .02); group.add(b); };
+  mk(w + .14, .07, 0, h / 2 + .035); mk(w + .14, .07, 0, -h / 2 - .035);
+  mk(.07, h, -w / 2 - .035, 0); mk(.07, h, w / 2 + .035, 0);
+  mk(.05, h, 0, 0);
+  group.position.set(x, y, z); group.rotation.y = ry;
+  scene.add(group);
+}
+[-5.5, 0, 5.5].forEach(x => windowAt(2.2, 2.4, x, 3.8, -RZ + .01, 0));
+[-5, 1.5].forEach(z => windowAt(2.6, 2.4, -RX + .01, 3.8, z, Math.PI / 2));
+
+/* ================= entrance double door on the near wall ================= */
+box(.14, 2.9, .12, M.white, -1.45, 0, RZ - .06, false);
+box(.14, 2.9, .12, M.white, 1.45, 0, RZ - .06, false);
+box(3.04, .14, .12, M.white, 0, 2.86, RZ - .06, false);
+plane(2.76, 2.78, M.glass, 0, 1.39, RZ - .09, Math.PI);
+
+/* ================= venue sign on the far wall ================= */
+plane(4.6, .8, M.sign, 0, 5.5, -RZ + .03, 0);
+
+/* ================= play area: green courts and nets ================= */
+floorPlane(12.2, 13.4, M.court, 0, .006, 0);
+[-6.1, 0, 6.1].forEach(x => {
+  cyl(.04, 1.55, M.darkSteel, x, 0, 0, 12);
+});
+[-3.05, 3.05].forEach(x => {
+  const n = new THREE.Mesh(new THREE.PlaneGeometry(6.1, .76), M.net);
+  n.position.set(x, 1.17, 0); scene.add(n);
+  const tape = new THREE.Mesh(new THREE.PlaneGeometry(6.1, .05), M.white);
+  tape.position.set(x, 1.55, 0); scene.add(tape);
+});
+obstacle(-6.2, -6.0, -.1, .1); obstacle(-.1, .1, -.1, .1); obstacle(5.9, 6.2, -.1, .1);
+
+/* ================= ceiling: steel roof trusses, purlins, ducts, sprinklers, grilles, LED tubes ================= */
+function rod(a, b, r, m) {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const len = d.length();
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), m);
+  me.position.copy(a).add(b).multiplyScalar(.5);
+  me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  me.castShadow = true; me.receiveShadow = true;
+  scene.add(me);
+  return me;
+}
+const TOP = 6.86, BOT = 6.4;
+[-12, -8, -4, 0, 4, 8, 12].forEach(z => {
+  rod(new THREE.Vector3(-9, TOP, z), new THREE.Vector3(9, TOP, z), .07, M.steel);      // top chord
+  rod(new THREE.Vector3(-9, BOT, z), new THREE.Vector3(9, BOT, z), .07, M.steel);      // bottom chord
+  for (let i = 0; i <= 12; i++) {                                                       // verticals
+    const x = -9 + i * 1.5;
+    rod(new THREE.Vector3(x, BOT, z), new THREE.Vector3(x, TOP, z), .035, M.steel);
+  }
+  for (let i = 0; i < 12; i++) {                                                        // lattice diagonals
+    const x0 = -9 + i * 1.5, x1 = x0 + 1.5;
+    if (i % 2 === 0) rod(new THREE.Vector3(x0, BOT, z), new THREE.Vector3(x1, TOP, z), .03, M.darkSteel);
+    else rod(new THREE.Vector3(x0, TOP, z), new THREE.Vector3(x1, BOT, z), .03, M.darkSteel);
+  }
+});
+[-6, -2, 2, 6].forEach(x => box(.12, .12, RZ * 2 - .4, M.steel, x, 6.9, 0, false));     // purlins
+[-3.5, 3.5].forEach(x => {                                                                 // galvanised ducts
+  const d = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, RZ * 2 - .8, 22), M.duct);
+  d.rotation.x = Math.PI / 2; d.position.set(x, 5.85, 0); add(d, true, false);
+  [-RZ + .45, RZ - .45].forEach(z => {                                                    // flanges at the ends
+    const f = new THREE.Mesh(new THREE.TorusGeometry(.38, .03, 8, 22), M.steel);
+    f.position.set(x, 5.85, z); scene.add(f);
+  });
+});
+rod(new THREE.Vector3(-7.5, 6.22, -RZ + .2), new THREE.Vector3(-7.5, 6.22, RZ - .2), .05, M.red);   // sprinkler mains
+rod(new THREE.Vector3(7.5, 6.22, -RZ + .2), new THREE.Vector3(7.5, 6.22, RZ - .2), .05, M.red);
+[-10, -6, -2, 2, 6, 10].forEach(z => [-7.5, 7.5].forEach(x => {                         // sprinkler heads
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, .12, 10), M.red);
+  head.position.set(x, 6.12, z); scene.add(head);
+}));
+[[-3, -10], [3, -2], [-3, 6], [3, 10]].forEach(([x, z]) => {                             // ceiling grilles
+  const gr = new THREE.Mesh(new THREE.PlaneGeometry(.7, 1.1), M.darkSteel);
+  gr.rotation.x = Math.PI / 2; gr.position.set(x, 6.985, z); scene.add(gr);
+});
+[-4.5, 0, 4.5].forEach(x => [-10, -6, -2, 2, 6, 10].forEach(z => {                      // LED tubes between the chords
+  const t = new THREE.Mesh(new THREE.BoxGeometry(.18, .07, 2.4), M.tube);
+  t.position.set(x, 6.62, z); scene.add(t);
+}));
+const LIGHT_POS = [[-4.5, -6], [4.5, -6], [-4.5, 6], [4.5, 6]];
+LIGHT_POS.forEach(([x, z]) => {
+  const pl = new THREE.PointLight(0xffe7c2, 7, 18, 2);
+  pl.position.set(x, RH - .5, z); scene.add(pl);
+});
+
+/* ================= benches along the right wall and near the windows ================= */
+function bench(x, z, rotY) {
+  const g = new THREE.Group();
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(2.2, .07, .42), M.cushion); seat.position.y = .45; g.add(seat);
+  [-.9, .9].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(.06, .44, .4), M.darkSteel); leg.position.set(lx, .22, 0); g.add(leg);
+  });
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(2.2, .04, .04), M.steel); rail.position.set(0, .1, .18); g.add(rail);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.position.set(x, 0, z); g.rotation.y = rotY || 0; scene.add(g);
+}
+bench(RX - .38, -6, Math.PI / 2); bench(RX - .38, 0, Math.PI / 2); bench(RX - .38, 6, Math.PI / 2);
+obstacle(RX - .6, RX, -7.2, -4.8); obstacle(RX - .6, RX, -1.2, 1.2); obstacle(RX - .6, RX, 4.8, 7.2);
+
+/* ================= small details: plant, bin, extinguisher, water point ================= */
+function plant(x, z) {
+  cyl(.3, .5, M.pot, x, 0, z, 18);
+  const f = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 2), M.plant); f.position.set(x, 1.05, z); f.scale.set(1, 1.2, 1); add(f, true, false);
+  obstacle(x - .35, x + .35, z - .35, z + .35);
+}
+plant(RX - .6, RZ - 1.2);
+plant(-RX + .6, RZ - 1.2);
+cyl(.22, .8, M.bin, -RX + .45, 0, RZ - 2.2, 16);
+const ext = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .55, 16), M.red); ext.position.set(-RX + .07, 1.1, 2.8); scene.add(ext);
+
+/* ================= walking, collision and camera ================= */
+const EYE = 1.65, R = .3;
+const LIMIT = { x0: -RX + R, x1: RX - R, z0: -RZ + R, z1: RZ - R };
+const state = { pos: new THREE.Vector3(0, EYE, 11), vel: new THREE.Vector2(), yaw: 0, pitch: -.04 };
+
+function free(x, z) {
+  if (x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) return false;
+  for (const o of OBS) if (x > o.x0 - R && x < o.x1 + R && z > o.z0 - R && z < o.z1 + R) return false;
+  return true;
+}
+function move(dx, dz) {
+  const nx = state.pos.x + dx;
+  if (free(nx, state.pos.z)) state.pos.x = nx;
+  const nz = state.pos.z + dz;
+  if (free(state.pos.x, nz)) state.pos.z = nz;
+}
+
+/* keyboard */
+const keys = {};
+window.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; if (e.key === 'Shift') keys.shift = true; });
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; if (e.key === 'Shift') keys.shift = false; });
+
+/* mouse / touch: drag to look */
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener('pointerdown', e => { if (e.target !== canvas) return; dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); canvas.classList.add('drag'); flyTarget = null; });
+canvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  state.yaw -= (e.clientX - lastX) * .0026;
+  state.pitch = Math.max(-1.25, Math.min(1.25, state.pitch - (e.clientY - lastY) * .002));
+  lastX = e.clientX; lastY = e.clientY;
+});
+const endDrag = () => { dragging = false; canvas.classList.remove('drag'); };
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+/* virtual joystick for touch screens */
+const joyEl = document.getElementById('joy'), knob = document.getElementById('knob');
+const joy = { x: 0, y: 0, id: null };
+function joyMove(e) {
+  const r = joyEl.getBoundingClientRect();
+  let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+  const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
+  joy.x = dx; joy.y = dy;
+  knob.style.transform = `translate(${dx * 38}px,${dy * 38}px)`;
+}
+joyEl.addEventListener('pointerdown', e => { joy.id = e.pointerId; joyEl.setPointerCapture(e.pointerId); joyMove(e); });
+joyEl.addEventListener('pointermove', e => { if (e.pointerId === joy.id) joyMove(e); });
+const joyEnd = e => { if (e.pointerId === joy.id) { joy.id = null; joy.x = 0; joy.y = 0; knob.style.transform = ''; } };
+joyEl.addEventListener('pointerup', joyEnd);
+joyEl.addEventListener('pointercancel', joyEnd);
+
+/* ================= viewpoints with smooth transitions ================= */
+function yawTo(p, t) { return Math.atan2(-(t[0] - p[0]), -(t[2] - p[2])); }
+function pitchTo(p, t) { const dx = t[0] - p[0], dz = t[2] - p[2]; return Math.atan2(t[1] - p[1], Math.hypot(dx, dz)); }
+const VIEWS = {
+  entrance: { p: [0, EYE, 11], t: [0, 1.3, 0] },
+  court:    { p: [-7.5, EYE, 9.5], t: [0, .9, 0] },
+  net:      { p: [-3.4, 1.3, -6.2], t: [0, 1.2, 0] },
+  benches:  { p: [5.6, EYE, 4.5], t: [8.8, .5, -2] },
+  windows:  { p: [-6.8, EYE, 8], t: [-8.9, 2.6, 0] }
+};
+let flyTarget = null;
+function flyTo(name) {
+  const v = VIEWS[name]; if (!v) return;
+  flyTarget = {
+    t0: performance.now(), dur: 2000,
+    from: { p: state.pos.clone(), yaw: state.yaw, pitch: state.pitch },
+    to: { p: new THREE.Vector3(...v.p), yaw: yawTo(v.p, v.t), pitch: pitchTo(v.p, v.t) }
+  };
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+}
+document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => flyTo(b.dataset.view)));
+const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/* ================= buttons ================= */
+document.getElementById('fs').addEventListener('click', () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  else document.exitFullscreen && document.exitFullscreen();
+});
+document.getElementById('helpBtn').addEventListener('click', e => {
+  const h = document.getElementById('help');
+  const on = h.style.display !== 'block';
+  h.style.display = on ? 'block' : 'none';
+  e.currentTarget.classList.toggle('on', on);
+});
+document.getElementById('enter').addEventListener('click', () => {
+  document.getElementById('start').style.display = 'none';
+});
+
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+});
+
+/* ================= sun through the left-hand windows ================= */
+scene.add(new THREE.HemisphereLight(0xb8c6d8, 0x3a2f25, .16));
+const sun = new THREE.DirectionalLight(0xffe9c8, .8);
+sun.position.set(-26, 13, 3); sun.target.position.set(0, 0, 0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 });
+sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+scene.add(sun); scene.add(sun.target);
+
+/* ================= cinematic camera path (for recording) ================= */
+/* Each keyframe: [seconds to reach it, camera x, y, z, look-at x, y, z]. Loops smoothly. */
+const CINE_PATH = [
+  [0,  0,   1.65, 12.2,  0,  1.2, -2],
+  [7, -7,   1.6,  10.8,  0,  1.0,  0],
+  [7, -8.2, 1.7,  -1.6,  0,  0.8,  0],
+  [7, -5.5, 1.4, -11.2,  0,  1.2,  0],
+  [8,  6.2, 2.2, -10.4, -3,  4.2,  7],
+  [8,  7.4, 1.7,   4.4, -6,  6.4, -2],
+  [7, -1.8, 1.5,   7.8,  0,  0.4, -8],
+  [6,  0,   1.65, 12.2,  0,  1.2, -2]
+];
+let cineOn = false, cineStart = 0;
+const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
+function cineSample(tSec) {
+  const total = CINE_PATH.slice(1).reduce((a, k) => a + k[0], 0);
+  let t = tSec % total, i = 1, acc = 0;
+  while (i < CINE_PATH.length - 1 && acc + CINE_PATH[i][0] < t) { acc += CINE_PATH[i][0]; i++; }
+  const a = CINE_PATH[i - 1], b = CINE_PATH[i], u = smooth((t - acc) / b[0]);
+  const L = (x, y) => x + (y - x) * u;
+  return { p: [L(a[1], b[1]), L(a[2], b[2]), L(a[3], b[3])], t: [L(a[4], b[4]), L(a[5], b[5]), L(a[6], b[6])] };
+}
+function setCinematic(on) {
+  cineOn = on;
+  cineStart = performance.now();
+  document.getElementById('cine').classList.toggle('on', on);
+  document.querySelectorAll('#views,#top a,#top button#fs,#top button#helpBtn,#help,#joy').forEach(el => el.style.display = on ? 'none' : '');
+  if (!on) state.pos.set(0, EYE, 11);
+  if (on) flyTarget = null;
+}
+document.getElementById('cine').addEventListener('click', () => setCinematic(!cineOn));
+window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'c' && !e.repeat) setCinematic(!cineOn); });
+if (/cinematic/.test(location.search)) {
+  document.getElementById('start').style.display = 'none';
+  setCinematic(true);
+}
+
+/* ================= main loop ================= */
+let last = performance.now(), first = true;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+
+  if (cineOn) {
+    const c = cineSample((now - cineStart) / 1000);
+    state.pos.set(c.p[0], c.p[1], c.p[2]);
+    state.yaw = yawTo(c.p, c.t);
+    state.pitch = pitchTo(c.p, c.t);
+    state.vel.set(0, 0);
+  } else if (flyTarget) {
+    const t = Math.min(1, (now - flyTarget.t0) / flyTarget.dur), e = ease(t);
+    state.pos.lerpVectors(flyTarget.from.p, flyTarget.to.p, e);
+    state.yaw = flyTarget.from.yaw + wrap(flyTarget.to.yaw - flyTarget.from.yaw) * e;
+    state.pitch = flyTarget.from.pitch + (flyTarget.to.pitch - flyTarget.from.pitch) * e;
+    if (t >= 1) flyTarget = null;
+  } else {
+    let mx = 0, mz = 0;
+    if (keys.w || keys.arrowup) mz += 1;
+    if (keys.s || keys.arrowdown) mz -= 1;
+    if (keys.d || keys.arrowright) mx += 1;
+    if (keys.a || keys.arrowleft) mx -= 1;
+    mx += joy.x; mz -= joy.y;
+    const len = Math.hypot(mx, mz);
+    if (len > 1) { mx /= len; mz /= len; }
+    const speed = keys.shift ? 3.6 : 2.2;
+    const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw), rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
+    const tvx = (fx * mz + rx * mx) * speed, tvz = (fz * mz + rz * mx) * speed;
+    const k = 1 - Math.exp(-9 * dt);
+    state.vel.x += (tvx - state.vel.x) * k;
+    state.vel.y += (tvz - state.vel.y) * k;
+    const steps = 4, sdt = dt / steps;
+    for (let i = 0; i < steps; i++) move(state.vel.x * sdt, state.vel.y * sdt);
+  }
+
+  camera.position.set(state.pos.x, EYE, state.pos.z);
+  camera.rotation.y = state.yaw;
+  camera.rotation.x = state.pitch;
+  renderer.render(scene, camera);
+
+  if (first) { first = false; document.getElementById('loading').classList.add('gone'); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
