@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#f6f7fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
    A.J.P. School — Framer-Inspired Architectural System
@@ -28,31 +28,31 @@
   --navy: #072a66;
   --navy-deep: #040a18;
 
-  /* Dark-first Framer obsidian palette + clean light mode toggle */
-  --bg: light-dark(#f6f7fb, #060913);
-  --bg-elevated: light-dark(#eef0f7, #0b1020);
-  --surface: light-dark(#ffffff, #0f1629);
-  --surface-hover: light-dark(#f8f9fc, #141d35);
-  --surface-hi: light-dark(#e9ecf5, #192440);
+  /* Universal hex/rgba tokens (works on all mobile & laptop browsers without light-dark() requirement) */
+  --bg: #f6f7fb;
+  --bg-elevated: #eef0f7;
+  --surface: #ffffff;
+  --surface-hover: #f8f9fc;
+  --surface-hi: #e9ecf5;
 
-  --ink: light-dark(#0b1020, #f5f7ff);
-  --muted: light-dark(#4a5368, #9aa5be);
-  --sub-tone: light-dark(#68738d, #7e8ba8);
+  --ink: #0b1020;
+  --muted: #4a5368;
+  --sub-tone: #68738d;
 
-  --border: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.09));
-  --border-strong: light-dark(rgba(15, 23, 42, 0.2), rgba(255, 255, 255, 0.2));
-  --specular: inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.08));
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
 
   /* School crest gold & crisp action contrast */
-  --gold: light-dark(#9a5806, #f0b443);
+  --gold: #9a5806;
   --gold-solid: #f0b443;
-  --gold-soft: light-dark(rgba(154, 88, 6, 0.1), rgba(240, 180, 67, 0.12));
-  --primary-bg: light-dark(#0b1020, #f5f7ff);
-  --primary-ink: light-dark(#ffffff, #060913);
+  --gold-soft: rgba(154, 88, 6, 0.1);
+  --primary-bg: #0b1020;
+  --primary-ink: #ffffff;
 
-  --error: light-dark(#c81e1e, #ff7b72);
-  --error-bg: light-dark(#fef2f2, rgba(255, 123, 114, 0.12));
-  --success: light-dark(#0f6f43, #56d364);
+  --error: #c81e1e;
+  --error-bg: #fef2f2;
+  --success: #0f6f43;
 
   --wrap-max: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -63,7 +63,27 @@
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060913;
+  --bg-elevated: #0b1020;
+  --surface: #0f1629;
+  --surface-hover: #141d35;
+  --surface-hi: #192440;
+  --ink: #f5f7ff;
+  --muted: #9aa5be;
+  --sub-tone: #7e8ba8;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --gold: #f0b443;
+  --gold-soft: rgba(240, 180, 67, 0.12);
+  --primary-bg: #f5f7ff;
+  --primary-ink: #060913;
+  --error: #ff7b72;
+  --error-bg: rgba(255, 123, 114, 0.12);
+  --success: #56d364;
+}
 
 /* ==========================================================
    Base & Browser Surfaces
@@ -73,6 +93,7 @@ html {
   scroll-padding-top: 88px;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
+  overflow-x: clip;
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -86,6 +107,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   caret-color: var(--gold-solid);
+  overflow-x: clip;
 }
 ::selection {
   background: var(--gold-solid);
@@ -366,6 +388,8 @@ p {
 .hero {
   --open: 0;
   position: relative;
+  min-height: 660px;
+  min-height: 100vh;
   min-height: max(660px, 100svh);
   background: var(--navy-deep);
   color: #ffffff;
@@ -375,6 +399,10 @@ p {
 }
 .hero-bg {
   position: absolute;
+  top: -6%;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: -6% 0 0;
   z-index: 0;
   will-change: transform;
@@ -388,6 +416,10 @@ p {
 }
 .hero-scrim {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 1;
   pointer-events: none;
@@ -405,6 +437,10 @@ p {
 /* Revealed layer: sits behind the doors, fades in as they part */
 .hero-reveal {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 2;
   display: flex;
@@ -1175,42 +1211,42 @@ section.band-section.alt {
 }
 /* Wing 1: Foundation Wing — Warm Crest Amber-Gold */
 .bento-card[data-wing="amber"] {
-  --w-accent: light-dark(#8f4f00, #f5bd4f);
-  --w-bg: light-dark(#fffaf0, #171510);
-  --w-bg-hover: light-dark(#fff5e0, #1f1c14);
-  --w-border: light-dark(rgba(180, 105, 14, 0.26), rgba(245, 189, 79, 0.28));
-  --w-border-hover: light-dark(rgba(180, 105, 14, 0.55), rgba(245, 189, 79, 0.58));
-  --w-pill-bg: light-dark(rgba(180, 105, 14, 0.12), rgba(245, 189, 79, 0.15));
+  --w-accent: #8f4f00;
+  --w-bg: #fffaf0;
+  --w-bg-hover: #fff5e0;
+  --w-border: rgba(180, 105, 14, 0.26);
+  --w-border-hover: rgba(180, 105, 14, 0.55);
+  --w-pill-bg: rgba(180, 105, 14, 0.12);
   --w-spot: rgba(245, 189, 79, 0.16);
 }
 /* Wing 2: Primary School — Botanical Emerald-Teal */
 .bento-card[data-wing="emerald"] {
-  --w-accent: light-dark(#0b6354, #3ce0c4);
-  --w-bg: light-dark(#f2fbf9, #0c1a1c);
-  --w-bg-hover: light-dark(#e6f7f3, #112427);
-  --w-border: light-dark(rgba(13, 118, 100, 0.26), rgba(60, 224, 196, 0.28));
-  --w-border-hover: light-dark(rgba(13, 118, 100, 0.55), rgba(60, 224, 196, 0.58));
-  --w-pill-bg: light-dark(rgba(13, 118, 100, 0.11), rgba(60, 224, 196, 0.14));
+  --w-accent: #0b6354;
+  --w-bg: #f2fbf9;
+  --w-bg-hover: #e6f7f3;
+  --w-border: rgba(13, 118, 100, 0.26);
+  --w-border-hover: rgba(13, 118, 100, 0.55);
+  --w-pill-bg: rgba(13, 118, 100, 0.11);
   --w-spot: rgba(60, 224, 196, 0.15);
 }
 /* Wing 3: Middle Wing — Royal Cobalt-Sapphire */
 .bento-card[data-wing="sapphire"] {
-  --w-accent: light-dark(#15489c, #72b4ff);
-  --w-bg: light-dark(#f3f7ff, #0d1629);
-  --w-bg-hover: light-dark(#e8f0ff, #13203b);
-  --w-border: light-dark(rgba(29, 95, 204, 0.26), rgba(114, 180, 255, 0.28));
-  --w-border-hover: light-dark(rgba(29, 95, 204, 0.55), rgba(114, 180, 255, 0.58));
-  --w-pill-bg: light-dark(rgba(29, 95, 204, 0.11), rgba(114, 180, 255, 0.15));
+  --w-accent: #15489c;
+  --w-bg: #f3f7ff;
+  --w-bg-hover: #e8f0ff;
+  --w-border: rgba(29, 95, 204, 0.26);
+  --w-border-hover: rgba(29, 95, 204, 0.55);
+  --w-pill-bg: rgba(29, 95, 204, 0.11);
   --w-spot: rgba(114, 180, 255, 0.16);
 }
 /* Wing 4: Senior Secondary — Imperial Terracotta-Coral */
 .bento-card[data-wing="coral"] {
-  --w-accent: light-dark(#992b15, #ff8f73);
-  --w-bg: light-dark(#fff5f2, #1b1214);
-  --w-bg-hover: light-dark(#ffebe5, #25171a);
-  --w-border: light-dark(rgba(185, 56, 30, 0.26), rgba(255, 143, 115, 0.28));
-  --w-border-hover: light-dark(rgba(185, 56, 30, 0.55), rgba(255, 143, 115, 0.58));
-  --w-pill-bg: light-dark(rgba(185, 56, 30, 0.11), rgba(255, 143, 115, 0.15));
+  --w-accent: #992b15;
+  --w-bg: #fff5f2;
+  --w-bg-hover: #ffebe5;
+  --w-border: rgba(185, 56, 30, 0.26);
+  --w-border-hover: rgba(185, 56, 30, 0.55);
+  --w-pill-bg: rgba(185, 56, 30, 0.11);
   --w-spot: rgba(255, 143, 115, 0.16);
 }
 
@@ -1302,15 +1338,24 @@ section.band-section.alt {
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
+  min-height: 240px;
   aspect-ratio: 4 / 3;
 }
 .photo-tile.span-7 {
   grid-column: span 7;
+  min-height: 280px;
   aspect-ratio: 16 / 10;
 }
 .photo-tile.span-5 {
   grid-column: span 5;
-  aspect-ratio: auto;
+  min-height: 280px;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 861px) {
+  .photo-tile.span-5 {
+    aspect-ratio: auto;
+  }
 }
 .photo-tile img {
   width: 100%;
@@ -1351,6 +1396,7 @@ section.band-section.alt {
   overflow: hidden;
   cursor: grab;
   user-select: none;
+  touch-action: pan-y;
 }
 .carousel-3d-viewport.dragging {
   cursor: grabbing;
@@ -1364,6 +1410,10 @@ section.band-section.alt {
 }
 .sport-orbit-tile {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   border-radius: var(--r-lg);
   overflow: hidden;
@@ -1388,19 +1438,29 @@ section.band-section.alt {
 }
 .sport-orbit-tile img {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: translateZ(1px);
   transition: transform 420ms var(--ease-spring);
 }
 .sport-orbit-tile:hover img {
-  transform: scale(1.07);
+  transform: translateZ(1px) scale(1.07);
 }
 .sport-orbit-tile::after {
   content: "";
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
+  transform: translateZ(2px);
   background: linear-gradient(180deg, rgba(6, 9, 19, 0.1) 0%, rgba(6, 9, 19, 0.48) 46%, rgba(6, 9, 19, 0.94) 100%);
   pointer-events: none;
 }
@@ -1814,6 +1874,10 @@ section.band-section.alt {
 }
 .motto-band img {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1824,6 +1888,10 @@ section.band-section.alt {
 .motto-band::after {
   content: "";
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   background: rgba(6, 9, 19, 0.66);
   pointer-events: none;
@@ -2124,6 +2192,8 @@ section.band-section.alt {
   overflow: hidden;
   border-radius: var(--r-md);
   border: 1px solid var(--border);
+  min-height: 240px;
+  aspect-ratio: 3 / 4;
 }
 .poster-frame img {
   width: 100%;
@@ -2195,6 +2265,10 @@ section.band-section.alt {
 }
 .location-card img {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -2203,6 +2277,10 @@ section.band-section.alt {
 .location-card::after {
   content: "";
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   background: linear-gradient(180deg, rgba(6, 9, 19, 0.14) 0%, rgba(6, 9, 19, 0.9) 100%);
   pointer-events: none;
@@ -2422,29 +2500,36 @@ section.band-section.alt {
 @media (max-width: 640px) { .tour-help { display: none; } .tour-label { font-size: 12px; } }
 </style>
 <style id="scrollAssembleCss">
-/* Scroll-assembled collage: headings, text and photos drift in from outside and settle into place.
-   Uses the individual translate / rotate / scale properties so it never fights the existing hover transforms. */
-[data-assemble] { will-change: translate, rotate, scale, opacity; }
+/* Viewport-safe scroll reveal: never pushes images off-screen horizontally and never blocks lazy loading */
+[data-assemble].assemble-init {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.55s ease;
+}
+[data-assemble].assemble-init.is-assembled {
+  opacity: 1;
+  transform: none;
+}
 .photo-tile, .view-slide { transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease; }
 .photo-tile:hover, .view-slide:hover { box-shadow: 0 18px 40px rgba(11,31,58,.22); }
 @media (prefers-reduced-motion: reduce) {
-  [data-assemble] { translate: none !important; rotate: none !important; scale: none !important; opacity: 1 !important; }
+  [data-assemble].assemble-init { opacity: 1 !important; transform: none !important; transition: none !important; }
   .photo-tile, .view-slide { transition: none; }
 }
 </style>
 <style id="joinCss">
-.join-section { padding-top: 88px; }
-.join-hero { position: relative; margin: 0 0 40px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(11,31,58,.28); }
+.join-section { padding-top: 88px; padding-bottom: 0 !important; }
+.join-hero { position: relative; margin: 0 0 40px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(11,31,58,.28); min-height: 280px; }
 .join-hero img { display: block; width: 100%; height: clamp(300px, 52vw, 560px); object-fit: cover; }
-.join-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,.05), rgba(11,31,58,.78)); }
+.join-hero::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,.05), rgba(11,31,58,.78)); }
 .join-hero-caption { position: absolute; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(20px, 4vw, 44px); z-index: 1; color: #fbfaf6; margin: 0; }
 .join-hero-caption .kicker { color: #f5b700; letter-spacing: .18em; text-transform: uppercase; font-size: 13px; font-weight: 600; margin: 0 0 8px; }
-.join-hero-caption h2 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(30px, 4.6vw, 56px); line-height: 1.08; margin: 0; color: #fbfaf6; }
+.join-hero-caption h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(32px, 4.8vw, 58px); font-weight: 600; line-height: 1.06; margin: 0; color: #fbfaf6; }
 .join-quote { margin: 0 auto 48px; max-width: 820px; text-align: center; border-left: 0; }
-.join-quote p { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(22px, 2.8vw, 32px); line-height: 1.35; color: #0b1f3a; margin: 0 0 12px; font-style: italic; }
-.join-quote cite { font-style: normal; color: #8a6a00; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-.join-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 64px; }
-.join-card { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: #0b1f3a; box-shadow: 0 14px 34px rgba(11,31,58,.18); transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease; }
+.join-quote p { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(24px, 3vw, 36px); line-height: 1.3; color: #0b1f3a; margin: 0 0 12px; font-style: italic; }
+.join-quote cite { font-style: normal; color: #8a6a00; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.join-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 72px; }
+.join-card { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: #0b1f3a; min-height: 220px; box-shadow: 0 14px 34px rgba(11,31,58,.18); transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease; }
 .join-card:nth-child(2) { margin-top: 36px; }
 .join-card:nth-child(5) { margin-top: -18px; }
 .join-card:hover { transform: translateY(-8px) rotate(-.4deg); box-shadow: 0 26px 52px rgba(11,31,58,.32); }
@@ -2454,17 +2539,254 @@ section.band-section.alt {
 .join-card:hover .join-float img { filter: saturate(1.1) brightness(1.04); }
 .join-card figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(11,31,58,.86); color: #fbfaf6; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border-bottom: 2px solid #f5b700; }
 @keyframes joinFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(.5deg); } }
-.join-reasons { max-width: 880px; margin: 0 auto; }
-.join-reasons h3 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(26px, 3.2vw, 36px); color: #0b1f3a; margin: 0 0 22px; text-align: center; }
-.join-reasons ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.join-reason { display: grid; grid-template-columns: 1fr; gap: 4px; background: #fbfaf6; border: 1px solid rgba(11,31,58,.12); border-left: 5px solid #f5b700; border-radius: 12px; padding: 18px 22px; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
-.join-reason:hover { transform: translateX(8px); box-shadow: 0 14px 30px rgba(11,31,58,.14); }
-.join-reason strong { color: #0b1f3a; font-size: 17px; }
-.join-reason span { color: #4a5a74; line-height: 1.55; }
-.join-cta { text-align: center; margin-top: 30px; }
+
+/* ==========================================================
+   A.J.P. Sunlight Editorial Story Pavilion
+   Palette: #FBFBF5 · #FEED9F · #F7D327 · #D0A823 · #504C41
+   ========================================================== */
+.ajp-story-pavilion {
+  --mc-ivory: #FBFBF5;
+  --mc-butter: #FEED9F;
+  --mc-marigold: #F7D327;
+  --mc-ochre: #D0A823;
+  --mc-umber: #504C41;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse 85% 75% at 38% 42%, #fff3b8 0%, var(--mc-butter) 62%, #fae382 100%);
+  color: var(--mc-umber);
+  padding: clamp(76px, 9.5vw, 136px) 0 clamp(84px, 10vw, 144px);
+  border-top: 1px solid rgba(80, 76, 65, 0.12);
+  border-bottom: 1px solid rgba(80, 76, 65, 0.12);
+}
+.ajp-petals-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+.ajp-story-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+.ajp-story-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ajp-story-overline {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--mc-umber);
+  margin: 0 0 2px;
+}
+.ajp-story-heading {
+  position: relative;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 7.6vw, 6.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  color: var(--mc-umber);
+  margin: 0 0 clamp(26px, 3.4vw, 40px);
+}
+.ajp-story-swash {
+  display: block;
+  width: clamp(120px, 18vw, 210px);
+  height: auto;
+  margin-top: -6px;
+  margin-left: 4px;
+  color: var(--mc-umber);
+  opacity: 0.88;
+}
+.ajp-story-prose {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.2rem, 1.6vw, 1.42rem);
+  line-height: 1.58;
+  color: var(--mc-umber);
+  max-width: 50ch;
+  margin: 0 0 16px;
+}
+.ajp-story-prose + .ajp-story-prose {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: rgba(80, 76, 65, 0.88);
+  max-width: 54ch;
+  margin-bottom: 28px;
+}
+.ajp-story-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+  width: 100%;
+  max-width: 540px;
+  padding: 18px 0;
+  margin: 0 0 34px;
+  list-style: none;
+  border-top: 1px solid rgba(80, 76, 65, 0.24);
+  border-bottom: 1px solid rgba(80, 76, 65, 0.24);
+}
+.ajp-story-ledger strong {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--mc-umber);
+}
+.ajp-story-ledger span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: rgba(80, 76, 65, 0.82);
+}
+.ajp-story-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.ajp-hairline-cta-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ajp-hairline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 32px;
+  border: 1px solid rgba(80, 76, 65, 0.52);
+  background: rgba(251, 251, 245, 0.36);
+  color: var(--mc-umber);
+  font: 600 0.78rem/1 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+.ajp-hairline-btn:hover {
+  background: var(--mc-umber);
+  border-color: var(--mc-umber);
+  color: var(--mc-ivory);
+  transform: translateY(-2px);
+}
+.ajp-hairline-stem {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(180deg, rgba(80, 76, 65, 0.52) 0%, rgba(208, 168, 35, 0.15) 100%);
+}
+.ajp-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mc-umber);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(80, 76, 65, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 180ms ease, opacity 180ms ease;
+}
+.ajp-quiet-link:hover {
+  border-color: var(--mc-umber);
+  opacity: 0.75;
+}
+.ajp-story-portrait-wrap {
+  position: relative;
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+  max-width: 470px;
+}
+.ajp-story-frame {
+  background: var(--mc-ivory);
+  padding: clamp(12px, 1.8vw, 18px) clamp(12px, 1.8vw, 18px) clamp(16px, 2.2vw, 22px);
+  border: 1px solid rgba(80, 76, 65, 0.22);
+  box-shadow: 0 28px 60px rgba(80, 76, 65, 0.16);
+}
+.ajp-story-photo-box {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e9dfba;
+}
+.ajp-story-photo-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ajp-story-frame:hover .ajp-story-photo-box img {
+    transform: scale(1.03);
+  }
+}
+.ajp-story-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--mc-umber);
+}
+.ajp-story-caption span:last-child {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mc-ochre);
+  white-space: nowrap;
+}
+
+@media (max-width: 920px) {
+  .ajp-story-grid {
+    grid-template-columns: 1fr;
+  }
+  .ajp-story-portrait-wrap {
+    justify-self: center;
+    max-width: 440px;
+  }
+}
 @media (max-width: 860px) { .join-collage { grid-template-columns: repeat(2, 1fr); } .join-card:nth-child(n) { margin-top: 0; } }
+@media (max-width: 560px) {
+  .ajp-story-ledger {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ajp-hairline-stem {
+    height: 22px;
+  }
+}
 @media (max-width: 520px) { .join-collage { grid-template-columns: 1fr; } .join-float img { height: 220px; } }
-@media (prefers-reduced-motion: reduce) { .join-float { animation: none; } .join-card, .join-reason { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .join-float { animation: none; } .join-card { transition: none; } }
 </style>
 </head>
 <body>
@@ -2596,7 +2918,7 @@ section.band-section.alt {
   <section class="band-section join-section" id="why-join" aria-labelledby="joinTitle">
   <div class="wrap">
     <figure class="join-hero" data-assemble-hero>
-      <img src="assets/concept-facade.jpg" alt="The A.J.P. School main building with its entrance and sign" loading="lazy">
+      <img src="assets/concept-facade.jpg" alt="The A.J.P. School main building with its entrance and sign" decoding="async">
       <figcaption class="join-hero-caption">
         <p class="kicker">Why join A.J.P.</p>
         <h2 id="joinTitle">Where discipline meets dreams</h2>
@@ -2609,24 +2931,56 @@ section.band-section.alt {
     </blockquote>
 
     <div class="join-collage" aria-label="Life on the A.J.P. campus">
-      <figure class="join-card" style="--d:0"><div class="join-float"><img src="assets/welcome-hall.jpg" alt="Welcome corridor decorated for a school event" loading="lazy"></div><figcaption>Welcome days</figcaption></figure>
-      <figure class="join-card" style="--d:1"><div class="join-float"><img src="assets/banner.jpg" alt="Class 12 banner at a school event" loading="lazy"></div><figcaption>Board year</figcaption></figure>
-      <figure class="join-card" style="--d:2"><div class="join-float"><img src="assets/sports-group.jpg" alt="A.J.P. group sports programme" loading="lazy"></div><figcaption>Group sports</figcaption></figure>
-      <figure class="join-card" style="--d:3"><div class="join-float"><img src="assets/concept-corridor.jpg" alt="Bright corridor inside the academic block" loading="lazy"></div><figcaption>Bright corridors</figcaption></figure>
-      <figure class="join-card" style="--d:4"><div class="join-float"><img src="assets/field.jpg" alt="Open green ground on the A.J.P. campus" loading="lazy"></div><figcaption>Open ground to play</figcaption></figure>
-      <figure class="join-card" style="--d:5"><div class="join-float"><img src="assets/carpet.jpg" alt="Entrance porch decorated for an event" loading="lazy"></div><figcaption>Celebrations together</figcaption></figure>
+      <figure class="join-card" style="--d:0"><div class="join-float"><img src="assets/welcome-hall.jpg" alt="Welcome corridor decorated for a school event" decoding="async"></div><figcaption>Welcome days</figcaption></figure>
+      <figure class="join-card" style="--d:1"><div class="join-float"><img src="assets/banner.jpg" alt="Class 12 banner at a school event" decoding="async"></div><figcaption>Board year</figcaption></figure>
+      <figure class="join-card" style="--d:2"><div class="join-float"><img src="assets/sports-group.jpg" alt="A.J.P. group sports programme" decoding="async"></div><figcaption>Group sports</figcaption></figure>
+      <figure class="join-card" style="--d:3"><div class="join-float"><img src="assets/concept-corridor.jpg" alt="Bright corridor inside the academic block" decoding="async"></div><figcaption>Bright corridors</figcaption></figure>
+      <figure class="join-card" style="--d:4"><div class="join-float"><img src="assets/field.jpg" alt="Open green ground on the A.J.P. campus" decoding="async"></div><figcaption>Open ground to play</figcaption></figure>
+      <figure class="join-card" style="--d:5"><div class="join-float"><img src="assets/carpet.jpg" alt="Entrance porch decorated for an event" decoding="async"></div><figcaption>Celebrations together</figcaption></figure>
     </div>
+  </div>
 
-    <div class="join-reasons">
-      <h3>Why families choose A.J.P.</h3>
-      <ul>
-        <li class="join-reason"><strong>CBSE pattern</strong><span>A structured curriculum from the early years up to Class 12.</span></li>
-        <li class="join-reason"><strong>Established in 2000</strong><span>More than two decades of trusted education in Harchandpur, Sohna.</span></li>
-        <li class="join-reason"><strong>Sports club on campus</strong><span>Badminton and gym, a cricket box, swimming pool, volleyball court and a 190–200 m running track.</span></li>
-        <li class="join-reason"><strong>Safe, planned campus</strong><span>A separate pedestrian entry, a reception and lobby, and well-lit, organised grounds.</span></li>
-        <li class="join-reason"><strong>Discipline and dedication</strong><span>Clear routines, caring teachers and high standards in academics, sports and character.</span></li>
-      </ul>
-      <p class="join-cta"><a class="btn gold" href="#admissions">Apply for 2026–27</a> <a class="btn ghost" href="#contact">Book a campus visit</a></p>
+  <!-- A.J.P. Sunlight Editorial Story Pavilion (replaces Why families choose A.J.P.) -->
+  <div class="ajp-story-pavilion" id="ajp-story" aria-labelledby="ajpStoryHeading">
+    <canvas class="ajp-petals-canvas" id="ajpPetalsCanvas" aria-hidden="true"></canvas>
+    <div class="wrap ajp-story-grid">
+      <div class="ajp-story-copy">
+        <p class="ajp-story-overline">A.J.P. Senior Secondary School · Since 2000</p>
+        <h3 class="ajp-story-heading" id="ajpStoryHeading">
+          Years to<br>Remember
+          <svg class="ajp-story-swash" viewBox="0 0 220 44" fill="none" aria-hidden="true">
+            <path d="M4 6 C 42 42, 134 44, 174 16 C 188 6, 172 -2, 162 12 C 154 22, 168 30, 184 22" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </h3>
+        <p class="ajp-story-prose">Founded in 2000 on six open acres in Harchandpur, Sohna, A.J.P. School was built on a quiet conviction: children grow best where daily routines are calm, teachers know every student by name, and sunlit grounds sit right beside the classroom.</p>
+        <p class="ajp-story-prose">From a child’s first English and Hindi stories in Nursery to board-year laboratories and our 28,140 sq.ft. sports club in Class XII, every stage unfolds on one safe, permanently recognised CBSE-pattern campus.</p>
+
+        <ul class="ajp-story-ledger" aria-label="A.J.P. School pillars">
+          <li><strong>Nursery – XII</strong><span>CBSE-pattern English medium</span></li>
+          <li><strong>1 : 20 Ratio</strong><span>Close faculty mentorship</span></li>
+          <li><strong>6 Acres</strong><span>Labs, lawns &amp; sports club</span></li>
+        </ul>
+
+        <div class="ajp-story-actions">
+          <div class="ajp-hairline-cta-wrap">
+            <a class="ajp-hairline-btn" href="#admissions">Apply for 2026–27</a>
+            <span class="ajp-hairline-stem" aria-hidden="true"></span>
+          </div>
+          <a class="ajp-quiet-link" href="#contact">Book a campus visit</a>
+        </div>
+      </div>
+
+      <figure class="ajp-story-portrait-wrap">
+        <div class="ajp-story-frame">
+          <div class="ajp-story-photo-box">
+            <img src="assets/ajp-children-editorial.jpg" width="1200" height="1800" alt="Smiling school students in uniform standing together on a sunlit veranda" decoding="async">
+          </div>
+          <figcaption class="ajp-story-caption">
+            <span>Childhood rooted in curiosity, confidence &amp; care</span>
+            <span>Estd. 2000 · Sohna</span>
+          </figcaption>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -2676,11 +3030,11 @@ section.band-section.alt {
           </div>
 
           <div class="stage-pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2">
-            <img src="assets/field.jpg" alt="Six-acre athletic ground and turf at A.J.P. School" loading="lazy">
+            <img src="assets/field.jpg" alt="Six-acre athletic ground and turf at A.J.P. School" decoding="async">
           </div>
 
           <div class="stage-pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3">
-            <img src="assets/welcome-hall.jpg" alt="Decorated welcome hall during Annual Day at A.J.P. School" loading="lazy">
+            <img src="assets/welcome-hall.jpg" alt="Decorated welcome hall during Annual Day at A.J.P. School" decoding="async">
           </div>
         </div>
 
@@ -2778,25 +3132,25 @@ section.band-section.alt {
 
       <div class="photo-grid">
         <div class="photo-tile span-7">
-          <img src="assets/welcome-hall.jpg" alt="A.J.P. School welcome hall decorated for Annual Day" loading="lazy">
+          <img src="assets/welcome-hall.jpg" alt="A.J.P. School welcome hall decorated for Annual Day" decoding="async">
         </div>
         <div class="photo-tile span-5">
-          <img src="assets/entrance.jpg" alt="Main entrance of A.J.P. School decorated with marigold garlands" loading="lazy">
+          <img src="assets/entrance.jpg" alt="Main entrance of A.J.P. School decorated with marigold garlands" decoding="async">
         </div>
         <div class="photo-tile">
-          <img src="assets/banner.jpg" alt="A.J.P. School entrance banner with festive balloon arch" loading="lazy">
+          <img src="assets/banner.jpg" alt="A.J.P. School entrance banner with festive balloon arch" decoding="async">
         </div>
         <div class="photo-tile">
-          <img src="assets/carpet.jpg" alt="Entrance porch of A.J.P. School with red carpet and festive decor" loading="lazy">
+          <img src="assets/carpet.jpg" alt="Entrance porch of A.J.P. School with red carpet and festive decor" decoding="async">
         </div>
         <div class="photo-tile">
-          <img src="assets/concept-facade.jpg" alt="Architectural facade of the A.J.P. School main block" loading="lazy">
+          <img src="assets/concept-facade.jpg" alt="Architectural facade of the A.J.P. School main block" decoding="async">
         </div>
         <div class="photo-tile">
-          <img src="assets/sports-group-2.jpg" alt="A.J.P. Group Sports programme: football, cricket, basketball, badminton and more" loading="lazy">
+          <img src="assets/sports-group-2.jpg" alt="A.J.P. Group Sports programme: football, cricket, basketball, badminton and more" decoding="async">
         </div>
         <div class="photo-tile">
-          <img src="assets/about-brochure.jpg" alt="A.J.P. School about us brochure with vision, values and contact details" loading="lazy" style="object-fit:contain;background:#fff">
+          <img src="assets/about-brochure.jpg" alt="A.J.P. School about us brochure with vision, values and contact details" decoding="async" style="object-fit:contain;background:#fff">
         </div>
       </div>
     </div>
@@ -2821,7 +3175,7 @@ section.band-section.alt {
         <div class="carousel-3d-viewport" id="ringViewport" aria-label="3D circular sports carousel">
           <div class="carousel-3d-ring" id="sportsRing3D">
             <article class="sport-orbit-tile" data-index="0">
-              <img src="assets/field.jpg" alt="Six-acre green playground at A.J.P. School, Sohna" loading="lazy">
+              <img src="assets/field.jpg" alt="Six-acre green playground at A.J.P. School, Sohna" decoding="async">
               <div class="sport-orbit-body">
                 <h3>Cricket and Turf Ground</h3>
                 <p>Standardised practice pitch, dedicated nets, and certified coaches mentoring U-14 and U-17 school teams.</p>
@@ -2829,7 +3183,7 @@ section.band-section.alt {
             </article>
 
             <article class="sport-orbit-tile" data-index="1">
-              <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80" alt="Athletes training for kabaddi and team sports" loading="lazy">
+              <img src="assets/sport-kabaddi.jpg" alt="Athletes training for kabaddi and team sports" decoding="async">
               <div class="sport-orbit-body">
                 <h3>Kabaddi Arena</h3>
                 <p>Padded indoor mats and traditional soil courts carrying forward Haryana's sporting pride and state medalists.</p>
@@ -2837,7 +3191,7 @@ section.band-section.alt {
             </article>
 
             <article class="sport-orbit-tile" data-index="2">
-              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" alt="Athletics running track" loading="lazy">
+              <img src="assets/sport-track.jpg" alt="Athletics running track" decoding="async">
               <div class="sport-orbit-body">
                 <h3>Track and Field</h3>
                 <p>200m running tracks, long-jump pits, and shot-put rings developing raw stamina and speed.</p>
@@ -2845,7 +3199,7 @@ section.band-section.alt {
             </article>
 
             <article class="sport-orbit-tile" data-index="3">
-              <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Volleyball court match" loading="lazy">
+              <img src="assets/sport-volleyball.jpg" alt="Volleyball court match" decoding="async">
               <div class="sport-orbit-body">
                 <h3>Volleyball and Badminton</h3>
                 <p>Floodlit outdoor volleyball courts and indoor synthetic badminton courts for all-weather training.</p>
@@ -2853,7 +3207,7 @@ section.band-section.alt {
             </article>
 
             <article class="sport-orbit-tile" data-index="4">
-              <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Morning yoga session" loading="lazy">
+              <img src="assets/sport-yoga.jpg" alt="Morning yoga session" decoding="async">
               <div class="sport-orbit-body">
                 <h3>Yoga and Self-Defense</h3>
                 <p>Daily morning Pranayama assemblies and Taekwondo training for focus, balance, and confidence.</p>
@@ -2861,7 +3215,7 @@ section.band-section.alt {
             </article>
 
             <article class="sport-orbit-tile" data-index="5">
-              <img src="assets/sports-aerial-view.jpg" alt="Aerial master plan of the 28,140 sq.ft. AJP Sports Club" loading="lazy">
+              <img src="assets/sports-aerial-view.jpg" alt="Aerial master plan of the 28,140 sq.ft. AJP Sports Club" decoding="async">
               <div class="sport-orbit-body">
                 <h3>AJP Sports Club Master Plan</h3>
                 <p>28,140 sq.ft. with an indoor badminton hall and gym, a cricket box, a swimming pool, and a 190–200 m running track.</p>
@@ -2869,7 +3223,7 @@ section.band-section.alt {
             </article>
 
             <article class="sport-orbit-tile" data-index="6">
-              <img src="assets/sports-group.jpg" alt="A.J.P. Group Sports programme with football, cricket, basketball, tennis and swimming" loading="lazy">
+              <img src="assets/sports-group.jpg" alt="A.J.P. Group Sports programme with football, cricket, basketball, tennis and swimming" decoding="async">
               <div class="sport-orbit-body">
                 <h3>Group Sports Programme</h3>
                 <p>Football, cricket, basketball, tennis, and swimming, with structured group training for students.</p>
@@ -3377,7 +3731,7 @@ document.addEventListener('keydown', e => {
 })();
 
 /* ==========================================================
-   3b. Sliding-door hero — eased open/close driven by the cursor
+   3b. Sliding-door hero — eased open/close across mouse, touch & hybrid laptops
    ========================================================== */
 (function initDoorHero() {
   const hero = $('#home');
@@ -3385,13 +3739,13 @@ document.addEventListener('keydown', e => {
   if (!hero) return;
   let current = 0, target = 0, raf = null;
   const ease = t => t * t * (3 - 2 * t);
-  const finePointer = matchMedia('(hover: hover)').matches;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function frame() {
-    current += (target - current) * (reduceMotion ? 1 : 0.07);
+    current += (target - current) * (reduceMotion ? 1 : 0.08);
     if (Math.abs(target - current) < 0.0008) current = target;
     hero.style.setProperty('--open', ease(current).toFixed(4));
-    hero.classList.toggle('is-open', current > 0.9);
+    hero.classList.toggle('is-open', current > 0.85);
     raf = current === target ? null : requestAnimationFrame(frame);
   }
   function setTarget(t) {
@@ -3402,25 +3756,34 @@ document.addEventListener('keydown', e => {
   }
 
   hero.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    if (x > 0.12 && x < 0.88 && y > 0.12 && y < 0.88) setTarget(1);
-  });
+    const x = (e.clientX - r.left) / Math.max(1, r.width);
+    const y = (e.clientY - r.top) / Math.max(1, r.height);
+    if (x > 0.05 && x < 0.95 && y > 0.06 && y < 0.94) setTarget(1);
+  }, { passive: true });
   hero.addEventListener('pointerleave', e => {
     if (e.pointerType === 'mouse') setTarget(0);
   });
+  // Allow click/tap anywhere on the hero doors on ALL devices (phones, tablets & touchscreen laptops)
   hero.addEventListener('click', e => {
     if (e.target.closest('a, button')) return;
-    if (!finePointer) setTarget(target ? 0 : 1);
+    setTarget(target ? 0 : 1);
   });
   if (toggle) toggle.addEventListener('click', e => { e.stopPropagation(); setTarget(target ? 0 : 1); });
+
+  // On touch-primary phones/tablets, gently part the doors as the user starts scrolling so hero-facade.jpg is revealed
+  if (!canHover) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 24 && y < hero.offsetHeight * 0.85) setTarget(1);
+    }, { passive: true });
+  }
 
   // Close again once the hero scrolls out of view, so the doors replay on return
   new IntersectionObserver(entries => {
     if (!entries[0].isIntersecting) setTarget(0);
-  }, { threshold: 0.1 }).observe(hero);
+  }, { threshold: 0.08 }).observe(hero);
 })();
 
 /* ==========================================================
@@ -4751,36 +5114,179 @@ form.addEventListener('submit', async e => {
 
 </script>
 <script id="scrollAssembleJs">
-/* Scroll-assembled collage (photos only; all text stays still): each item travels in from a different side while the page scrolls,
-   eased and smoothed so it glides into its place and never jumps. */
+/* Viewport-safe photo reveal + A.J.P. Sunlight Marigold Petal Pavilion */
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = Array.prototype.slice.call(document.querySelectorAll('.photo-tile, .view-slide, .join-card, .join-hero'));
-  var dirs = [[-1, 0], [1, 0], [0, 1], [0, -1]];
-  var states = items.map(function (el, i) {
-    var d = dirs[i % 4], dist = 150 + ((i * 37) % 130);
-    el.setAttribute('data-assemble', '');
-    return { el: el, dx: d[0] * dist, dy: d[1] * dist, rot: (i % 2 ? 1 : -1) * (3 + (i % 3) * 2), cur: 0 };
-  });
-  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-  function frame() {
-    var vh = window.innerHeight;
-    for (var i = 0; i < states.length; i++) {
-      var st = states[i];
-      var r = st.el.getBoundingClientRect();
-      var target = easeOut(clamp((vh * 0.94 - r.top) / (vh * 0.62)));
-      st.cur += (target - st.cur) * 0.12;             // smoothing: follows the scroll without jerking
-      if (Math.abs(target - st.cur) < 0.0005 && st.cur > 0.999) st.cur = 1;
-      var k = 1 - st.cur;
-      st.el.style.translate = (st.dx * k).toFixed(1) + 'px ' + (st.dy * k).toFixed(1) + 'px';
-      st.el.style.rotate = (st.rot * k).toFixed(2) + 'deg';
-      st.el.style.scale = (0.94 + 0.06 * st.cur).toFixed(4);
-      st.el.style.opacity = (0.12 + 0.88 * st.cur).toFixed(3);
-    }
-    requestAnimationFrame(frame);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    items.forEach(function (el) {
+      el.setAttribute('data-assemble', '');
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.05) {
+        el.classList.add('assemble-init', 'is-assembled');
+      } else {
+        el.classList.add('assemble-init');
+      }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-assembled');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '120px 0px' });
+    items.forEach(function (el) {
+      if (!el.classList.contains('is-assembled')) io.observe(el);
+    });
+    // Guarantee every photo becomes visible even if a mobile browser throttles scroll observers
+    window.addEventListener('scroll', function checkVisible() {
+      var vh = window.innerHeight + 140;
+      for (var i = 0; i < items.length; i++) {
+        if (!items[i].classList.contains('is-assembled') && items[i].getBoundingClientRect().top < vh) {
+          items[i].classList.add('is-assembled');
+        }
+      }
+    }, { passive: true });
   }
-  requestAnimationFrame(frame);
+
+  /* Drifting & Settled Golden Marigold Petals for #ajp-story (#F7D327 / #D0A823) */
+  var canvas = document.getElementById('ajpPetalsCanvas');
+  var section = document.getElementById('ajp-story');
+  if (!canvas || !section) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 1, H = 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var inView = false, rafId = 0;
+
+  var floating = [];
+  var settled = [];
+
+  function seedPetals() {
+    floating = [];
+    settled = [];
+    var count = W < 640 ? 14 : 24;
+    for (var i = 0; i < count; i++) {
+      var fg = i < 3; // 3 softly depth-of-field foreground petals
+      floating.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        rx: fg ? (26 + Math.random() * 14) : (8 + Math.random() * 11),
+        ry: fg ? (15 + Math.random() * 8) : (4.5 + Math.random() * 6),
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.014,
+        vx: (Math.random() - 0.42) * 0.35,
+        vy: fg ? (0.38 + Math.random() * 0.25) : (0.24 + Math.random() * 0.32),
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.008 + Math.random() * 0.01,
+        alpha: fg ? 0.52 : (0.68 + Math.random() * 0.26),
+        fg: fg,
+        shade: i % 3
+      });
+    }
+    var settledCount = W < 640 ? 9 : 16;
+    var clusterX = W < 920 ? W * 0.5 : W * 0.28;
+    for (var j = 0; j < settledCount; j++) {
+      var spread = (Math.random() - 0.5) * Math.min(W * 0.48, 340);
+      settled.push({
+        x: clusterX + spread,
+        y: H - 18 - Math.random() * 34,
+        rx: 9 + Math.random() * 11,
+        ry: 3.5 + Math.random() * 4.5,
+        rot: (Math.random() - 0.5) * 0.55,
+        shade: j % 3
+      });
+    }
+  }
+
+  function resize() {
+    W = section.clientWidth || 1;
+    H = section.clientHeight || 1;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedPetals();
+    drawFrame(0);
+  }
+
+  function drawPetal(x, y, rx, ry, rot, shade, alpha, isFg) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = alpha;
+    if (isFg) {
+      ctx.shadowColor = 'rgba(208, 168, 35, 0.45)';
+      ctx.shadowBlur = 14;
+    } else {
+      ctx.shadowColor = 'rgba(80, 76, 65, 0.14)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 3;
+    }
+    var g = ctx.createLinearGradient(-rx, -ry, rx, ry);
+    if (shade === 0) {
+      g.addColorStop(0, '#FFE45E');
+      g.addColorStop(0.55, '#F7D327');
+      g.addColorStop(1, '#D0A823');
+    } else if (shade === 1) {
+      g.addColorStop(0, '#F7D327');
+      g.addColorStop(1, '#BA9218');
+    } else {
+      g.addColorStop(0, '#FFF099');
+      g.addColorStop(0.6, '#E8BE20');
+      g.addColorStop(1, '#B88E14');
+    }
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(-rx, 0);
+    ctx.bezierCurveTo(-rx * 0.45, -ry * 1.35, rx * 0.65, -ry * 1.15, rx, 0.08 * ry);
+    ctx.bezierCurveTo(rx * 0.55, ry * 1.25, -rx * 0.45, ry * 1.1, -rx, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrame(step) {
+    ctx.clearRect(0, 0, W, H);
+    // Settled petals resting gently near the base
+    for (var s = 0; s < settled.length; s++) {
+      var sp = settled[s];
+      drawPetal(sp.x, sp.y, sp.rx, sp.ry, sp.rot, sp.shade, 0.82, false);
+    }
+    // Drifting golden petals
+    for (var i = 0; i < floating.length; i++) {
+      var p = floating[i];
+      if (step) {
+        p.swayPhase += p.swaySpeed;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > H + 40) { p.y = -36; p.x = Math.random() * W; }
+        if (p.x < -50) p.x = W + 40;
+        if (p.x > W + 50) p.x = -40;
+      }
+      var tiltRy = p.ry * (0.55 + 0.45 * Math.abs(Math.cos(p.swayPhase)));
+      drawPetal(p.x, p.y, p.rx, tiltRy, p.rot, p.shade, p.alpha, p.fg);
+    }
+  }
+
+  function loop() {
+    rafId = 0;
+    if (!inView || reduced || document.hidden) return;
+    drawFrame(1);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  resize();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(section);
+  else window.addEventListener('resize', resize);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView && !reduced && !rafId) rafId = requestAnimationFrame(loop);
+    }, { rootMargin: '120px 0px' }).observe(section);
+  }
 })();
 </script>
 </body>
